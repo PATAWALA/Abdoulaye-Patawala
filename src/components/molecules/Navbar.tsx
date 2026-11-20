@@ -7,7 +7,6 @@ import { usePathname, useRouter } from 'next/navigation';
 const navLinks = [
   { href: '/portfolio', label: 'Portfolio' },
   { href: '/offres', label: 'Offres' },
-  { href: '/a-propos', label: 'À propos' },
 ];
 
 const Navbar: React.FC = () => {
