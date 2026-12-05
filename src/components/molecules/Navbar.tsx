@@ -75,6 +75,7 @@ const Navbar: React.FC = () => {
   }, [open, close]);
 
   return (
+    <>
     <header className="sticky top-0 z-50 border-b border-rule bg-paper/95 backdrop-blur-sm">
       <a
         href="#contenu"
@@ -151,59 +152,60 @@ const Navbar: React.FC = () => {
           </button>
         </div>
       </nav>
+    </header>
 
-      {/* Mobile */}
-      {open && (
-        <div
-          ref={menuRef}
-          id="menu-mobile"
-          className="fixed inset-x-0 bottom-0 top-16 flex flex-col overflow-y-auto bg-paper px-4 pb-8 pt-4 motion-safe:animate-fade-in lg:hidden"
-        >
-          <ul className="border-t border-ink">
-            {navLinks.map((l, i) => (
-              <li key={l.href} className="border-b border-rule">
-                <Link
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  aria-current={isActive(l.match) ? 'page' : undefined}
-                  className={`flex items-baseline gap-4 py-4 text-[1.75rem] font-semibold tracking-tight ${
-                    isActive(l.match) ? 'text-accent' : ''
-                  }`}
-                >
-                  <span className="label text-accent">0{i + 1}</span>
-                  {l.label}
-                </Link>
-                {l.children && (
-                  <ul className="mb-4 ml-[3.1rem] border-l border-rule">
-                    {services.map((s) => (
-                      <li key={s.slug}>
-                        <Link
-                          href={`/services/${s.slug}`}
-                          onClick={() => setOpen(false)}
-                          className="block py-2.5 pl-4 text-ink-2 active:text-accent"
-                        >
-                          {s.name}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-            ))}
-          </ul>
+    {/* Mobile */}
+    {open && (
+      <div
+        ref={menuRef}
+        id="menu-mobile"
+        className="fixed inset-x-0 bottom-0 top-16 z-40 flex flex-col overflow-y-auto bg-paper px-4 pb-8 pt-4 motion-safe:animate-fade-in lg:hidden"
+      >
+        <ul className="border-t border-ink">
+          {navLinks.map((l, i) => (
+            <li key={l.href} className="border-b border-rule">
+              <Link
+                href={l.href}
+                onClick={() => setOpen(false)}
+                aria-current={isActive(l.match) ? 'page' : undefined}
+                className={`flex items-baseline gap-4 py-4 text-[1.75rem] font-semibold tracking-tight ${
+                  isActive(l.match) ? 'text-accent' : ''
+                }`}
+              >
+                <span className="label text-accent">0{i + 1}</span>
+                {l.label}
+              </Link>
+              {l.children && (
+                <ul className="mb-4 ml-[3.1rem] border-l border-rule">
+                  {services.map((s) => (
+                    <li key={s.slug}>
+                      <Link
+                        href={`/services/${s.slug}`}
+                        onClick={() => setOpen(false)}
+                        className="block py-2.5 pl-4 text-ink-2 active:text-accent"
+                      >
+                        {s.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ul>
 
-          <div className="mt-auto pt-8">
-            <Link href="/contact" onClick={() => setOpen(false)} className="btn-primary w-full justify-center py-4 text-base">
-              Parler de mon projet <span className="arrow" aria-hidden="true">→</span>
-            </Link>
-            <div className="mt-5 flex items-center justify-between">
-              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="link-u">WhatsApp</a>
-              <span className="label">Cotonou, Bénin</span>
-            </div>
+        <div className="mt-auto pt-8">
+          <Link href="/contact" onClick={() => setOpen(false)} className="btn-primary w-full justify-center py-4 text-base">
+            Parler de mon projet <span className="arrow" aria-hidden="true">→</span>
+          </Link>
+          <div className="mt-5 flex items-center justify-between">
+            <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="link-u">WhatsApp</a>
+            <span className="label">Cotonou, Bénin</span>
           </div>
         </div>
-      )}
-    </header>
+      </div>
+    )}
+    </>
   );
 };
 
