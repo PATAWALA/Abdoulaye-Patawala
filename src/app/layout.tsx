@@ -1,4 +1,4 @@
-import { Inter, Playfair_Display } from 'next/font/google';
+import { Inter, Playfair_Display, Bricolage_Grotesque, IBM_Plex_Mono } from 'next/font/google';
 import { generateWebSiteSchema, generatePersonSchema, JsonLd } from '@/lib/structured-data';
 import { generateBaseMetadata, siteConfig } from '@/lib/metadata';
 import ClientLayout from './ClientLayout';
@@ -17,24 +17,26 @@ const playfair = Playfair_Display({
   display: 'swap',
 });
 
+const bricolage = Bricolage_Grotesque({
+  subsets: ['latin'],
+  variable: '--font-bricolage',
+  display: 'swap',
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-plex-mono',
+  display: 'swap',
+});
+
 export const metadata: Metadata = generateBaseMetadata({
-  icons: {
-    icon: '/favicon.ico',
-    shortcut: '/favicon-16x16.png',
-    apple: '/apple-touch-icon.png',
-  },
-  manifest: '/manifest.json',
 });
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className="dark scroll-smooth">
+    <html lang="fr" className="scroll-smooth">
       <head>
-        {/* FAVICON */}
-        <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="48x48" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         
         {/* VÉRIFICATION GOOGLE */}
         <meta name="google-site-verification" content="JsLn-cAbRgE_Dmw18OjOWigWtZU1X7cONrLGZrk2D64" />
@@ -64,11 +66,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* PERF */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <meta name="theme-color" content="#1a150a" />
+        <meta name="theme-color" content="#F3EFE7" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
       </head>
-      <body className={`${inter.variable} ${playfair.variable} font-sans bg-dark-900 text-white antialiased`}>
+      <body className={`${inter.variable} ${playfair.variable} ${bricolage.variable} ${plexMono.variable} font-body bg-paper text-ink antialiased`}>
         <ClientLayout>{children}</ClientLayout>
       </body>
     </html>

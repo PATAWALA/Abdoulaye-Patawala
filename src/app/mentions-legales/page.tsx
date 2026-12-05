@@ -6,50 +6,93 @@ export const metadata: Metadata = {
   robots: 'noindex, nofollow',
 };
 
+const sections = [
+  {
+    title: 'Éditeur du site',
+    body: (
+      <>
+        <p>Abdoulaye Patawala</p>
+        <p>Architecte Web &amp; Automatisation</p>
+        <p>Cotonou, Bénin</p>
+        <p>Tél. / WhatsApp : +229 62 27 80 90</p>
+      </>
+    ),
+  },
+  {
+    title: 'Hébergement',
+    body: (
+      <>
+        <p>Vercel Inc.</p>
+        <p>340 S Lemon Ave #4133, Walnut, CA 91789, États-Unis</p>
+        <p>vercel.com</p>
+      </>
+    ),
+  },
+  {
+    title: 'Propriété intellectuelle',
+    body: (
+      <p>
+        L’ensemble du contenu de ce site (textes, images, code, logo) est la propriété d’Abdoulaye Patawala, sauf mention
+        contraire. Toute reproduction, même partielle, est interdite sans autorisation préalable.
+      </p>
+    ),
+  },
+  {
+    title: 'Données personnelles',
+    body: (
+      <p>
+        Les informations envoyées via le formulaire de contact servent uniquement à vous répondre. Elles ne sont ni
+        vendues, ni cédées à des tiers. Vous pouvez demander l’accès, la correction ou la suppression de vos données en
+        me contactant par WhatsApp ou via le formulaire de contact.
+      </p>
+    ),
+  },
+  {
+    title: 'Cookies',
+    body: (
+      <p>
+        Ce site utilise uniquement des cookies techniques nécessaires à son fonctionnement (connexion à l’espace
+        d’administration). Aucun cookie publicitaire ni de suivi n’est utilisé.
+      </p>
+    ),
+  },
+  {
+    title: 'Responsabilité',
+    body: (
+      <p>
+        Je m’efforce de maintenir les informations de ce site à jour, sans pouvoir garantir leur exhaustivité. Les liens
+        externes sont fournis à titre indicatif.
+      </p>
+    ),
+  },
+];
+
 export default function MentionsLegalesPage() {
   return (
-    <section className="pt-28 pb-20 px-4 md:px-8 max-w-3xl mx-auto">
-      <h1 className="text-3xl md:text-5xl font-display text-white mb-8">Mentions légales</h1>
+    <>
+      <section className="mx-auto max-w-[1200px] px-4 pb-12 pt-14 motion-safe:animate-slide-up md:px-8 md:pb-16 md:pt-24">
+        <p className="label mb-8 flex gap-5">
+          <span className="text-accent">00</span>
+          <span>Informations légales</span>
+        </p>
+        <h1 className="max-w-[14ch] text-[clamp(2.6rem,6.5vw,5rem)] font-semibold leading-[1] tracking-[-0.04em]">
+          Mentions légales.
+        </h1>
+      </section>
 
-      <div className="space-y-8 text-gray-300 leading-relaxed">
-        
-        <div>
-          <h2 className="text-xl font-display text-gold-400 mb-3">Éditeur du site</h2>
-          <p>Abdoulaye Patawala</p>
-          <p>Développeur Fullstack & Architecte Digital</p>
-          <p>Cotonou, Bénin</p>
-          <p>Email : patawalaabdoulaye2003@gmail.com</p>
-          <p>Tél. : +229 62 27 80 90</p>
-        </div>
-
-        <div>
-          <h2 className="text-xl font-display text-gold-400 mb-3">Hébergement</h2>
-          <p>Vercel Inc.</p>
-          <p>340 S Lemon Ave #4133, Walnut, CA 91789, États-Unis</p>
-          <p>Site web : https://vercel.com</p>
-        </div>
-
-        <div>
-          <h2 className="text-xl font-display text-gold-400 mb-3">Propriété intellectuelle</h2>
-          <p>L&apos;ensemble du contenu de ce site (textes, images, code source, logo) est la propriété exclusive d&apos;Abdoulaye Patawala, sauf mention contraire. Toute reproduction, même partielle, est interdite sans autorisation préalable.</p>
-        </div>
-
-        <div>
-          <h2 className="text-xl font-display text-gold-400 mb-3">Données personnelles</h2>
-          <p>Les informations recueillies via le formulaire de contact sont exclusivement destinées à la mise en relation avec Abdoulaye Patawala. Elles ne sont ni vendues, ni cédées à des tiers. Conformément à la législation en vigueur, vous disposez d&apos;un droit d&apos;accès, de rectification et de suppression de vos données. Pour l&apos;exercer, contactez : patawalaabdoulaye2003@gmail.com.</p>
-        </div>
-
-        <div>
-          <h2 className="text-xl font-display text-gold-400 mb-3">Cookies</h2>
-          <p>Ce site utilise des cookies techniques nécessaires à son fonctionnement (authentification administrateur). Aucun cookie publicitaire ou de tracking n&apos;est déposé sans votre consentement.</p>
-        </div>
-
-        <div>
-          <h2 className="text-xl font-display text-gold-400 mb-3">Responsabilité</h2>
-          <p>Abdoulaye Patawala s&apos;efforce de maintenir les informations de ce site à jour. Toutefois, il ne peut garantir l&apos;exactitude ou l&apos;exhaustivité des contenus. Les liens externes sont fournis à titre indicatif et n&apos;engagent pas la responsabilité de l&apos;éditeur.</p>
-        </div>
-
-      </div>
-    </section>
+      <section className="pb-20 md:pb-28">
+        {sections.map((s, i) => (
+          <div key={s.title} className="border-t border-rule py-8 md:py-10">
+            <div className="mx-auto grid max-w-[1200px] gap-4 px-4 md:grid-cols-[1fr_2fr] md:gap-10 md:px-8">
+              <h2 className="label flex gap-5 self-start">
+                <span className="text-accent">0{i + 1}</span>
+                <span className="text-ink">{s.title}</span>
+              </h2>
+              <div className="max-w-[60ch] space-y-1 text-ink-2">{s.body}</div>
+            </div>
+          </div>
+        ))}
+      </section>
+    </>
   );
 }

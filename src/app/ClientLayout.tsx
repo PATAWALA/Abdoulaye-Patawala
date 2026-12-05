@@ -2,7 +2,6 @@
 
 import Navbar from '@/components/molecules/Navbar';
 import Footer from '@/components/molecules/Footer';
-import ScrollToTop from '@/components/atoms/ScrollToTop';
 import { usePathname } from 'next/navigation';
 
 export default function ClientLayout({ children }: { children: React.ReactNode }) {
@@ -12,9 +11,8 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
   return (
     <>
       {!isAdmin && <Navbar />}
-      <main>{children}</main>
+      <main id="contenu">{children}</main>
       {!isAdmin && <Footer />}
-      {!isAdmin && <ScrollToTop />}
     </>
   );
 }

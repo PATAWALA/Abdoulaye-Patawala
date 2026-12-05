@@ -1,191 +1,67 @@
 'use client';
 import React, { useState } from 'react';
-import { createClientComponent } from '@/lib/supabase/client';
 import { useRouter } from 'next/navigation';
 
-const messageTypes = [
-  { value: 'Projet', label: 'Demande de projet' },
-  { value: 'Témoignage', label: 'Témoignage / Avis' },
-  { value: 'Collaboration', label: 'Proposition de collaboration' },
-  { value: 'Formation', label: 'Demande de formation' },
-  { value: 'Autre', label: 'Autre' },
-];
-
-const placeholders: Record<string, string> = {
-  Projet: 'Décrivez votre projet, vos objectifs, vos besoins…',
-  Témoignage: 'Racontez votre expérience avec moi, ce que vous avez pensé du résultat…',
-  Collaboration: 'Parlez-moi de vous et de l\'idée de collaboration…',
-  Formation: 'Quelle compétence souhaitez-vous acquérir ? Dans quel cadre ?',
-  Autre: 'Écrivez votre message…',
-};
+const field =
+  'w-full border border-ink bg-paper px-4 py-3.5 text-ink placeholder:text-ink-2/60 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent';
 
 const ContactForm: React.FC = () => {
   const router = useRouter();
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    message: '',
-    message_type: 'Projet',
-    rating: 0,
-  });
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [data, setData] = useState({ name: '', email: '', message: '', website: '' });
+  const [status, setStatus] = useState<'idle' | 'loading' | 'error'>('idle');
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
-  ) => {
-    setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
-  };
+  const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    setData((d) => ({ ...d, [e.target.name]: e.target.value }));
 
-  const handleRating = (star: number) => {
-    setFormData(prev => ({ ...prev, rating: star }));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus('loading');
-    const supabase = createClientComponent();
-    const payload = {
-      name: formData.name,
-      email: formData.email,
-      message: formData.message,
-      message_type: formData.message_type,
-      rating: formData.message_type === 'Témoignage' ? formData.rating : null,
-    };
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { error } = await (supabase as any).from('contacts').insert([payload]);
-    if (error) {
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) throw new Error('send failed');
+      router.push('/merci');
+    } catch (err) {
+      console.error(err);
       setStatus('error');
-      console.error(error);
-    } else {
-      setStatus('success');
-      // Redirection vers la page de remerciement après 1.5s
-      setTimeout(() => {
-        router.push('/merci');
-      }, 1500);
     }
   };
 
   return (
-    <form onSubmit={handleSubmit} className="bg-dark-800 border border-dark-700 rounded-2xl p-8 lg:p-10 space-y-6">
-      <div>
-        <label htmlFor="name" className="block text-sm text-gray-400 mb-2">Votre nom</label>
-        <input
-          type="text"
-          id="name"
-          name="name"
-          required
-          value={formData.name}
-          onChange={handleChange}
-          placeholder="Jean Dupont"
-          className="w-full bg-dark-900 border border-dark-600 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-gold-500 transition-colors"
-        />
+    <form onSubmit={onSubmit} className="space-y-6 border-t border-ink pt-8">
+      {/* Champ piège anti-robots */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+        <label htmlFor="website">Ne pas remplir</label>
+        <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" value={data.website} onChange={onChange} />
       </div>
 
       <div>
-        <label htmlFor="email" className="block text-sm text-gray-400 mb-2">Votre email</label>
-        <input
-          type="email"
-          id="email"
-          name="email"
-          required
-          value={formData.email}
-          onChange={handleChange}
-          placeholder="jean@entreprise.com"
-          className="w-full bg-dark-900 border border-dark-600 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-gold-500 transition-colors"
-        />
+        <label htmlFor="name" className="label mb-2 block">Votre nom</label>
+        <input id="name" name="name" type="text" required autoComplete="name" value={data.name} onChange={onChange} className={field} />
       </div>
 
       <div>
-        <label htmlFor="message_type" className="block text-sm text-gray-400 mb-2">Type de message</label>
-        <select
-          id="message_type"
-          name="message_type"
-          value={formData.message_type}
-          onChange={handleChange}
-          className="w-full bg-dark-900 border border-dark-600 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold-500 transition-colors"
-        >
-          {messageTypes.map(t => (
-            <option key={t.value} value={t.value}>{t.label}</option>
-          ))}
-        </select>
+        <label htmlFor="email" className="label mb-2 block">E-mail ou numéro WhatsApp</label>
+        <input id="email" name="email" type="text" required autoComplete="email" value={data.email} onChange={onChange} className={field} />
       </div>
 
-      {formData.message_type === 'Témoignage' && (
-        <div>
-          <label className="block text-sm text-gray-400 mb-2">Votre note</label>
-          <div className="flex items-center gap-1 mb-2">
-            {[1, 2, 3, 4, 5].map((star) => (
-              <button
-                key={star}
-                type="button"
-                onClick={() => handleRating(star)}
-                className="text-2xl focus:outline-none transition-colors"
-              >
-                <svg className={`w-6 h-6 ${star <= formData.rating ? 'text-gold-400' : 'text-gray-600'}`} fill="currentColor" viewBox="0 0 20 20">
-                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                </svg>
-              </button>
-            ))}
-          </div>
-          <p className="text-gray-500 text-xs">Votre avis sera examiné avant d&apos;être publié sur le site. Merci pour votre retour !</p>
-        </div>
+      <div>
+        <label htmlFor="message" className="label mb-2 block">Votre projet en quelques mots</label>
+        <textarea id="message" name="message" rows={5} required value={data.message} onChange={onChange} className={`${field} resize-none`} />
+      </div>
+
+      {status === 'error' && (
+        <p role="alert" className="border-l-2 border-accent pl-4 text-sm text-accent">
+          L’envoi a échoué. Vérifiez votre connexion et réessayez, ou écrivez-moi sur WhatsApp.
+        </p>
       )}
 
-      <div>
-        <label htmlFor="message" className="block text-sm text-gray-400 mb-2">Votre message</label>
-        <textarea
-          id="message"
-          name="message"
-          rows={5}
-          required
-          value={formData.message}
-          onChange={handleChange}
-          placeholder={placeholders[formData.message_type] || 'Écrivez votre message…'}
-          className="w-full bg-dark-900 border border-dark-600 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-gold-500 transition-colors resize-none"
-        />
-      </div>
-
-      {status === 'error' ? (
-        <div className="space-y-4">
-          <div className="bg-red-500/5 border border-red-500/20 rounded-xl p-4 flex items-start gap-3">
-            <svg className="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            <div>
-              <p className="text-red-400 text-sm font-medium mb-1">Erreur d&apos;envoi</p>
-              <p className="text-gray-500 text-xs">Une erreur est survenue. Vérifiez votre connexion et réessayez.</p>
-            </div>
-          </div>
-          <button
-            type="submit"
-            className="w-full py-4 rounded-xl font-semibold bg-gold-500 text-dark-900 hover:bg-gold-400 transition-all duration-300 shadow-lg shadow-gold-500/10 hover:shadow-gold-500/20"
-          >
-            Réessayer
-          </button>
-        </div>
-      ) : (
-        <button
-          type="submit"
-          disabled={status === 'loading'}
-          className="w-full py-4 rounded-xl font-semibold bg-gold-500 text-dark-900 hover:bg-gold-400 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-gold-500/10 hover:shadow-gold-500/20 flex items-center justify-center gap-2"
-        >
-          {status === 'loading' ? (
-            <>
-              <svg className="animate-spin w-5 h-5" fill="none" viewBox="0 0 24 24">
-                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
-              </svg>
-              <span>Envoi en cours...</span>
-            </>
-          ) : (
-            <span>Envoyer le message</span>
-          )}
-        </button>
-      )}
-
-      <p className="text-center text-gray-600 text-xs">
-        Vos informations sont confidentielles. Réponse garantie sous 24h.
-      </p>
+      <button type="submit" disabled={status === 'loading'} className="btn-primary w-full justify-center py-4 disabled:opacity-60">
+        {status === 'loading' ? 'Envoi en cours…' : <>Envoyer <span className="arrow" aria-hidden="true">→</span></>}
+      </button>
     </form>
   );
 };

@@ -1,5 +1,3 @@
-// src/app/merci/page.tsx
-
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
@@ -11,55 +9,23 @@ export const metadata: Metadata = {
 
 export default function MerciPage() {
   return (
-    <section className="min-h-screen flex items-center justify-center px-6 pt-20 relative overflow-hidden">
-      {/* Halo doré décoratif */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gold-500/5 rounded-full blur-[120px] pointer-events-none" />
-
-      <div className="relative text-center max-w-lg motion-safe:animate-fade-in">
-        
-        {/* Icône succès */}
-        <div className="w-20 h-20 rounded-2xl bg-green-500/10 border border-green-500/20 flex items-center justify-center mx-auto mb-8">
-          <svg className="w-10 h-10 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M5 13l4 4L19 7" />
-          </svg>
-        </div>
-
-        {/* Titre */}
-        <h1 className="text-3xl md:text-5xl font-display text-white mb-4">
-          Merci pour votre message.
-        </h1>
-
-        {/* Message */}
-        <p className="text-gray-400 text-lg leading-relaxed mb-3">
-          J&apos;ai bien reçu votre demande et je vous réponds personnellement sous 24h.
-        </p>
-        <p className="text-gray-600 text-sm mb-10">
-          En attendant, n&apos;hésitez pas à explorer mes réalisations.
-        </p>
-
-        {/* CTAs */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Link
-            href="/portfolio"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-gold-500 text-dark-900 rounded-xl font-semibold hover:bg-gold-400 transition-all duration-300 shadow-lg shadow-gold-500/20"
-          >
-            <span>Voir mes réalisations</span>
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-            </svg>
-          </Link>
-          <Link
-            href="/"
-            className="px-6 py-3 text-gray-400 hover:text-white transition-colors"
-          >
-            Retour à l&apos;accueil
-          </Link>
-        </div>
-
+    <section className="mx-auto flex min-h-[70vh] max-w-[1200px] flex-col justify-center px-4 py-20 motion-safe:animate-slide-up md:px-8">
+      <p className="label mb-8 flex gap-5">
+        <span className="text-accent">✓</span>
+        <span>Message envoyé</span>
+      </p>
+      <h1 className="max-w-[14ch] text-[clamp(2.6rem,6.5vw,5rem)] font-semibold leading-[1] tracking-[-0.04em]">
+        Merci pour votre message.
+      </h1>
+      <p className="mt-8 max-w-[40ch] text-lg text-ink-2 md:text-xl">
+        Je vous réponds personnellement sous 24 h.
+      </p>
+      <div className="mt-10 flex flex-col gap-6 sm:flex-row sm:items-center">
+        <Link href="/portfolio" className="btn-primary self-start">
+          Voir les réalisations <span className="arrow" aria-hidden="true">→</span>
+        </Link>
+        <Link href="/" className="link-u self-start">Retour à l’accueil</Link>
       </div>
     </section>
   );
 }
-
-
-

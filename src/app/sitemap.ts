@@ -24,13 +24,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly',
       priority: 0.9,
     },
-    {
-      url: `${siteConfig.url}/blog`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
   ]
+
+  const servicePages: MetadataRoute.Sitemap = ['', '/sites', '/agents-ia', '/automatisation'].map((p) => ({
+    url: `${siteConfig.url}/services${p}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly' as const,
+    priority: 0.9,
+  }))
 
   const { data: projects } = await supabase
     .from('projects')
@@ -44,17 +45,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }))
 
-  const { data: articles } = await supabase
-    .from('blog_posts')
-    .select('slug, created_at')
-    .order('created_at', { ascending: false })
-
-  const articlePages: MetadataRoute.Sitemap = (articles || []).map((article) => ({
-    url: `${siteConfig.url}/blog/${article.slug}`,
-    lastModified: new Date(article.created_at),
-    changeFrequency: 'monthly' as const,
-    priority: 0.8,
-  }))
-
-  return [...staticPages, ...projectPages, ...articlePages]
+  return [...staticPages, ...servicePages, ...projectPages]
 }

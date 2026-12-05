@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import { generatePageMetadata, siteConfig } from '@/lib/metadata';
 import { JsonLd, generateBreadcrumbSchema } from '@/lib/structured-data';
-import OffresContent from './OffresContent';
+import Closing from '@/components/home/Closing';
+import Reveal from '@/components/home/Reveal';
+import { offres, signatureFeatures, suivi } from '@/content/offres';
 
 export const metadata: Metadata = generatePageMetadata(
-  'Mes Offres — Abdoulaye Patawala',
-  'Pack Démarrage dès 12 €/an ou Pack Signature sur-mesure à partir de 230 €. Création de site internet professionnel, automatisation IA (n8n, agents IA) et accompagnement technique à Cotonou, Bénin. Architecte web indépendant en Afrique de l\'Ouest.',
+  'Offres — Abdoulaye Patawala',
+  'Pack Démarrage offert (domaine 12 €/an), Pack Signature dès 230 € et Pack Architecte sur devis. Sites, agents IA et plateformes, avec un suivi de 3 mois inclus. Cotonou, Bénin.',
   '/offres'
 );
 
@@ -13,6 +15,8 @@ const breadcrumbSchema = generateBreadcrumbSchema([
   { name: 'Accueil', url: siteConfig.url },
   { name: 'Offres', url: `${siteConfig.url}/offres` },
 ]);
+
+const provider = { '@type': 'Person', name: siteConfig.author, url: siteConfig.url };
 
 const offersSchema = {
   '@context': 'https://schema.org',
@@ -24,23 +28,9 @@ const offersSchema = {
       item: {
         '@type': 'Service',
         name: 'Pack Démarrage',
-        description: 'Présence en ligne clé en main pour professionnels à Cotonou : maquette prête à l\'emploi, nom de domaine .com, bouton WhatsApp et hébergement inclus. Idéal pour tester sa visibilité en ligne au Bénin.',
-        provider: {
-          '@type': 'Person',
-          name: siteConfig.author,
-          url: siteConfig.url,
-        },
-        areaServed: [
-          { '@type': 'Country', name: 'BJ' },
-          { '@type': 'Place', name: 'Afrique de l\'Ouest' },
-        ],
-        offers: {
-          '@type': 'Offer',
-          price: '12',
-          priceCurrency: 'EUR',
-          priceValidUntil: '2027-12-31',
-          availability: 'https://schema.org/InStock',
-        },
+        description: 'Site fonctionnel avec les informations de base de votre activité, connecté à WhatsApp, avec nom de domaine et hébergement pour 1 an.',
+        provider,
+        offers: { '@type': 'Offer', price: '12', priceCurrency: 'EUR', availability: 'https://schema.org/InStock' },
       },
     },
     {
@@ -49,74 +39,164 @@ const offersSchema = {
       item: {
         '@type': 'Service',
         name: 'Pack Signature',
-        description: 'Site professionnel sur-mesure à partir de 230 € : design personnalisé, SEO, formulaire intelligent. Options sur devis : automatisation n8n, agents IA, espace client sécurisé, intégration CRM. Accompagnement technique de 3 mois inclus.',
-        provider: {
-          '@type': 'Person',
-          name: siteConfig.author,
-          url: siteConfig.url,
-        },
-        areaServed: [
-          { '@type': 'Country', name: 'BJ' },
-          { '@type': 'Place', name: 'Afrique de l\'Ouest' },
-        ],
-        offers: {
-          '@type': 'Offer',
-          price: '230',
-          priceCurrency: 'EUR',
-          priceValidUntil: '2027-12-31',
-          availability: 'https://schema.org/InStock',
-        },
+        description: 'Site vitrine multilingue de 5 pages avec vos propres images et un espace de gestion pour modifier vos contenus.',
+        provider,
+        offers: { '@type': 'Offer', price: '230', priceCurrency: 'EUR', availability: 'https://schema.org/InStock' },
+      },
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      item: {
+        '@type': 'Service',
+        name: 'Pack Architecte',
+        description: 'Projet 100 % sur-mesure sur devis : agents IA, automatisations, plateformes et applications, après une étude de votre besoin.',
+        provider,
       },
     },
   ],
 };
 
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'Combien coûte la création d\'un site internet professionnel à Cotonou ?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Abdoulaye Patawala propose deux formules : le Pack Démarrage à 12 €/an (≈ 8 000 FCFA) pour une présence en ligne simple avec domaine .com et hébergement, et le Pack Signature à partir de 230 € (≈ 150 000 FCFA) pour un site sur-mesure avec design personnalisé, SEO et accompagnement de 3 mois. Les fonctionnalités avancées (automatisation, agents IA, espace client) sont disponibles sur devis.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Qui est Abdoulaye Patawala ?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Abdoulaye Patawala est un architecte web et automatisation basé à Cotonou, au Bénin. Il conçoit des plateformes sur-mesure, des systèmes automatisés avec n8n, et des agents IA pour les entreprises, cabinets et institutions en Afrique de l\'Ouest. Il travaille avec Next.js, TypeScript, Supabase et les outils d\'intelligence artificielle.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Quelle est la différence entre le Pack Démarrage et le Pack Signature ?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Le Pack Démarrage (12 €/an) offre une maquette de site prête à l\'emploi avec domaine .com et hébergement — idéal pour tester sa présence en ligne. Le Pack Signature (à partir de 230 €) est un site entièrement conçu sur-mesure : design unique, SEO, formulaire intelligent et 3 mois d\'accompagnement. Les options avancées comme l\'automatisation n8n, les agents IA ou l\'espace client sécurisé sont disponibles sur devis selon les besoins.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Peut-on ajouter de l\'automatisation ou un agent IA à son site ?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Oui. Avec le Pack Signature, des fonctionnalités avancées sont disponibles sur devis : automatisation des tâches avec n8n et IA, chatbots et agents IA sur-mesure, espace client sécurisé, et intégration de systèmes externes (CRM, paiement, WhatsApp). Le tarif final s\'adapte aux besoins réels du projet.',
-      },
-    },
-  ],
-};
+const rows = [
+  { label: 'Pour qui', get: (i: number) => <p>{offres[i].forWho}</p> },
+  {
+    label: 'Vous recevez',
+    get: (i: number) => (
+      <>
+        <ul>
+          {offres[i].receives.map((r) => (
+            <li key={r} className="border-t border-rule py-2 first:border-t-0 first:pt-0">{r}</li>
+          ))}
+        </ul>
+        {offres[i].limit && <p className="mt-3 text-sm text-ink-2">{offres[i].limit}</p>}
+      </>
+    ),
+  },
+  { label: 'Suivi', get: () => <p>3 mois inclus, hors ajouts futurs.</p> },
+];
 
 export default function OffresPage() {
   return (
     <>
       <JsonLd data={breadcrumbSchema} />
       <JsonLd data={offersSchema} />
-      <JsonLd data={faqSchema} />
-      <OffresContent />
+
+      <section className="mx-auto max-w-[1200px] px-4 pb-14 pt-14 motion-safe:animate-slide-up md:px-8 md:pb-20 md:pt-24">
+        <p className="label mb-8 flex gap-5">
+          <span className="text-accent">00</span>
+          <span>Offres</span>
+        </p>
+        <h1 className="max-w-[14ch] text-[clamp(2.6rem,6.5vw,5rem)] font-semibold leading-[1] tracking-[-0.04em]">
+          Choisissez votre point de départ.
+        </h1>
+        <p className="mt-8 max-w-[44ch] text-lg text-ink-2 md:text-xl">
+          Trois offres. Le suivi de 3 mois est inclus dans chacune.
+        </p>
+      </section>
+
+      {/* Desktop : fiche comparative */}
+      <section aria-label="Comparatif des offres" className="mx-auto hidden max-w-[1200px] px-8 lg:block">
+        <Reveal>
+        <table className="w-full table-fixed border-collapse text-left">
+          <caption className="sr-only">Comparatif des trois offres</caption>
+          <colgroup>
+            <col className="w-[170px]" />
+            <col />
+            <col />
+            <col />
+          </colgroup>
+          <thead>
+            <tr className="border-t border-ink align-top">
+              <td />
+              {offres.map((o) => (
+                <th key={o.id} scope="col" className="border-l border-rule px-6 pb-8 pt-8 font-normal">
+                  <span className="label block">{o.name}</span>
+                  <span className="mt-3 block text-5xl font-semibold tracking-tight">{o.price}</span>
+                  <span className="mt-2 block text-ink-2">{o.priceNote}</span>
+                  <a href={o.href} target="_blank" rel="noopener noreferrer" className="btn-primary mt-6">
+                    {o.cta} <span className="arrow" aria-hidden="true">→</span>
+                  </a>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.label} className="border-t border-rule align-top">
+                <th scope="row" className="label py-7 pr-4 font-normal">{r.label}</th>
+                {offres.map((o, i) => (
+                  <td key={o.id} className="border-l border-rule px-6 py-7">{r.get(i)}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        </Reveal>
+      </section>
+
+      {/* Mobile : une fiche par offre */}
+      <section aria-label="Les offres" className="lg:hidden">
+        {offres.map((o, i) => (
+          <Reveal key={o.id}>
+          <article className="border-t border-ink px-4 py-10 md:px-8">
+            <div className="mx-auto max-w-[1200px]">
+              <p className="label flex gap-4"><span className="text-accent">0{i + 1}</span><span>{o.name}</span></p>
+              <p className="mt-4 text-5xl font-semibold tracking-tight">{o.price}</p>
+              <p className="mt-2 text-ink-2">{o.priceNote}</p>
+
+              <dl className="mt-8">
+                {rows.map((r) => (
+                  <div key={r.label} className="border-t border-rule py-4">
+                    <dt className="label mb-2">{r.label}</dt>
+                    <dd>{r.get(i)}</dd>
+                  </div>
+                ))}
+              </dl>
+
+              <a href={o.href} target="_blank" rel="noopener noreferrer" className="btn-primary mt-4 w-full justify-center py-4">
+                {o.cta} <span className="arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+          </Reveal>
+        ))}
+      </section>
+
+      {/* Détail du Pack Signature */}
+      <section className="mt-16 border-t border-rule py-16 md:mt-24 md:py-24">
+        <Reveal>
+        <div className="mx-auto grid max-w-[1200px] gap-10 px-4 md:px-8 lg:grid-cols-[1fr_2fr]">
+          <p className="label self-start"><span className="mr-5 text-accent">01</span>Pack Signature en détail</p>
+          <ol className="grid border-t border-ink sm:grid-cols-2 sm:gap-x-10">
+            {signatureFeatures.map((f, i) => (
+              <li key={f} className="flex gap-4 border-b border-rule py-4">
+                <span className="label text-accent">0{i + 1}</span>
+                <span>{f}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+        </Reveal>
+      </section>
+
+      {/* Le suivi */}
+      <section className="border-t border-rule py-16 md:py-24">
+        <Reveal>
+        <div className="mx-auto grid max-w-[1200px] gap-10 px-4 md:px-8 lg:grid-cols-[1fr_2fr]">
+          <p className="label self-start"><span className="mr-5 text-accent">02</span>Le suivi de 3 mois</p>
+          <dl className="border-t border-ink">
+            {suivi.map((s) => (
+              <div key={s.k} className="grid gap-1 border-b border-rule py-5 md:grid-cols-[180px_1fr] md:gap-6">
+                <dt className="label">{s.k}</dt>
+                <dd className="text-lg">{s.v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        </Reveal>
+      </section>
+
+      <Closing />
     </>
   );
 }

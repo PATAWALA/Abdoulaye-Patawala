@@ -2,35 +2,22 @@ import Link from 'next/link';
 
 export default function NotFound() {
   return (
-    <section className="min-h-screen flex items-center justify-center px-6">
-      <div className="text-center max-w-lg motion-safe:animate-fade-in">
-        {/* Code erreur */}
-        <p className="text-8xl lg:text-9xl font-display text-gold-400/20 select-none">404</p>
-
-        {/* Message */}
-        <h1 className="text-2xl md:text-4xl font-display text-white mt-6 mb-4">
-          Page introuvable
-        </h1>
-        <p className="text-gray-400 text-lg leading-relaxed mb-10">
-          La page que vous cherchez n'existe pas ou a été déplacée. 
-          Pas d'inquiétude, le meilleur reste à découvrir.
-        </p>
-
-        {/* CTAs */}
-        <div className="flex flex-wrap items-center justify-center gap-4">
-          <Link
-            href="/"
-            className="px-6 py-3 bg-gold-500 text-dark-900 rounded-xl font-semibold hover:bg-gold-400 transition-colors"
-          >
-            Retour à l'accueil
-          </Link>
-          <Link
-            href="/#contact"
-            className="px-6 py-3 border border-gold-500 text-gold-500 rounded-xl font-semibold hover:bg-gold-500 hover:text-dark-900 transition-all"
-          >
-            Me contacter
-          </Link>
-        </div>
+    <section className="mx-auto flex min-h-[70vh] max-w-[1200px] flex-col justify-center px-4 py-20 motion-safe:animate-slide-up md:px-8">
+      <p className="label mb-8 flex gap-5">
+        <span className="text-accent">404</span>
+        <span>Page introuvable</span>
+      </p>
+      <h1 className="max-w-[14ch] text-[clamp(2.6rem,6.5vw,5rem)] font-semibold leading-[1] tracking-[-0.04em]">
+        Cette page n’existe pas.
+      </h1>
+      <p className="mt-8 max-w-[40ch] text-lg text-ink-2 md:text-xl">
+        Elle a peut-être été déplacée.
+      </p>
+      <div className="mt-10 flex flex-col gap-6 sm:flex-row sm:items-center">
+        <Link href="/" className="btn-primary self-start">
+          Retour à l’accueil <span className="arrow" aria-hidden="true">→</span>
+        </Link>
+        <Link href="/contact" className="link-u self-start">Parler de mon projet</Link>
       </div>
     </section>
   );

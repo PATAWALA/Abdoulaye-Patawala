@@ -23,12 +23,19 @@ const nextConfig: NextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
   },
 
-  // Ta config expérimentale
-  experimental: {
-    optimizeCss: true,
+  async redirects() {
+    return [
+      { source: '/accueil', destination: '/', permanent: true },
+      { source: '/home', destination: '/', permanent: true },
+      { source: '/projets', destination: '/portfolio', permanent: true },
+      { source: '/projects', destination: '/portfolio', permanent: true },
+      { source: '/blog', destination: '/', permanent: true },
+      { source: '/blog/:slug', destination: '/', permanent: true },
+      { source: '/articles', destination: '/', permanent: true },
+    ]
   },
 
-  // Headers de sécurité SEO
+  // Headers de sécurité
   async headers() {
     return [
       {
@@ -49,10 +56,6 @@ const nextConfig: NextConfig = {
           {
             key: 'X-Frame-Options',
             value: 'DENY'
-          },
-          {
-            key: 'X-XSS-Protection',
-            value: '1; mode=block'
           },
           {
             key: 'Referrer-Policy',
