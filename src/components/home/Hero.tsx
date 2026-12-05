@@ -18,7 +18,7 @@ export default function Hero() {
   } = getImageProps({ ...common, alt: 'Abdoulaye Patawala, architecte web', src: '/images/hero-mobile.png' });
 
   return (
-    <section className="mx-auto max-w-[1200px] px-4 pb-16 pt-5 md:px-8 md:pb-28 md:pt-8">
+    <section className="mx-auto max-w-[1200px] px-4 pb-16 pt-10 md:px-8 md:pb-28 md:pt-8">
       <div className="grid items-end gap-14 lg:grid-cols-[7fr_5fr] lg:gap-16">
         <div className="motion-safe:animate-slide-up">
           <h1 className="max-w-[13ch] text-[clamp(2.6rem,6.2vw,5.4rem)] font-semibold leading-[0.99] tracking-[-0.04em]">
