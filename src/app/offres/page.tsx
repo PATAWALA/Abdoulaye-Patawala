@@ -65,7 +65,7 @@ const rows = [
       <>
         <ul>
           {offres[i].receives.map((r) => (
-            <li key={r} className="border-t border-rule py-2 first:border-t-0 first:pt-0">{r}</li>
+            <li key={r} className="py-1.5 first:pt-0">{r}</li>
           ))}
         </ul>
         {offres[i].limit && <p className="mt-3 text-sm text-ink-2">{offres[i].limit}</p>}
@@ -122,7 +122,7 @@ export default function OffresPage() {
           </thead>
           <tbody>
             {rows.map((r) => (
-              <tr key={r.label} className="border-t border-rule align-top">
+              <tr key={r.label} className="align-top">
                 <th scope="row" className="label py-7 pr-4 font-normal">{r.label}</th>
                 {offres.map((o, i) => (
                   <td key={o.id} className="border-l border-rule px-6 py-7">{r.get(i)}</td>
@@ -146,7 +146,7 @@ export default function OffresPage() {
 
               <dl className="mt-8">
                 {rows.map((r) => (
-                  <div key={r.label} className="border-t border-rule py-4">
+                  <div key={r.label} className="py-3">
                     <dt className="label mb-2">{r.label}</dt>
                     <dd>{r.get(i)}</dd>
                   </div>
@@ -169,7 +169,7 @@ export default function OffresPage() {
           <p className="label self-start"><span className="mr-5 text-accent">01</span>Pack Signature en détail</p>
           <ol className="grid border-t border-ink sm:grid-cols-2 sm:gap-x-10">
             {signatureFeatures.map((f, i) => (
-              <li key={f} className="flex gap-4 border-b border-rule py-4">
+              <li key={f} className="flex gap-4 py-2.5">
                 <span className="label text-accent">0{i + 1}</span>
                 <span>{f}</span>
               </li>
@@ -186,7 +186,7 @@ export default function OffresPage() {
           <p className="label self-start"><span className="mr-5 text-accent">02</span>Le suivi de 3 mois</p>
           <dl className="border-t border-ink">
             {suivi.map((s) => (
-              <div key={s.k} className="grid gap-1 border-b border-rule py-5 md:grid-cols-[180px_1fr] md:gap-6">
+              <div key={s.k} className="grid gap-1 py-3 md:grid-cols-[180px_1fr] md:gap-6">
                 <dt className="label">{s.k}</dt>
                 <dd className="text-lg">{s.v}</dd>
               </div>

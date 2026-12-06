@@ -86,8 +86,8 @@ body {
   .case-body p { color: var(--color-ink-2); }
   .case-body strong { color: var(--color-ink); font-weight: 600; }
   .case-body h3 { font-size: 1.3rem; font-weight: 600; letter-spacing: -0.02em; margin-top: 2rem; }
-  .case-body ul, .case-body ol { padding-left: 0; list-style: none; border-top: 1px solid var(--color-ink); }
-  .case-body li { padding: 0.65rem 0; border-bottom: 1px solid var(--color-rule); color: var(--color-ink-2); }
+  .case-body ul, .case-body ol { padding-left: 0; list-style: none; }
+  .case-body li { padding: 0.35rem 0; color: var(--color-ink-2); }
   .case-body a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
   .case-body blockquote { border-left: 2px solid var(--color-accent); padding-left: 1.25rem; font-style: normal; color: var(--color-ink); }
 }

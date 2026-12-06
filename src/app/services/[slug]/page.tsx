@@ -24,6 +24,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const sectionClass = 'border-t border-rule py-16 md:py-24'
 const gridClass = 'mx-auto grid max-w-[1200px] gap-10 px-4 md:grid-cols-[1fr_2fr] md:px-8'
 
+/** Liste sans filets : un petit repère brique devant chaque ligne. */
+function MarkList({ items, large = false }: { items: string[]; large?: boolean }) {
+  return (
+    <ul className="space-y-3.5">
+      {items.map((t) => (
+        <li key={t} className={`flex items-start gap-4 ${large ? 'text-lg md:text-xl' : 'text-ink-2'}`}>
+          <span aria-hidden="true" className={`mt-[0.6em] size-2 shrink-0 rounded-[2px] bg-accent ${large ? 'md:mt-[0.65em]' : ''}`} />
+          <span>{t}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 export default async function ServicePage({ params }: Props) {
   const { slug } = await params
   const s = getService(slug)
@@ -69,12 +83,8 @@ export default async function ServicePage({ params }: Props) {
             <h2 className="label self-start"><span className="mr-5 text-accent">{num()}</span>Le principe</h2>
             <div>
               <p className="max-w-[56ch] text-lg md:text-xl">{s.intro}</p>
-              <p className="label mb-3 mt-10">Pour qui</p>
-              <ul className="border-t border-ink">
-                {s.forWho.map((w) => (
-                  <li key={w} className="border-b border-rule py-4 text-ink-2">{w}</li>
-                ))}
-              </ul>
+              <p className="label mb-4 mt-12">Pour qui</p>
+              <MarkList items={s.forWho} />
             </div>
           </div>
         </Reveal>
@@ -86,12 +96,8 @@ export default async function ServicePage({ params }: Props) {
           <div className={gridClass}>
             <h2 className="label self-start"><span className="mr-5 text-accent">{num()}</span>Ce que je livre</h2>
             <div>
-              <ul className="border-t border-ink">
-                {s.delivers.map((d) => (
-                  <li key={d} className="border-b border-rule py-5 text-lg md:text-xl">{d}</li>
-                ))}
-              </ul>
-              <Link href="/contact" className="btn-primary mt-10">
+              <MarkList items={s.delivers} large />
+              <Link href="/contact" className="btn-primary mt-12">
                 Décrire mon besoin <span className="arrow" aria-hidden="true">→</span>
               </Link>
             </div>
@@ -99,26 +105,28 @@ export default async function ServicePage({ params }: Props) {
         </Reveal>
       </section>
 
-      {/* Outils, par catégorie */}
+      {/* Outils : un seul cadre, classés par catégorie */}
       <section className={sectionClass}>
         <Reveal>
           <div className={gridClass}>
             <h2 className="label self-start"><span className="mr-5 text-accent">{num()}</span>Mes outils</h2>
-            <div className="space-y-10">
-              {s.toolGroups.map((g) => (
-                <div key={g.label}>
-                  <h3 className="label mb-1">{g.label}</h3>
-                  <ul className="grid grid-cols-2 border-t border-ink sm:grid-cols-3">
-                    {g.tools.map((t) => (
-                      <li key={t.name} className="flex items-center gap-4 border-b border-rule py-5">
-                        <ToolLogo tool={t} />
-                        <span className="font-semibold">{t.name}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-              {s.toolsNote && <p className="max-w-[56ch] text-ink-2">{s.toolsNote}</p>}
+            <div>
+              <div className="space-y-9 rounded-ui border border-ink p-6 md:p-8">
+                {s.toolGroups.map((g) => (
+                  <div key={g.label}>
+                    <h3 className="label mb-4">{g.label}</h3>
+                    <ul className="flex flex-wrap gap-x-9 gap-y-4">
+                      {g.tools.map((t) => (
+                        <li key={t.name} className="flex items-center gap-3">
+                          <ToolLogo tool={t} size={26} />
+                          <span className="font-semibold">{t.name}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+              {s.toolsNote && <p className="mt-6 max-w-[56ch] text-ink-2">{s.toolsNote}</p>}
             </div>
           </div>
         </Reveal>
@@ -160,18 +168,21 @@ export default async function ServicePage({ params }: Props) {
         </Reveal>
       </section>
 
-      {/* Autres services : maillage interne */}
+      {/* Autres services : maillage interne, en cartes */}
       <section className={sectionClass}>
         <Reveal>
           <div className={gridClass}>
             <h2 className="label self-start"><span className="mr-5 text-accent">{num()}</span>Voir aussi</h2>
-            <ul className="border-t border-ink">
+            <ul className="grid gap-4 sm:grid-cols-2">
               {others.map((o) => (
-                <li key={o.slug} className="border-b border-rule">
-                  <Link href={`/services/${o.slug}`} className="group flex items-center justify-between gap-4 py-5 hover:text-accent">
+                <li key={o.slug}>
+                  <Link
+                    href={`/services/${o.slug}`}
+                    className="group flex h-full flex-col justify-between gap-6 rounded-ui border border-ink p-6 transition-colors hover:bg-paper-2"
+                  >
                     <span>
-                      <span className="block text-2xl font-semibold tracking-tight">{o.name}</span>
-                      <span className="mt-1 block text-ink-2">{o.summary}</span>
+                      <span className="block text-2xl font-semibold tracking-tight transition-colors group-hover:text-accent">{o.name}</span>
+                      <span className="mt-2 block text-ink-2">{o.summary}</span>
                     </span>
                     <span aria-hidden="true" className="text-xl text-accent transition-transform group-hover:translate-x-1">→</span>
                   </Link>

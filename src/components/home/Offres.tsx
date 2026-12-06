@@ -48,9 +48,9 @@ export default function Offres() {
             <h3 className="mt-4 text-4xl font-semibold tracking-tight md:text-5xl">{o.price}</h3>
             <p className="mt-2 text-ink-2">{o.note}</p>
             <p className="mt-6 font-semibold">{o.forWho}</p>
-            <ul className="mt-3">
+            <ul className="mt-4">
               {o.items.map((it) => (
-                <li key={it} className="border-t border-rule py-2.5 text-ink-2">{it}</li>
+                <li key={it} className="py-1.5 text-ink-2">{it}</li>
               ))}
             </ul>
             <a
@@ -65,7 +65,7 @@ export default function Offres() {
         ))}
       </div>
 
-      <div className="mt-10 flex flex-col gap-4 border-t border-rule pt-8 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-12 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="label">Suivi de 3 mois inclus avec chaque offre</p>
         <Link href="/offres" className="link-u self-start sm:self-auto">Le détail des offres →</Link>
       </div>

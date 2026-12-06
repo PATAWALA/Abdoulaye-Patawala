@@ -22,11 +22,11 @@ export default function ContactPage() {
           </h1>
           <p className="mt-6 max-w-[40ch] text-lg text-ink-2">Je réponds personnellement sous 24 h.</p>
           <div className="mt-10 border-t border-ink">
-            <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between border-b border-rule py-5 hover:text-accent">
+            <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between py-4 hover:text-accent">
               <span className="font-semibold">Écrire sur WhatsApp</span>
               <span aria-hidden="true" className="text-xl text-accent transition-transform group-hover:translate-x-1">→</span>
             </a>
-            <p className="border-b border-rule py-5"><span className="label mr-4">Lieu</span>Cotonou, Bénin · à distance</p>
+            <p className="py-4"><span className="label mr-4">Lieu</span>Cotonou, Bénin · à distance</p>
           </div>
         </div>
         <ContactForm />

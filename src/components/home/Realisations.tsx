@@ -88,7 +88,7 @@ export default async function Realisations() {
         </div>
       )}
 
-      <div className="mt-16 border-t border-rule pt-8">
+      <div className="mt-16">
         <Link href="/portfolio" className="link-u">Toutes les réalisations →</Link>
       </div>
     </Sheet>
