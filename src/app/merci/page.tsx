@@ -11,7 +11,7 @@ export default function MerciPage() {
   return (
     <section className="mx-auto flex min-h-[70vh] max-w-[1200px] flex-col justify-center px-4 py-20 motion-safe:animate-slide-up md:px-8">
       <p className="label mb-8 flex gap-5">
-        <span className="text-accent">✓</span>
+        <span className="text-success">✓</span>
         <span>Message envoyé</span>
       </p>
       <h1 className="max-w-[14ch] text-[clamp(2.6rem,6.5vw,5rem)] font-semibold leading-[1] tracking-[-0.04em]">

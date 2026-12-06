@@ -53,7 +53,7 @@ export default function Hero() {
             </picture>
 
             {/* Badge d'expérience : sur le bras qui pend (à gauche sur desktop, à droite sur mobile) */}
-            <div className="absolute bottom-3 right-0 flex items-baseline gap-2.5 border border-ink bg-paper px-3 py-2 lg:left-0 lg:right-auto">
+            <div className="absolute bottom-3 right-0 flex items-baseline gap-2.5 rounded-ui border border-ink bg-paper px-3 py-2 lg:left-0 lg:right-auto">
               <span className="text-3xl font-semibold leading-none tracking-tight">4</span>
               <span className="label leading-tight">ans<br />d’expérience</span>
             </div>

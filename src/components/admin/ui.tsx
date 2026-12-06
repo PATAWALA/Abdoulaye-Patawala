@@ -2,13 +2,13 @@ import React from 'react';
 
 /** Styles communs de l'admin — mêmes jetons que le site (papier, encre, brique). */
 export const field =
-  'w-full border border-ink bg-paper px-4 py-3 text-ink placeholder:text-ink-2/60 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent';
+  'w-full rounded-ui border border-ink bg-paper px-4 py-3 text-ink placeholder:text-ink-2/60 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent';
 
 export const btnOutline =
-  'inline-flex items-center justify-center border border-ink bg-paper px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-paper disabled:opacity-50';
+  'inline-flex items-center justify-center rounded-ui border border-ink bg-paper px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-paper disabled:opacity-50';
 
 export const btnDanger =
-  'inline-flex items-center justify-center border border-accent bg-paper px-4 py-2.5 text-sm font-semibold text-accent transition-colors hover:bg-accent hover:text-white disabled:opacity-50';
+  'inline-flex items-center justify-center rounded-ui border border-accent bg-paper px-4 py-2.5 text-sm font-semibold text-accent transition-colors hover:bg-accent hover:text-white disabled:opacity-50';
 
 export function PageHead({
   label,
@@ -48,7 +48,7 @@ export function Badge({ children, tone = 'neutral' }: { children: React.ReactNod
     ink: 'border-ink bg-ink text-paper',
   };
   return (
-    <span className={`inline-block border px-2 py-0.5 font-mono text-[0.68rem] uppercase tracking-[0.12em] ${tones[tone]}`}>
+    <span className={`inline-block rounded-ui border px-2 py-0.5 font-mono text-[0.68rem] uppercase tracking-[0.12em] ${tones[tone]}`}>
       {children}
     </span>
   );

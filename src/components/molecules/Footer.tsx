@@ -54,7 +54,7 @@ const Footer: React.FC = () => (
             href={whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-7 inline-flex items-center gap-2 border border-paper/40 px-5 py-3 font-semibold transition-colors hover:border-white hover:bg-white hover:text-ink"
+            className="mt-7 inline-flex items-center gap-2 rounded-ui border border-paper/40 px-5 py-3 font-semibold transition-colors hover:border-white hover:bg-white hover:text-ink"
           >
             Écrire sur WhatsApp <span aria-hidden="true">→</span>
           </a>

@@ -85,7 +85,7 @@ export default async function CaseStudyPage({ params }: Props) {
         </header>
 
         <div className="mx-auto max-w-[1200px] px-4 md:px-8">
-          <div className="relative aspect-[16/9] overflow-hidden border border-rule bg-paper-2">
+          <div className="relative aspect-[16/9] overflow-hidden rounded-ui border border-rule bg-paper-2">
             <Image
               src={project.image_url}
               alt={project.title}

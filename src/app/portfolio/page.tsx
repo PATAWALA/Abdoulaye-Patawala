@@ -66,7 +66,7 @@ export default async function PortfolioPage() {
                 className="group mx-auto grid max-w-[1200px] gap-8 px-4 md:px-8 lg:grid-cols-12 lg:items-center lg:gap-12"
               >
                 <div className={`lg:col-span-7 ${i % 2 === 1 ? 'lg:order-2' : ''}`}>
-                  <div className="relative aspect-[4/3] overflow-hidden border border-rule bg-paper-2">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-ui border border-rule bg-paper-2">
                     <Image
                       src={p.image_url}
                       alt={p.title}

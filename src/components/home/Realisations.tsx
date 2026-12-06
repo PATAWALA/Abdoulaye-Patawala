@@ -62,7 +62,7 @@ export default async function Realisations() {
               <article key={p.id} className={first ? 'md:col-span-7' : 'md:col-span-5'}>
                 <Link href={href} className="group block">
                   <div
-                    className={`relative overflow-hidden border border-rule bg-paper-2 ${
+                    className={`relative overflow-hidden rounded-ui border border-rule bg-paper-2 ${
                       first ? 'aspect-[4/3]' : 'aspect-[4/3] md:aspect-[4/5]'
                     }`}
                   >

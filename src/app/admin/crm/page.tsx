@@ -62,7 +62,7 @@ export default function AdminCRMPage() {
             role="tab"
             aria-selected={activeFilter === s.value}
             onClick={() => setActiveFilter(s.value)}
-            className={`border px-4 py-2 text-sm font-semibold transition-colors ${
+            className={`rounded-ui border px-4 py-2 text-sm font-semibold transition-colors ${
               activeFilter === s.value ? 'border-ink bg-ink text-paper' : 'border-ink bg-paper text-ink hover:bg-paper-2'
             }`}
           >

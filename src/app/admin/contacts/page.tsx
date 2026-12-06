@@ -78,7 +78,7 @@ export default function AdminContactsPage() {
             role="tab"
             aria-selected={filter === f.value}
             onClick={() => setFilter(f.value)}
-            className={`border px-4 py-2 text-sm font-semibold transition-colors ${
+            className={`rounded-ui border px-4 py-2 text-sm font-semibold transition-colors ${
               filter === f.value ? 'border-ink bg-ink text-paper' : 'border-ink bg-paper text-ink hover:bg-paper-2'
             }`}
           >

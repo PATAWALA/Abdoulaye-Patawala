@@ -9,6 +9,10 @@
   --color-rule: rgb(20 17 15 / 0.14);
   --color-accent: #b93015;
   --color-accent-dark: #8e2410;
+  /* Arrondi des boutons, champs et cadres. 0 = angles droits. */
+  --radius-ui: 16px;
+  --color-success: #1f6b3a;
+  --color-success-bg: #e3eddc;
   --font-body: var(--font-bricolage), system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
   --animate-fade-in: fadeIn 0.6s ease-out forwards;
@@ -54,7 +58,7 @@ body {
     background: var(--color-accent, #b93015);
     color: #fff;
     padding: 0.85rem 1.35rem;
-    border-radius: 2px;
+    border-radius: var(--radius-ui);
     font-weight: 600;
     font-size: 0.95rem;
     transition: background-color 0.2s;

@@ -90,7 +90,7 @@ const Sidebar: React.FC = () => {
           aria-controls="admin-menu"
           aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
           onClick={() => setOpen((v) => !v)}
-          className="flex h-10 w-10 flex-col items-center justify-center gap-[6px] border border-ink"
+          className="flex h-10 w-10 flex-col items-center justify-center gap-[6px] rounded-ui border border-ink"
         >
           <span className={`h-[2px] w-5 bg-ink transition-transform duration-200 ${open ? 'translate-y-[4px] rotate-45' : ''}`} />
           <span className={`h-[2px] w-5 bg-ink transition-transform duration-200 ${open ? '-translate-y-[4px] -rotate-45' : ''}`} />

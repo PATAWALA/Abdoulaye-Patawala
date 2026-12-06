@@ -2,7 +2,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 const field =
-  'w-full border border-ink bg-paper px-4 py-3.5 text-ink placeholder:text-ink-2/60 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent';
+  'w-full rounded-ui border border-ink bg-paper px-4 py-3.5 text-ink placeholder:text-ink-2/60 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent';
 
 const ContactForm: React.FC = () => {
   const doneRef = useRef<HTMLDivElement>(null);
@@ -38,9 +38,9 @@ const ContactForm: React.FC = () => {
 
   if (status === 'sent') {
     return (
-      <div ref={doneRef} tabIndex={-1} role="status" className="border border-ink bg-paper-2 p-8 outline-none motion-safe:animate-slide-up md:p-10">
-        <span aria-hidden="true" className="flex size-12 items-center justify-center bg-accent text-2xl text-white">✓</span>
-        <p className="label mt-8">Message envoyé</p>
+      <div ref={doneRef} tabIndex={-1} role="status" className="rounded-ui border border-success bg-success-bg p-8 outline-none motion-safe:animate-slide-up md:p-10">
+        <span aria-hidden="true" className="flex size-12 items-center justify-center bg-success text-2xl text-white">✓</span>
+        <p className="label mt-8 !text-success">Message envoyé</p>
         <h2 className="mt-3 text-3xl font-semibold leading-tight tracking-tight md:text-4xl">Merci, j’ai bien reçu votre message.</h2>
         <p className="mt-4 max-w-[40ch] text-ink-2">Je vous réponds personnellement sous 24 h.</p>
         <button

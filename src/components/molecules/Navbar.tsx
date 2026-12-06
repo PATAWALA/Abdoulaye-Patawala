@@ -114,7 +114,7 @@ const Navbar: React.FC = () => {
 
               {l.children && (
                 <div className="invisible absolute left-1/2 top-full w-72 -translate-x-1/2 pt-3 opacity-0 transition-opacity duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-                  <ul className="border border-ink bg-paper py-2">
+                  <ul className="rounded-ui border border-ink bg-paper py-2">
                     {services.map((s) => (
                       <li key={s.slug}>
                         <Link
@@ -145,7 +145,7 @@ const Navbar: React.FC = () => {
             aria-controls="menu-mobile"
             aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
             onClick={() => setOpen((v) => !v)}
-            className="flex h-11 w-11 flex-col items-center justify-center gap-[6px] border border-ink lg:hidden"
+            className="flex h-11 w-11 flex-col items-center justify-center gap-[6px] rounded-ui border border-ink lg:hidden"
           >
             <span className={`h-[2px] w-5 bg-ink transition-transform duration-200 ${open ? 'translate-y-[4px] rotate-45' : ''}`} />
             <span className={`h-[2px] w-5 bg-ink transition-transform duration-200 ${open ? '-translate-y-[4px] -rotate-45' : ''}`} />

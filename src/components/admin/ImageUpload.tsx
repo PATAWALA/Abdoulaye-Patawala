@@ -77,7 +77,7 @@ const ImageUpload: React.FC<ImageUploadProps> = ({ onUpload, currentImage }) => 
   return (
     <div>
       <p className="label mb-2">Image du projet <span className="text-accent">*</span></p>
-      <div className="border border-dashed border-ink bg-paper transition-colors hover:bg-paper-2">
+      <div className="overflow-hidden rounded-ui border border-dashed border-ink bg-paper transition-colors hover:bg-paper-2">
         <input
           type="file"
           accept="image/*"
@@ -91,7 +91,7 @@ const ImageUpload: React.FC<ImageUploadProps> = ({ onUpload, currentImage }) => 
           className="block cursor-pointer p-4 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-accent"
         >
           {preview ? (
-            <div className="relative aspect-video w-full overflow-hidden">
+            <div className="relative aspect-video w-full overflow-hidden rounded-[calc(var(--radius-ui)-4px)]">
               <Image src={preview} alt="Aperçu de l’image du projet" fill className="object-cover" sizes="(max-width: 1000px) 100vw, 800px" />
             </div>
           ) : null}
