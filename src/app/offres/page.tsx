@@ -7,7 +7,7 @@ import { offres, signatureFeatures, suivi } from '@/content/offres';
 
 export const metadata: Metadata = generatePageMetadata(
   'Offres — Abdoulaye Patawala',
-  'Pack Démarrage offert (domaine 12 €/an), Pack Signature dès 230 € et Pack Architecte sur devis. Sites, agents IA et plateformes, avec un suivi de 3 mois inclus. Cotonou, Bénin.',
+  'Pack Démarrage offert (domaine 12 €/an), Pack Signature dès 230 € et Pack Architecte sur devis. Sites, agents IA et plateformes, avec un suivi de 3 mois inclus. Bénin, à distance.',
   '/offres'
 );
 

@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Abdoulaye Patawala — Architecte Web & Automatisation',
     short_name: 'Patawala',
-    description: 'Sites sur-mesure, agents IA et plateformes. Cotonou, Bénin, et à distance.',
+    description: 'Sites sur-mesure, agents IA et plateformes. Bénin, à distance.',
     start_url: '/',
     display: 'standalone',
     background_color: '#F3EFE7',

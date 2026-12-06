@@ -2,9 +2,9 @@ import { Metadata } from 'next';
 
 const siteConfig = {
   name: 'Abdoulaye Patawala',
-  title: 'Abdoulaye Patawala | Architecte Web & Automatisation — Cotonou',
+  title: 'Abdoulaye Patawala | Architecte Web & Automatisation — Bénin',
   description:
-    'Architecte web & automatisation basé à Cotonou. Je conçois des sites sur-mesure, des plateformes sécurisées et des systèmes automatisés pour les entreprises, cabinets et institutions.',
+    'Architecte web & automatisation basé au Bénin, à distance. Je conçois des sites sur-mesure, des plateformes sécurisées et des systèmes automatisés pour les entreprises, cabinets et institutions.',
   url: 'https://www.patawala.com',
   ogImage: 'https://www.patawala.com/images/og-default.png',
   locale: 'fr_FR',
@@ -14,7 +14,7 @@ const siteConfig = {
     'architecte web',
     'automatisation',
     'site web sur-mesure',
-    'création site internet Cotonou',
+    'création site internet Bénin',
     'développeur web Bénin',
     'plateforme digitale entreprise',
     'automatisation IA',
@@ -38,7 +38,7 @@ const siteConfig = {
     'Automatisation IA (n8n, agents IA, WhatsApp)',
     'Accompagnement technique & maintenance',
   ],
-  location: 'Cotonou, Bénin',
+  location: 'Bénin · à distance',
   email: 'patawalaabdoulaye2003@gmail.com',
 };
 

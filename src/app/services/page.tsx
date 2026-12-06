@@ -9,7 +9,7 @@ import { allTools, services } from '@/content/serviceList';
 
 export const metadata: Metadata = generatePageMetadata(
   'Services — Abdoulaye Patawala',
-  'Sites et référencement, agents IA, automatisation : je peux vous aider de trois façons. Basé à Cotonou, Bénin, je travaille à distance partout.',
+  'Sites et référencement, agents IA, automatisation : je peux vous aider de trois façons. Basé au Bénin, je travaille à distance partout.',
   '/services'
 );
 

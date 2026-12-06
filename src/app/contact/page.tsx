@@ -26,7 +26,7 @@ export default function ContactPage() {
               <span className="font-semibold">Écrire sur WhatsApp</span>
               <span aria-hidden="true" className="text-xl text-accent transition-transform group-hover:translate-x-1">→</span>
             </a>
-            <p className="py-4"><span className="label mr-4">Lieu</span>Cotonou, Bénin · à distance</p>
+            <p className="py-4"><span className="label mr-4">Lieu</span>Bénin · à distance</p>
           </div>
         </div>
         <ContactForm />

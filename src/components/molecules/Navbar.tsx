@@ -246,7 +246,7 @@ const Navbar: React.FC = () => {
             >
               WhatsApp <span aria-hidden="true" className="text-accent">→</span>
             </a>
-            <span className="label text-right">Cotonou,<br />Bénin</span>
+            <span className="label text-right">Bénin ·<br />à distance</span>
           </div>
         </div>
       </div>

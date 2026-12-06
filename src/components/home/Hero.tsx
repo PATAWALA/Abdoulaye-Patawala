@@ -70,7 +70,7 @@ export default function Hero() {
           </div>
           <figcaption className="label mt-3 flex justify-between gap-4">
             <span>Abdoulaye Patawala</span>
-            <span>Cotonou, Bénin</span>
+            <span>Bénin · à distance</span>
           </figcaption>
         </figure>
       </div>

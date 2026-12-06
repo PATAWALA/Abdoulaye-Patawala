@@ -49,11 +49,11 @@ export const services: ServiceItem[] = [
     name: 'Sites & référencement',
     tags: 'Next.js · SEO · GEO',
     summary: 'Des sites rapides, bien placés sur Google et dans les réponses des IA.',
-    metaTitle: 'Création de site internet à Cotonou — Abdoulaye Patawala',
+    metaTitle: 'Création de site internet au Bénin — Abdoulaye Patawala',
     metaDescription:
-      'Sites sur-mesure, rapides et bien référencés sur Google et dans les moteurs IA, pour entreprises, cabinets et indépendants. Basé à Cotonou, à distance partout.',
+      'Sites sur-mesure, rapides et bien référencés sur Google et dans les moteurs IA, pour entreprises, cabinets et indépendants. Basé au Bénin, à distance partout.',
     h1: 'Un site rapide, bien placé sur Google et dans les IA.',
-    lead: 'Pour les entreprises, cabinets et indépendants, à Cotonou et à distance.',
+    lead: 'Pour les entreprises, cabinets et indépendants, au Bénin et à distance.',
     intro:
       'Votre site est votre premier commercial : il doit se charger vite, se lire facilement sur téléphone et donner envie de vous contacter. Je le conçois sur-mesure, avec le référencement (SEO) pensé dès le départ, y compris pour les réponses des moteurs IA (GEO).',
     forWho: [
@@ -93,14 +93,9 @@ export const services: ServiceItem[] = [
       },
       {
         q: 'Travaillez-vous à distance ?',
-        a: 'Oui. Je suis basé à Cotonou et je travaille avec des clients partout, à distance.',
+        a: 'Oui. Je suis basé au Bénin et je travaille avec des clients partout, à distance.',
       },
     ],
-    example: {
-      label: 'Exemple · Site vitrine',
-      title: 'Phenix Group Decor',
-      text: 'Site d’une entreprise d’aménagement paysager en Côte d’Ivoire, livré dans les délais convenus.',
-    },
   },
   {
     slug: 'agents-ia',
@@ -207,20 +202,11 @@ export const services: ServiceItem[] = [
         a: 'Pas forcément. Je relie d’abord ce que vous utilisez déjà : formulaires, WhatsApp, tableurs, CRM.',
       },
       {
-        q: 'Avez-vous un exemple concret ?',
-        a: 'Pour ODA Sources, j’ai conçu un CRM sur-mesure qui centralise les demandes reçues par TikTok et WhatsApp.',
-      },
-      {
         q: 'Combien coûte une automatisation ?',
         a: 'Cela dépend de l’enjeu. Elle relève du Pack Architecte : après une étude de votre besoin, je vous remets un devis.',
       },
       suivi,
     ],
-    example: {
-      label: 'Exemple · CRM sur-mesure',
-      title: 'ODA Sources',
-      text: 'Plateforme qui centralise les demandes reçues par TikTok et WhatsApp, distingue prospects et clients, et retrouve les partenaires en un clic.',
-    },
   },
 ];
 

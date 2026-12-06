@@ -28,7 +28,7 @@ const whatsapp =
 
 const facts = [
   { k: 'Activité', v: 'Architecte web & automatisation' },
-  { k: 'Zone', v: 'Cotonou · à distance' },
+  { k: 'Zone', v: 'Bénin · à distance' },
   { k: 'Réponse', v: 'Sous 24 h' },
   { k: 'Suivi', v: '3 mois inclus' },
 ];
@@ -107,7 +107,7 @@ const Footer: React.FC = () => (
       {/* Mentions */}
       <div className="flex flex-col gap-1 py-6 sm:flex-row sm:items-center sm:justify-between">
         <p className="font-mono text-[0.78rem] uppercase tracking-[0.14em] text-paper/55">
-          © {new Date().getFullYear()} Abdoulaye Patawala · Cotonou, Bénin
+          © {new Date().getFullYear()} Abdoulaye Patawala · Bénin · à distance
         </p>
         <div className="flex gap-6">
           <Link href="/mentions-legales" className={link}>Mentions légales</Link>
