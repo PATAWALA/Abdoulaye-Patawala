@@ -13,9 +13,8 @@ interface Project {
   result: string | null;
 }
 
-// Projets mis en avant sur l'accueil, dans cet ordre (recherche par nom).
-const FEATURED = ['apiad', 'oda sources'];
-
+// Accueil : les deux premiers projets publiés « à la une », dans l'ordre choisi dans l'admin.
+// S'il en manque, on complète avec les suivants de la liste.
 async function getProjects(): Promise<Project[]> {
   try {
     const supabase = createClient(
@@ -24,21 +23,18 @@ async function getProjects(): Promise<Project[]> {
     );
     const { data } = await supabase
       .from('projects')
-      .select('id, slug, title, category, image_url, result')
+      .select('id, slug, title, category, image_url, result, featured')
+      .eq('published', true)
+      .order('position', { ascending: true })
       .order('created_at', { ascending: false })
       .limit(20);
-    const all = (data as Project[]) ?? [];
-
-    const picked = FEATURED.map((name) =>
-      all.find((p) => p.title.toLowerCase().includes(name))
-    ).filter((p): p is Project => Boolean(p));
-
-    // Complète avec les plus récents si un projet mis en avant est introuvable
+    const all = ((data as (Project & { featured: boolean })[]) ?? []);
+    const picked = all.filter((p) => p.featured).slice(0, 2);
     for (const p of all) {
       if (picked.length >= 2) break;
       if (!picked.includes(p)) picked.push(p);
     }
-    return picked.slice(0, 2);
+    return picked;
   } catch {
     return [];
   }

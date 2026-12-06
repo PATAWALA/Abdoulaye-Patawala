@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import { createClientComponent } from '@/lib/supabase/client';
+import { refreshSite } from '@/lib/admin-refresh';
 import ProjectForm, { type ProjectFormValues } from '@/components/admin/ProjectForm';
 import { Loading, PageHead } from '@/components/admin/ui';
 
@@ -44,6 +45,8 @@ export default function EditProjetPage() {
           link: project.link || '',
           slug: project.slug || '',
           content: project.content || '',
+          published: project.published ?? true,
+          featured: project.featured ?? false,
         }}
         onSubmit={async (values, imageUrl) => {
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -55,6 +58,7 @@ export default function EditProjetPage() {
             console.error(error);
             return 'L’enregistrement a échoué. Réessayez.';
           }
+          await refreshSite();
           router.push('/admin/projets');
           return null;
         }}

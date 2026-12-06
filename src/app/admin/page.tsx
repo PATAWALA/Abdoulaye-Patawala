@@ -24,7 +24,7 @@ export default function AdminHomePage() {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const db = supabase as any;
       const [projects, pending, prospects, messages] = await Promise.all([
-        db.from('projects').select('id', { count: 'exact', head: true }),
+        db.from('projects').select('id', { count: 'exact', head: true }).eq('published', true),
         db.from('contacts').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
         db.from('prospects').select('id', { count: 'exact', head: true }).eq('status', 'Pitch généré'),
         db.from('contacts').select('id, name, message, status, created_at').order('created_at', { ascending: false }).limit(5),

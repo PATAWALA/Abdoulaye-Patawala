@@ -5,7 +5,9 @@ import { useRouter } from 'next/navigation';
 import FormField from '@/components/admin/FormField';
 import SubmitButton from '@/components/admin/SubmitButton';
 import ImageUpload from '@/components/admin/ImageUpload';
+import SectionsEditor from '@/components/admin/SectionsEditor';
 import { btnOutline, field } from '@/components/admin/ui';
+import { parseSections, sectionsToHtml, type CaseSection } from '@/lib/case-study';
 
 export const projectTypes = [
   { value: 'site-web', label: 'Site web / Application' },
@@ -27,6 +29,8 @@ export interface ProjectFormValues {
   link: string;
   slug: string;
   content: string;
+  published: boolean;
+  featured: boolean;
 }
 
 export const emptyProject: ProjectFormValues = {
@@ -38,6 +42,8 @@ export const emptyProject: ProjectFormValues = {
   link: '',
   slug: '',
   content: '',
+  published: true,
+  featured: false,
 };
 
 interface Props {
@@ -51,6 +57,7 @@ interface Props {
 export default function ProjectForm({ initial = emptyProject, initialImage = '', submitLabel, onSubmit }: Props) {
   const router = useRouter();
   const [form, setForm] = useState<ProjectFormValues>(initial);
+  const [sections, setSections] = useState<CaseSection[]>(() => parseSections(initial.content));
   const [imageUrl, setImageUrl] = useState(initialImage);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -66,7 +73,7 @@ export default function ProjectForm({ initial = emptyProject, initialImage = '',
     }
     setError('');
     setLoading(true);
-    const failure = await onSubmit(form, imageUrl);
+    const failure = await onSubmit({ ...form, content: sectionsToHtml(sections) }, imageUrl);
     if (failure) {
       setError(failure);
       setLoading(false);
@@ -100,15 +107,37 @@ export default function ProjectForm({ initial = emptyProject, initialImage = '',
       <FormField label="Description" name="description" value={form.description} onChange={handleChange} type="textarea" required rows={4} />
       <FormField label="Résultat obtenu" name="result" value={form.result} onChange={handleChange} required />
       <FormField label="Lien du projet (facultatif)" name="link" value={form.link} onChange={handleChange} type="url" />
-      <FormField
-        label="Étude de cas (HTML)"
-        name="content"
-        value={form.content}
-        onChange={handleChange}
-        type="textarea"
-        rows={12}
-        hint="Chaque titre <h2> devient une section numérotée sur la page."
-      />
+
+      <SectionsEditor sections={sections} onChange={setSections} />
+
+      {/* Visibilité */}
+      <fieldset className="space-y-3 rounded-ui border border-ink p-4 md:p-5">
+        <legend className="label px-2">Sur le site</legend>
+        <label className="flex cursor-pointer items-start gap-3">
+          <input
+            type="checkbox"
+            checked={form.published}
+            onChange={(e) => setForm((p) => ({ ...p, published: e.target.checked }))}
+            className="mt-1 size-5 accent-accent"
+          />
+          <span>
+            <span className="block font-semibold">Publié</span>
+            <span className="block text-sm text-ink-2">Décoché, le projet reste un brouillon : il n’apparaît nulle part sur le site.</span>
+          </span>
+        </label>
+        <label className="flex cursor-pointer items-start gap-3">
+          <input
+            type="checkbox"
+            checked={form.featured}
+            onChange={(e) => setForm((p) => ({ ...p, featured: e.target.checked }))}
+            className="mt-1 size-5 accent-accent"
+          />
+          <span>
+            <span className="block font-semibold">À la une sur l’accueil</span>
+            <span className="block text-sm text-ink-2">Les deux premiers projets à la une, dans l’ordre de la liste, sont montrés sur la page d’accueil.</span>
+          </span>
+        </label>
+      </fieldset>
 
       {error && <p role="alert" className="border-l-2 border-accent pl-4 text-sm text-accent">{error}</p>}
 

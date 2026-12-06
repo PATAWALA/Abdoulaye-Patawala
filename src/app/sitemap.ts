@@ -36,7 +36,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { data: projects } = await supabase
     .from('projects')
     .select('slug, created_at')
-    .order('created_at', { ascending: false })
+    .eq('published', true)
+    .order('position', { ascending: true })
 
   const projectPages: MetadataRoute.Sitemap = (projects || []).map((project) => ({
     url: `${siteConfig.url}/portfolio/${project.slug}`,

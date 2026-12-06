@@ -35,6 +35,8 @@ export default async function PortfolioPage() {
   const { data } = await supabase
     .from('projects')
     .select('id, slug, title, category, image_url, description, result')
+    .eq('published', true)
+    .order('position', { ascending: true })
     .order('created_at', { ascending: false });
   const projects = (data as Project[]) ?? [];
 

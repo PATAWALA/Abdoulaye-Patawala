@@ -16,7 +16,7 @@ interface Props {
 
 async function getProject(slug: string) {
   const supabase = createPublicClient();
-  const { data } = await supabase.from('projects').select('*').eq('slug', slug).single();
+  const { data } = await supabase.from('projects').select('*').eq('slug', slug).eq('published', true).single();
   return data;
 }
 
