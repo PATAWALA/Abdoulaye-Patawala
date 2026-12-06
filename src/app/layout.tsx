@@ -35,7 +35,7 @@ export const metadata: Metadata = generateBaseMetadata({
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className="scroll-smooth">
+    <html lang="fr" className="scroll-smooth" data-scroll-behavior="smooth">
       <head>
         
         {/* VÉRIFICATION GOOGLE */}
