@@ -1,8 +1,10 @@
 'use client';
 
 import React, { useState } from 'react';
-import { createClientComponent } from '@/lib/supabase/client';
 import { useRouter } from 'next/navigation';
+import { createClientComponent } from '@/lib/supabase/client';
+import Logo from '@/components/atoms/Logo';
+import { field } from '@/components/admin/ui';
 
 const supabase = createClientComponent();
 
@@ -22,7 +24,7 @@ export default function AdminLoginPage() {
 
     if (err) {
       console.error('Erreur connexion:', err.message);
-      setError(err.message);
+      setError('Identifiants incorrects.');
       setLoading(false);
     } else {
       router.push('/admin');
@@ -30,48 +32,46 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-dark-900 flex items-center justify-center px-4">
-      <div className="w-full max-w-md">
-        <h1 className="text-gold-400 font-display text-4xl text-center mb-2">Nova</h1>
-        <p className="text-gray-500 text-center mb-8">Administration</p>
+    <div className="flex min-h-screen items-center bg-paper px-4">
+      <div className="mx-auto w-full max-w-sm motion-safe:animate-slide-up">
+        <div className="mb-10 flex items-center gap-3">
+          <Logo size={32} />
+          <p className="text-xl font-bold tracking-tight">Administration</p>
+        </div>
 
-        <form onSubmit={handleSubmit} className="bg-dark-800 border border-dark-700 rounded-2xl p-8 space-y-5">
+        <form onSubmit={handleSubmit} className="space-y-6 border-t border-ink pt-8">
           <div>
-            <label htmlFor="email" className="block text-sm text-gray-400 mb-2">Email</label>
+            <label htmlFor="email" className="label mb-2 block">E-mail</label>
             <input
               type="email"
               id="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="w-full bg-dark-900 border border-dark-600 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold-500 transition-colors"
-              placeholder="votre@email.com"
+              autoComplete="email"
+              className={field}
             />
           </div>
 
           <div>
-            <label htmlFor="password" className="block text-sm text-gray-400 mb-2">Mot de passe</label>
+            <label htmlFor="password" className="label mb-2 block">Mot de passe</label>
             <input
               type="password"
               id="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              className="w-full bg-dark-900 border border-dark-600 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold-500 transition-colors"
-              placeholder="••••••••"
+              autoComplete="current-password"
+              className={field}
             />
           </div>
 
           {error && (
-            <p className="text-red-400 text-sm bg-red-400/10 px-4 py-3 rounded-xl">{error}</p>
+            <p role="alert" className="border-l-2 border-accent pl-4 text-sm text-accent">{error}</p>
           )}
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full py-3 bg-gold-500 text-dark-900 rounded-xl font-semibold hover:bg-gold-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {loading ? 'Connexion...' : 'Se connecter'}
+          <button type="submit" disabled={loading} className="btn-primary w-full justify-center py-4 disabled:opacity-60">
+            {loading ? 'Connexion…' : <>Se connecter <span className="arrow" aria-hidden="true">→</span></>}
           </button>
         </form>
       </div>

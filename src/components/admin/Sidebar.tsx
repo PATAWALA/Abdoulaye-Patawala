@@ -1,67 +1,107 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { createClientComponent } from '@/lib/supabase/client';
+import Logo from '@/components/atoms/Logo';
 
 const links = [
-  { href: '/admin', label: 'Vue d\'ensemble', icon: '📊' },
-  { href: '/admin/projets', label: 'Projets', icon: '🖼️' },
-  { href: '/admin/crm', label: 'CRM', icon: '🎯' },
-  { href: '/admin/contacts', label: 'Messages', icon: '📩' },
+  { href: '/admin', label: 'Vue d’ensemble' },
+  { href: '/admin/projets', label: 'Projets' },
+  { href: '/admin/contacts', label: 'Messages' },
+  { href: '/admin/crm', label: 'Prospection' },
 ];
 
 const Sidebar: React.FC = () => {
   const pathname = usePathname();
   const router = useRouter();
   const supabase = createClientComponent();
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => setOpen(false), [pathname]);
+
+  // Menu mobile ouvert : la page ne défile plus, Échap ferme
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    document.addEventListener('keydown', onKey);
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = previous;
+    };
+  }, [open]);
 
   const handleSignOut = async () => {
     await supabase.auth.signOut();
     router.push('/admin/login');
   };
 
-  return (
-    <aside className="w-64 min-h-screen bg-dark-800 border-r border-dark-700 flex flex-col fixed left-0 top-0">
-      <div className="p-6 border-b border-dark-700">
-        <Link href="/admin" className="text-gold-400 font-display text-2xl tracking-wide">
-          Nova Admin
-        </Link>
-      </div>
+  const isActive = (href: string) => (href === '/admin' ? pathname === '/admin' : pathname.startsWith(href));
 
-      <nav className="flex-1 p-4 space-y-1">
-        {links.map((link) => {
-          const isActive = pathname === link.href || (link.href !== '/admin' && pathname.startsWith(link.href));
-          return (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 ${
-                isActive
-                  ? 'bg-gold-500/10 text-gold-400 border border-gold-500/20'
-                  : 'text-gray-400 hover:text-white hover:bg-dark-700'
-              }`}
-            >
-              <span>{link.icon}</span>
-              <span className="font-medium">{link.label}</span>
-            </Link>
-          );
-        })}
+  const nav = (
+    <>
+      <nav aria-label="Administration" className="flex-1 border-t border-ink">
+        {links.map((l, i) => (
+          <Link
+            key={l.href}
+            href={l.href}
+            aria-current={isActive(l.href) ? 'page' : undefined}
+            className={`flex items-baseline gap-4 border-b border-rule px-1 py-4 text-lg font-semibold tracking-tight transition-colors hover:text-accent ${
+              isActive(l.href) ? 'text-accent' : 'text-ink'
+            }`}
+          >
+            <span className="label text-accent">0{i + 1}</span>
+            {l.label}
+          </Link>
+        ))}
       </nav>
-
-      <div className="p-4 border-t border-dark-700">
-        <Link href="/" className="text-sm text-gray-500 hover:text-gray-300 block mb-3">
-          ← Voir le site
-        </Link>
-        <button
-          onClick={handleSignOut}
-          className="w-full text-left text-sm text-red-400 hover:text-red-300 transition-colors"
-        >
+      <div className="pt-6">
+        <Link href="/" className="link-u text-sm">← Voir le site</Link>
+        <button type="button" onClick={handleSignOut} className="mt-4 block text-sm font-semibold text-accent hover:underline">
           Déconnexion
         </button>
       </div>
-    </aside>
+    </>
+  );
+
+  return (
+    <>
+      {/* Desktop : colonne fixe */}
+      <aside className="fixed inset-y-0 left-0 hidden w-60 flex-col border-r border-ink bg-paper px-5 py-6 lg:flex">
+        <Link href="/admin" className="mb-8 flex items-center gap-3 font-bold tracking-tight">
+          <Logo size={28} />
+          <span>Administration</span>
+        </Link>
+        {nav}
+      </aside>
+
+      {/* Mobile : barre du haut + menu plein écran */}
+      <header className="sticky top-0 z-40 flex h-14 items-center justify-between border-b border-ink bg-paper px-4 lg:hidden">
+        <Link href="/admin" className="flex items-center gap-3 font-bold tracking-tight">
+          <Logo size={26} />
+          <span>Administration</span>
+        </Link>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls="admin-menu"
+          aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
+          onClick={() => setOpen((v) => !v)}
+          className="flex h-10 w-10 flex-col items-center justify-center gap-[6px] border border-ink"
+        >
+          <span className={`h-[2px] w-5 bg-ink transition-transform duration-200 ${open ? 'translate-y-[4px] rotate-45' : ''}`} />
+          <span className={`h-[2px] w-5 bg-ink transition-transform duration-200 ${open ? '-translate-y-[4px] -rotate-45' : ''}`} />
+        </button>
+      </header>
+      {open && (
+        <div id="admin-menu" className="fixed inset-x-0 bottom-0 top-14 z-30 flex flex-col overflow-y-auto bg-paper px-4 pb-8 pt-4 lg:hidden">
+          {nav}
+        </div>
+      )}
+    </>
   );
 };
 

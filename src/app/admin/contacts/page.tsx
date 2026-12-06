@@ -2,320 +2,137 @@
 
 import React, { useEffect, useState } from 'react';
 import { createClientComponent } from '@/lib/supabase/client';
+import { Badge, Loading, PageHead, btnDanger, btnOutline } from '@/components/admin/ui';
 
 interface Contact {
   id: number;
   name: string;
   email: string;
   message: string;
-  message_type: string;
-  rating: number | null;
+  message_type: string | null;
   status: string;
   created_at: string;
 }
 
+const filters = [
+  { value: 'pending', label: 'Nouveaux' },
+  { value: 'archived', label: 'Archivés' },
+  { value: 'all', label: 'Tous' },
+];
+
+/** Un e-mail → mailto ; un numéro → WhatsApp. */
+function replyHref(c: Contact) {
+  const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email);
+  if (isEmail) return `mailto:${c.email}?subject=${encodeURIComponent('Votre projet')}`;
+  const digits = c.email.replace(/\D/g, '');
+  return digits.length >= 8 ? `https://wa.me/${digits}` : null;
+}
+
 export default function AdminContactsPage() {
+  const supabase = createClientComponent();
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const db = supabase as any;
   const [contacts, setContacts] = useState<Contact[]>([]);
   const [loading, setLoading] = useState(true);
-  const [filter, setFilter] = useState<string>('all');
-  const [publishingId, setPublishingId] = useState<number | null>(null);
-  const [deletingId, setDeletingId] = useState<number | null>(null);
-  const [showAddModal, setShowAddModal] = useState(false);
-  const [newTestimonial, setNewTestimonial] = useState({ quote: '', author: '', role: '' });
-  const supabase = createClientComponent();
+  const [filter, setFilter] = useState('pending');
+  const [busyId, setBusyId] = useState<number | null>(null);
 
   const fetchData = async () => {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { data } = await (supabase as any)
-      .from('contacts')
-      .select('*')
-      .order('created_at', { ascending: false });
+    const { data } = await db.from('contacts').select('*').order('created_at', { ascending: false });
     if (data) setContacts(data);
     setLoading(false);
   };
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { fetchData(); }, []);
 
-  const handlePublish = async (contact: Contact) => {
-    if (!confirm(`Publier ce témoignage de ${contact.name} sur le site ?`)) return;
-    setPublishingId(contact.id);
-
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { error: insertError } = await (supabase as any)
-      .from('testimonials')
-      .insert([{
-        quote: contact.message,
-        author: contact.name,
-        role: contact.email,
-        active: true,
-        display_order: 999,
-      }]);
-
-    if (insertError) {
-      console.error('Erreur publication:', JSON.stringify(insertError));
-      alert('Erreur : ' + insertError.message);
-      setPublishingId(null);
-      return;
-    }
-
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    await (supabase as any)
-      .from('contacts')
-      .update({ status: 'published' })
-      .eq('id', contact.id);
-
-    setPublishingId(null);
+  const handleArchive = async (c: Contact) => {
+    setBusyId(c.id);
+    await db.from('contacts').update({ status: 'archived' }).eq('id', c.id);
+    setBusyId(null);
     fetchData();
   };
 
-  const handleArchive = async (contact: Contact) => {
-    if (!confirm('Archiver ce message ?')) return;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    await (supabase as any)
-      .from('contacts')
-      .update({ status: 'archived' })
-      .eq('id', contact.id);
+  const handleDelete = async (c: Contact) => {
+    if (!confirm(`Supprimer définitivement le message de ${c.name} ? Cette action est irréversible.`)) return;
+    setBusyId(c.id);
+    await db.from('contacts').delete().eq('id', c.id);
+    setBusyId(null);
     fetchData();
   };
 
-  const handleDelete = async (contact: Contact) => {
-    if (!confirm('Supprimer définitivement ce message ? Cette action est irréversible.')) return;
-    setDeletingId(contact.id);
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    await (supabase as any)
-      .from('contacts')
-      .delete()
-      .eq('id', contact.id);
-    setDeletingId(null);
-    fetchData();
-  };
+  if (loading) return <Loading />;
 
-  const handleAddTestimonial = async (e: React.FormEvent) => {
-    e.preventDefault();
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { error } = await (supabase as any)
-      .from('testimonials')
-      .insert([{
-        quote: newTestimonial.quote,
-        author: newTestimonial.author,
-        role: newTestimonial.role,
-        active: true,
-        display_order: 999,
-      }]);
-
-    if (error) {
-      alert('Erreur : ' + error.message);
-      return;
-    }
-
-    // Ajouter aussi dans contacts pour la traçabilité
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    await (supabase as any)
-      .from('contacts')
-      .insert([{
-        name: newTestimonial.author,
-        email: newTestimonial.role,
-        message: newTestimonial.quote,
-        message_type: 'Témoignage',
-        status: 'published',
-      }]);
-
-    setNewTestimonial({ quote: '', author: '', role: '' });
-    setShowAddModal(false);
-    fetchData();
-  };
-
-  const typeBadges: Record<string, string> = {
-    Projet: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
-    Témoignage: 'bg-green-500/10 text-green-400 border-green-500/20',
-    Collaboration: 'bg-purple-500/10 text-purple-400 border-purple-500/20',
-    Formation: 'bg-orange-500/10 text-orange-400 border-orange-500/20',
-    Autre: 'bg-gray-500/10 text-gray-400 border-gray-500/20',
-  };
-
-  const statusBadges: Record<string, string> = {
-    pending: 'bg-yellow-500/10 text-yellow-400 border-yellow-500/20',
-    published: 'bg-green-500/10 text-green-400 border-green-500/20',
-    archived: 'bg-gray-500/10 text-gray-400 border-gray-500/20',
-  };
-
-  const filteredContacts = filter === 'all'
-    ? contacts
-    : contacts.filter(c => c.message_type === filter);
-
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center h-64">
-        <div className="w-8 h-8 border-2 border-gold-400 border-t-transparent rounded-full animate-spin" />
-      </div>
-    );
-  }
+  const count = (v: string) => (v === 'all' ? contacts.length : contacts.filter((c) => c.status === v).length);
+  const list = filter === 'all' ? contacts : contacts.filter((c) => c.status === filter);
 
   return (
-    <div>
-      <div className="flex items-center justify-between mb-8">
-        <h1 className="text-2xl font-display text-white">Messages reçus</h1>
-        <div className="flex items-center gap-4">
-          <span className="w-2 h-2 bg-green-400 rounded-full" />
-          <span className="text-sm text-gray-400">{contacts.filter(c => c.status === 'published').length} publiés</span>
-          <span className="w-2 h-2 bg-yellow-400 rounded-full ml-2" />
-          <span className="text-sm text-gray-400">{contacts.filter(c => c.status === 'pending').length} en attente</span>
-          <button
-            onClick={() => setShowAddModal(true)}
-            className="ml-4 px-4 py-2 bg-gold-500 text-dark-900 rounded-xl text-sm font-semibold hover:bg-gold-400 transition-colors"
-          >
-            + Ajouter un témoignage
-          </button>
-        </div>
-      </div>
+    <div className="motion-safe:animate-slide-up">
+      <PageHead label="02 · Messages" title="Messages reçus" />
 
-      {/* Filtres */}
-      <div className="flex flex-wrap items-center gap-2 mb-8">
-        {['all', 'Projet', 'Témoignage', 'Collaboration', 'Formation', 'Autre'].map(type => (
+      <div className="mb-6 flex flex-wrap gap-2" role="tablist" aria-label="Filtrer les messages">
+        {filters.map((f) => (
           <button
-            key={type}
-            onClick={() => setFilter(type)}
-            className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
-              filter === type
-                ? 'bg-gold-500/15 text-gold-400 border border-gold-500/20'
-                : 'text-gray-400 hover:text-white border border-transparent hover:bg-dark-800'
+            key={f.value}
+            type="button"
+            role="tab"
+            aria-selected={filter === f.value}
+            onClick={() => setFilter(f.value)}
+            className={`border px-4 py-2 text-sm font-semibold transition-colors ${
+              filter === f.value ? 'border-ink bg-ink text-paper' : 'border-ink bg-paper text-ink hover:bg-paper-2'
             }`}
           >
-            {type === 'all' ? 'Tous' : type}
+            {f.label} <span className="opacity-60">{count(f.value)}</span>
           </button>
         ))}
       </div>
 
-      {filteredContacts.length === 0 ? (
-        <div className="text-center py-16 text-gray-600">
-          <p className="text-lg">Aucun message dans cette catégorie.</p>
-        </div>
+      {list.length === 0 ? (
+        <p className="border-t border-ink py-12 text-ink-2">Aucun message ici.</p>
       ) : (
-        <div className="space-y-4">
-          {filteredContacts.map((contact) => (
-            <div
-              key={contact.id}
-              className={`bg-dark-800 border rounded-2xl p-6 transition-all duration-300 ${
-                contact.status === 'published'
-                  ? 'border-green-500/20 bg-green-500/5'
-                  : contact.status === 'archived'
-                  ? 'border-gray-700/50 opacity-50'
-                  : 'border-dark-700 hover:border-gold-500/20'
-              }`}
-            >
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex-1 space-y-3">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <span className={`px-3 py-0.5 rounded-full text-xs border ${typeBadges[contact.message_type]}`}>
-                      {contact.message_type}
-                    </span>
-                    <span className={`px-3 py-0.5 rounded-full text-xs border ${statusBadges[contact.status]}`}>
-                      {contact.status === 'pending' ? 'En attente' : contact.status === 'published' ? 'Publié' : 'Archivé'}
-                    </span>
-                    {contact.rating && (
-                      <span className="text-gold-400 text-sm">{'★'.repeat(contact.rating)}{'☆'.repeat(5 - contact.rating)}</span>
-                    )}
-                  </div>
-                  <div>
-                    <p className="text-white font-semibold">{contact.name}</p>
-                    <p className="text-gray-500 text-xs">{contact.email}</p>
-                  </div>
-                  <p className="text-gray-300 text-sm leading-relaxed">{contact.message}</p>
-                  <p className="text-gray-600 text-xs">
-                    {new Date(contact.created_at).toLocaleDateString('fr-FR', {
+        <ul className="border-t border-ink">
+          {list.map((c) => {
+            const href = replyHref(c);
+            const isWhatsApp = href?.startsWith('https://wa.me');
+            return (
+              <li key={c.id} className={`border-b border-rule py-6 ${c.status === 'archived' ? 'opacity-60' : ''}`}>
+                <div className="flex flex-wrap items-center gap-3">
+                  <h2 className="text-lg font-semibold">{c.name}</h2>
+                  {c.status === 'pending' && <Badge tone="accent">Nouveau</Badge>}
+                  {c.status === 'archived' && <Badge>Archivé</Badge>}
+                  {c.message_type && c.message_type !== 'Projet' && <Badge>{c.message_type}</Badge>}
+                  <span className="label sm:ml-auto">
+                    {new Date(c.created_at).toLocaleDateString('fr-FR', {
                       day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit',
                     })}
-                  </p>
+                  </span>
                 </div>
-                <div className="flex items-center gap-2 flex-shrink-0">
-                  {contact.message_type === 'Témoignage' && contact.status === 'pending' && (
-                    <button
-                      onClick={() => handlePublish(contact)}
-                      disabled={publishingId === contact.id}
-                      className="px-4 py-2 bg-green-500/15 text-green-400 border border-green-500/20 rounded-xl text-sm font-medium hover:bg-green-500/25 transition-colors disabled:opacity-50"
+                <p className="mt-1 break-all text-sm text-ink-2">{c.email}</p>
+                <p className="mt-4 max-w-[70ch] whitespace-pre-wrap">{c.message}</p>
+
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {href && (
+                    <a
+                      href={href}
+                      {...(isWhatsApp ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                      className="btn-primary !px-4 !py-2.5 text-sm"
                     >
-                      {publishingId === contact.id ? 'Publication...' : 'Publier'}
-                    </button>
+                      {isWhatsApp ? 'Répondre sur WhatsApp' : 'Répondre par e-mail'}
+                    </a>
                   )}
-                  {contact.status !== 'archived' && (
-                    <button
-                      onClick={() => handleArchive(contact)}
-                      className="px-4 py-2 text-gray-500 hover:text-white hover:bg-dark-700 rounded-xl text-sm transition-colors"
-                    >
+                  {c.status !== 'archived' && (
+                    <button type="button" disabled={busyId === c.id} onClick={() => handleArchive(c)} className={btnOutline}>
                       Archiver
                     </button>
                   )}
-                  <button
-                    onClick={() => handleDelete(contact)}
-                    disabled={deletingId === contact.id}
-                    className="px-4 py-2 text-red-400/70 hover:text-red-400 hover:bg-red-500/10 rounded-xl text-sm transition-colors disabled:opacity-50"
-                  >
-                    {deletingId === contact.id ? '...' : 'Supprimer'}
+                  <button type="button" disabled={busyId === c.id} onClick={() => handleDelete(c)} className={btnDanger}>
+                    Supprimer
                   </button>
                 </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {/* Modal Ajout témoignage */}
-      {showAddModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
-          <div className="bg-dark-800 border border-dark-700 rounded-2xl p-8 max-w-lg w-full mx-4">
-            <h2 className="text-xl font-display text-white mb-6">Ajouter un témoignage</h2>
-            <form onSubmit={handleAddTestimonial} className="space-y-4">
-              <div>
-                <label className="block text-sm text-gray-400 mb-2">Auteur</label>
-                <input
-                  type="text"
-                  required
-                  value={newTestimonial.author}
-                  onChange={(e) => setNewTestimonial(prev => ({ ...prev, author: e.target.value }))}
-                  className="w-full bg-dark-900 border border-dark-600 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold-500 transition-colors"
-                  placeholder="Nom du client"
-                />
-              </div>
-              <div>
-                <label className="block text-sm text-gray-400 mb-2">Rôle / Entreprise</label>
-                <input
-                  type="text"
-                  required
-                  value={newTestimonial.role}
-                  onChange={(e) => setNewTestimonial(prev => ({ ...prev, role: e.target.value }))}
-                  className="w-full bg-dark-900 border border-dark-600 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold-500 transition-colors"
-                  placeholder="CEO, Fondateur..."
-                />
-              </div>
-              <div>
-                <label className="block text-sm text-gray-400 mb-2">Citation</label>
-                <textarea
-                  required
-                  rows={4}
-                  value={newTestimonial.quote}
-                  onChange={(e) => setNewTestimonial(prev => ({ ...prev, quote: e.target.value }))}
-                  className="w-full bg-dark-900 border border-dark-600 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold-500 transition-colors resize-none"
-                  placeholder="Ce que le client a dit..."
-                />
-              </div>
-              <div className="flex gap-4 pt-2">
-                <button
-                  type="submit"
-                  className="px-6 py-3 bg-gold-500 text-dark-900 rounded-xl font-semibold hover:bg-gold-400 transition-colors"
-                >
-                  Ajouter et publier
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setShowAddModal(false)}
-                  className="px-6 py-3 text-gray-400 hover:text-white transition-colors"
-                >
-                  Annuler
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
+              </li>
+            );
+          })}
+        </ul>
       )}
     </div>
   );

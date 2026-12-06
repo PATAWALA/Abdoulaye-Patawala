@@ -1,19 +1,6 @@
 @import "tailwindcss";
 
-/* Définition du thème sombre seulement (class-based) */
-@custom-variant dark (&:where(.dark, .dark *));
-@custom-variant light (&:where(.light, .light *));  /* ← Ajoute ceci */
-
 @theme inline {
-  --color-gold-400: #d4af37;
-  --color-gold-500: #c5a028;
-  --color-gold-600: #b3921e;
-  --color-dark-900: #0a0a0a;
-  --color-dark-800: #111111;
-  --color-dark-700: #1a1a1a;
-  --color-dark-600: #2a2a2a;
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-display: var(--font-playfair), Georgia, serif;
   /* Nouveau système « plan d'architecte » (voir DESIGN.md) */
   --color-paper: #f3efe7;
   --color-paper-2: #eae5da;
@@ -50,13 +37,6 @@
 
 body {
   @apply bg-paper text-ink font-body;
-}
-.scrollbar-hide {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
 }
 /* ── Plan d'architecte : composants de base (voir DESIGN.md) ── */
 @layer components {

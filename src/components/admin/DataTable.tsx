@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { btnDanger, btnOutline } from './ui';
 
 interface Column<T> {
   key: string;
@@ -15,58 +16,78 @@ interface DataTableProps<T> {
   onDelete?: (item: T) => void;
 }
 
+function cell<T>(col: Column<T>, item: T) {
+  return col.render ? col.render(item) : String((item as Record<string, unknown>)[col.key] ?? '');
+}
+
 function DataTable<T extends { id: number | string }>({ columns, data, onEdit, onDelete }: DataTableProps<T>) {
-  return (
-    <div className="bg-dark-800 border border-dark-700 rounded-2xl overflow-hidden">
-      <div className="overflow-x-auto">
-        <table className="w-full">
-          <thead>
-            <tr className="border-b border-dark-700">
-              {columns.map((col) => (
-                <th key={col.key} className="text-left text-xs text-gray-500 uppercase tracking-wider px-6 py-4">
-                  {col.header}
-                </th>
-              ))}
-              {(onEdit || onDelete) && <th className="w-24 px-6 py-4"></th>}
-            </tr>
-          </thead>
-          <tbody>
-            {data.map((item) => (
-              <tr key={item.id} className="border-b border-dark-700/50 hover:bg-dark-700/30 transition-colors">
-                {columns.map((col) => (
-                  <td key={col.key} className="px-6 py-4 text-sm text-gray-300">
-                    {col.render ? col.render(item) : String((item as Record<string, unknown>)[col.key] ?? '')}
-                  </td>
-                ))}
-                {(onEdit || onDelete) && (
-                  <td className="px-6 py-4">
-                    <div className="flex gap-2">
-                      {onEdit && (
-                        <button onClick={() => onEdit(item)} className="text-gray-400 hover:text-gold-400 transition-colors">
-                          ✏️
-                        </button>
-                      )}
-                      {onDelete && (
-                        <button onClick={() => onDelete(item)} className="text-gray-400 hover:text-red-400 transition-colors">
-                          🗑️
-                        </button>
-                      )}
-                    </div>
-                  </td>
-                )}
-              </tr>
-            ))}
-            {data.length === 0 && (
-              <tr>
-                <td colSpan={columns.length + (onEdit || onDelete ? 1 : 0)} className="px-6 py-12 text-center text-gray-600">
-                  Aucune donnée pour le moment.
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
+  const hasActions = Boolean(onEdit || onDelete);
+
+  if (data.length === 0) {
+    return <p className="border-t border-ink py-12 text-ink-2">Rien pour le moment.</p>;
+  }
+
+  const actions = (item: T) =>
+    hasActions && (
+      <div className="flex gap-2">
+        {onEdit && (
+          <button type="button" onClick={() => onEdit(item)} className={btnOutline}>
+            Modifier
+          </button>
+        )}
+        {onDelete && (
+          <button type="button" onClick={() => onDelete(item)} className={btnDanger}>
+            Supprimer
+          </button>
+        )}
       </div>
-    </div>
+    );
+
+  return (
+    <>
+      {/* Mobile : une fiche par ligne */}
+      <ul className="border-t border-ink md:hidden">
+        {data.map((item) => (
+          <li key={item.id} className="border-b border-rule py-5">
+            <dl className="space-y-3">
+              {columns.map((col, i) => (
+                <div key={col.key}>
+                  <dt className="label mb-0.5">{col.header}</dt>
+                  <dd className={i === 0 ? 'text-lg font-semibold' : ''}>{cell(col, item)}</dd>
+                </div>
+              ))}
+            </dl>
+            {hasActions && <div className="mt-4">{actions(item)}</div>}
+          </li>
+        ))}
+      </ul>
+
+      {/* Desktop : tableau */}
+      <table className="hidden w-full border-collapse text-left md:table">
+        <thead>
+          <tr className="border-t border-ink">
+            {columns.map((col) => (
+              <th key={col.key} scope="col" className="label px-3 py-4 font-normal first:pl-0">
+                {col.header}
+              </th>
+            ))}
+            {hasActions && <th scope="col" className="w-[1%] px-3 py-4"><span className="sr-only">Actions</span></th>}
+          </tr>
+        </thead>
+        <tbody>
+          {data.map((item) => (
+            <tr key={item.id} className="border-t border-rule transition-colors hover:bg-paper-2">
+              {columns.map((col, i) => (
+                <td key={col.key} className={`px-3 py-4 first:pl-0 ${i === 0 ? 'font-semibold' : 'text-ink-2'}`}>
+                  {cell(col, item)}
+                </td>
+              ))}
+              {hasActions && <td className="whitespace-nowrap px-3 py-3 last:pr-0">{actions(item)}</td>}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
   );
 }
 

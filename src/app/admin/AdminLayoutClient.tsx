@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { createClientComponent } from '@/lib/supabase/client';
 import Sidebar from '@/components/admin/Sidebar';
+import { Loading } from '@/components/admin/ui';
 
 const AdminLayoutClient: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<boolean | null>(null);
@@ -20,14 +21,15 @@ const AdminLayoutClient: React.FC<{ children: React.ReactNode }> = ({ children }
         setUser(!!user);
       }
     });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
 
   if (isLoginPage) return <>{children}</>;
 
   if (user === null) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="w-8 h-8 border-2 border-gold-400 border-t-transparent rounded-full animate-spin" />
+      <div className="mx-auto max-w-[1200px] px-4 md:px-8">
+        <Loading />
       </div>
     );
   }
@@ -35,9 +37,11 @@ const AdminLayoutClient: React.FC<{ children: React.ReactNode }> = ({ children }
   if (!user) return null;
 
   return (
-    <div className="flex min-h-screen">
+    <div className="min-h-screen bg-paper">
       <Sidebar />
-      <main className="flex-1 ml-64 p-8">{children}</main>
+      <main className="px-4 py-8 md:px-8 md:py-10 lg:ml-60">
+        <div className="max-w-[1000px]">{children}</div>
+      </main>
     </div>
   );
 };

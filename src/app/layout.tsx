@@ -1,21 +1,9 @@
-import { Inter, Playfair_Display, Bricolage_Grotesque, IBM_Plex_Mono } from 'next/font/google';
+import { Bricolage_Grotesque, IBM_Plex_Mono } from 'next/font/google';
 import { generateWebSiteSchema, generatePersonSchema, JsonLd } from '@/lib/structured-data';
 import { generateBaseMetadata, siteConfig } from '@/lib/metadata';
 import ClientLayout from './ClientLayout';
 import './globals.css';
 import type { Metadata } from 'next';
-
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-});
-
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  variable: '--font-playfair',
-  display: 'swap',
-});
 
 const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
@@ -70,7 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
       </head>
-      <body className={`${inter.variable} ${playfair.variable} ${bricolage.variable} ${plexMono.variable} font-body bg-paper text-ink antialiased`}>
+      <body className={`${bricolage.variable} ${plexMono.variable} font-body bg-paper text-ink antialiased`}>
         <ClientLayout>{children}</ClientLayout>
       </body>
     </html>

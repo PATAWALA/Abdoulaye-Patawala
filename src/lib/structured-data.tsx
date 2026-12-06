@@ -29,40 +29,6 @@ export function generatePersonSchema() {
   }
 }
 
-export function generateArticleSchema(article: {
-  title: string
-  description: string
-  image: string
-  datePublished: string
-  dateModified: string
-  author: string
-  slug: string
-}) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: article.title,
-    description: article.description,
-    image: article.image,
-    datePublished: article.datePublished,
-    dateModified: article.dateModified,
-    author: {
-      '@type': 'Person',
-      name: article.author,
-      url: siteConfig.url
-    },
-    publisher: {
-      '@type': 'Person',
-      name: siteConfig.author,
-      url: siteConfig.url
-    },
-    mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': `${siteConfig.url}/blog/${article.slug}`
-    }
-  }
-}
-
 export function generateBreadcrumbSchema(items: { name: string; url: string }[]) {
   return {
     '@context': 'https://schema.org',

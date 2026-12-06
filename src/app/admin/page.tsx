@@ -3,88 +3,91 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { createClientComponent } from '@/lib/supabase/client';
-import DataTable from '@/components/admin/DataTable';
+import { Badge, Loading, PageHead } from '@/components/admin/ui';
 
-interface Project {
+interface RecentMessage {
   id: number;
-  title: string;
-  category: string;
-  type: string;
+  name: string;
+  message: string;
+  status: string;
   created_at: string;
 }
 
-export default function AdminProjetsPage() {
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [loading, setLoading] = useState(true);
+export default function AdminHomePage() {
   const supabase = createClientComponent();
+  const [loading, setLoading] = useState(true);
+  const [stats, setStats] = useState({ projects: 0, pending: 0, prospects: 0 });
+  const [recent, setRecent] = useState<RecentMessage[]>([]);
 
-  const fetchProjects = async () => {
-    const { data } = await supabase.from('projects').select('*').order('created_at', { ascending: false });
-    if (data) setProjects(data);
-    setLoading(false);
-  };
+  useEffect(() => {
+    (async () => {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const db = supabase as any;
+      const [projects, pending, prospects, messages] = await Promise.all([
+        db.from('projects').select('id', { count: 'exact', head: true }),
+        db.from('contacts').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
+        db.from('prospects').select('id', { count: 'exact', head: true }).eq('status', 'Pitch généré'),
+        db.from('contacts').select('id, name, message, status, created_at').order('created_at', { ascending: false }).limit(5),
+      ]);
+      setStats({ projects: projects.count ?? 0, pending: pending.count ?? 0, prospects: prospects.count ?? 0 });
+      setRecent(messages.data ?? []);
+      setLoading(false);
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
-  useEffect(() => { fetchProjects(); }, []);
+  if (loading) return <Loading />;
 
-  const handleDelete = async (project: Project) => {
-    if (!confirm('Supprimer ce projet ?')) return;
-    await supabase.from('projects').delete().eq('id', project.id);
-    fetchProjects();
-  };
-
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center h-64">
-        <div className="w-8 h-8 border-2 border-gold-400 border-t-transparent rounded-full animate-spin" />
-      </div>
-    );
-  }
+  const cards = [
+    { label: 'Messages à lire', value: stats.pending, href: '/admin/contacts' },
+    { label: 'Projets publiés', value: stats.projects, href: '/admin/projets' },
+    { label: 'Pitchs prêts', value: stats.prospects, href: '/admin/crm' },
+  ];
 
   return (
-    <div>
-      <div className="flex items-center justify-between mb-8">
-        <h1 className="text-2xl font-display text-white">Projets</h1>
-        <Link
-          href="/admin/projets/nouveau"
-          className="px-5 py-2.5 bg-gold-500 text-dark-900 rounded-xl font-semibold hover:bg-gold-400 transition-colors"
-        >
-          + Nouveau projet
-        </Link>
-      </div>
-      <DataTable
-        columns={[
-          { key: 'title', header: 'Titre' },
-          {
-  key: 'type',
-  header: 'Type',
-  render: (p: Project) => {
-    const typeLabels: Record<string, string> = {
-      'site-web': 'Site web',
-      'ecommerce': 'E-commerce',
-      'automatisation': 'Automatisation',
-      'entonnoir': 'Tunnel de conversion',
-      'saas': 'SaaS',
-      'vitrine': 'Site vitrine',
-      'institutionnel': 'Site institutionnel',
-      'evenementiel': 'Événementiel',
-    };
-    return (
-      <span className="px-2 py-0.5 bg-gold-500/10 border border-gold-500/20 rounded-full text-xs text-gold-400">
-        {typeLabels[p.type] || p.category}
-      </span>
-    );
-  },
-},
-          {
-            key: 'created_at',
-            header: 'Date',
-            render: (p) => new Date(p.created_at).toLocaleDateString('fr-FR'),
-          },
-        ]}
-        data={projects}
-        onEdit={(p) => window.location.href = `/admin/projets/${p.id}`}
-        onDelete={handleDelete}
-      />
+    <div className="motion-safe:animate-slide-up">
+      <PageHead label="00 · Vue d’ensemble" title="Bonjour Abdoulaye." />
+
+      <dl className="grid border-t border-ink sm:grid-cols-3">
+        {cards.map((c) => (
+          <Link
+            key={c.label}
+            href={c.href}
+            className="group border-b border-rule py-6 transition-colors hover:bg-paper-2 sm:border-b-0 sm:border-r sm:px-6 sm:first:pl-0 sm:last:border-r-0"
+          >
+            <dt className="label">{c.label}</dt>
+            <dd className="mt-3 flex items-baseline justify-between text-5xl font-semibold tracking-tight">
+              {c.value}
+              <span aria-hidden="true" className="text-xl text-accent transition-transform group-hover:translate-x-1">→</span>
+            </dd>
+          </Link>
+        ))}
+      </dl>
+
+      <section className="mt-14" aria-label="Derniers messages">
+        <div className="mb-4 flex items-baseline justify-between">
+          <h2 className="label">Derniers messages</h2>
+          <Link href="/admin/contacts" className="link-u text-sm">Tout voir →</Link>
+        </div>
+        {recent.length === 0 ? (
+          <p className="border-t border-ink py-8 text-ink-2">Aucun message pour le moment.</p>
+        ) : (
+          <ul className="border-t border-ink">
+            {recent.map((m) => (
+              <li key={m.id} className="border-b border-rule py-4">
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="font-semibold">{m.name}</span>
+                  {m.status === 'pending' && <Badge tone="accent">Nouveau</Badge>}
+                  <span className="label ml-auto">
+                    {new Date(m.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}
+                  </span>
+                </div>
+                <p className="mt-1 line-clamp-2 max-w-[70ch] text-ink-2">{m.message}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import React from 'react';
+import { field } from './ui';
 
 interface FormFieldProps {
   label: string;
@@ -9,11 +10,15 @@ interface FormFieldProps {
   required?: boolean;
   placeholder?: string;
   rows?: number;
+  hint?: string;
 }
 
-const FormField: React.FC<FormFieldProps> = ({ label, name, value, onChange, type = 'text', required, placeholder, rows = 4 }) => (
+const FormField: React.FC<FormFieldProps> = ({ label, name, value, onChange, type = 'text', required, placeholder, rows = 4, hint }) => (
   <div>
-    <label htmlFor={name} className="block text-sm text-gray-400 mb-2">{label}</label>
+    <label htmlFor={name} className="label mb-2 block">
+      {label}
+      {required && <span className="text-accent"> *</span>}
+    </label>
     {type === 'textarea' ? (
       <textarea
         id={name}
@@ -23,7 +28,7 @@ const FormField: React.FC<FormFieldProps> = ({ label, name, value, onChange, typ
         required={required}
         rows={rows}
         placeholder={placeholder}
-        className="w-full bg-dark-900 border border-dark-600 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold-500 transition-colors resize-none"
+        className={`${field} resize-y`}
       />
     ) : (
       <input
@@ -34,9 +39,10 @@ const FormField: React.FC<FormFieldProps> = ({ label, name, value, onChange, typ
         onChange={onChange}
         required={required}
         placeholder={placeholder}
-        className="w-full bg-dark-900 border border-dark-600 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold-500 transition-colors"
+        className={field}
       />
     )}
+    {hint && <p className="mt-1.5 text-sm text-ink-2">{hint}</p>}
   </div>
 );
 

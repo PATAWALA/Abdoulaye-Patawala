@@ -2,8 +2,10 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { createClientComponent } from '@/lib/supabase/client';
 import DataTable from '@/components/admin/DataTable';
+import { Loading, PageHead } from '@/components/admin/ui';
 
 interface Project {
   id: number;
@@ -13,6 +15,7 @@ interface Project {
 }
 
 export default function AdminProjetsPage() {
+  const router = useRouter();
   const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
   const supabase = createClientComponent();
@@ -23,33 +26,28 @@ export default function AdminProjetsPage() {
     setLoading(false);
   };
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { fetchProjects(); }, []);
 
   const handleDelete = async (project: Project) => {
-    if (!confirm('Supprimer ce projet ?')) return;
+    if (!confirm(`Supprimer « ${project.title} » ?`)) return;
     await supabase.from('projects').delete().eq('id', project.id);
     fetchProjects();
   };
 
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center h-64">
-        <div className="w-8 h-8 border-2 border-gold-400 border-t-transparent rounded-full animate-spin" />
-      </div>
-    );
-  }
+  if (loading) return <Loading />;
 
   return (
-    <div>
-      <div className="flex items-center justify-between mb-8">
-        <h1 className="text-2xl font-display text-white">Projets</h1>
-        <Link
-          href="/admin/projets/nouveau"
-          className="px-5 py-2.5 bg-gold-500 text-dark-900 rounded-xl font-semibold hover:bg-gold-400 transition-colors"
-        >
-          + Nouveau projet
-        </Link>
-      </div>
+    <div className="motion-safe:animate-slide-up">
+      <PageHead
+        label="01 · Projets"
+        title="Projets"
+        action={
+          <Link href="/admin/projets/nouveau" className="btn-primary">
+            Nouveau projet <span className="arrow" aria-hidden="true">→</span>
+          </Link>
+        }
+      />
       <DataTable
         columns={[
           { key: 'title', header: 'Titre' },
@@ -57,11 +55,11 @@ export default function AdminProjetsPage() {
           {
             key: 'created_at',
             header: 'Date',
-            render: (p) => new Date(p.created_at).toLocaleDateString('fr-FR'),
+            render: (p: Project) => new Date(p.created_at).toLocaleDateString('fr-FR'),
           },
         ]}
         data={projects}
-        onEdit={(p) => window.location.href = `/admin/projets/${p.id}`}
+        onEdit={(p) => router.push(`/admin/projets/${p.id}`)}
         onDelete={handleDelete}
       />
     </div>
