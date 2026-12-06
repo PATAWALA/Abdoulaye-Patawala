@@ -122,7 +122,7 @@ export default function OffresPage() {
           </thead>
           <tbody>
             {rows.map((r) => (
-              <tr key={r.label} className="align-top">
+              <tr key={r.label} className="border-t border-rule align-top">
                 <th scope="row" className="label py-7 pr-4 font-normal">{r.label}</th>
                 {offres.map((o, i) => (
                   <td key={o.id} className="border-l border-rule px-6 py-7">{r.get(i)}</td>
@@ -146,7 +146,7 @@ export default function OffresPage() {
 
               <dl className="mt-8">
                 {rows.map((r) => (
-                  <div key={r.label} className="py-3">
+                  <div key={r.label} className="border-t border-rule py-4">
                     <dt className="label mb-2">{r.label}</dt>
                     <dd>{r.get(i)}</dd>
                   </div>
@@ -186,7 +186,7 @@ export default function OffresPage() {
           <p className="label self-start"><span className="mr-5 text-accent">02</span>Le suivi de 3 mois</p>
           <dl className="border-t border-ink">
             {suivi.map((s) => (
-              <div key={s.k} className="grid gap-1 py-3 md:grid-cols-[180px_1fr] md:gap-6">
+              <div key={s.k} className="grid gap-1 border-b border-rule py-5 md:grid-cols-[180px_1fr] md:gap-6">
                 <dt className="label">{s.k}</dt>
                 <dd className="text-lg">{s.v}</dd>
               </div>
