@@ -9,7 +9,7 @@ import { allTools, services } from '@/content/serviceList';
 
 export const metadata: Metadata = generatePageMetadata(
   'Services — Abdoulaye Patawala',
-  'Sites et référencement, agents IA, automatisation : trois domaines, un seul interlocuteur. Cotonou, Bénin, à distance partout.',
+  'Sites et référencement, agents IA, automatisation : je peux vous aider de trois façons. Basé à Cotonou, Bénin, je travaille à distance partout.',
   '/services'
 );
 
@@ -34,8 +34,8 @@ export default function ServicesPage() {
           <span className="text-accent">00</span>
           <span>Services</span>
         </p>
-        <h1 className="max-w-[14ch] text-[clamp(2.6rem,6.5vw,5rem)] font-semibold leading-[1] tracking-[-0.04em]">
-          Trois domaines, un seul interlocuteur.
+        <h1 className="max-w-[17ch] text-[clamp(2.6rem,6.5vw,5rem)] font-semibold leading-[1] tracking-[-0.04em]">
+          Je peux vous aider de trois façons.
         </h1>
       </section>
 

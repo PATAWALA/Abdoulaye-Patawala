@@ -7,8 +7,8 @@ import { allTools, services } from '@/content/serviceList';
 export default function Services() {
   return (
     <Sheet id="services" num="01" label="Services">
-      <h2 className="mb-14 max-w-[16ch] text-[clamp(2rem,5vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
-        Trois domaines, un seul interlocuteur.
+      <h2 className="mb-14 max-w-[20ch] text-[clamp(2rem,5vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
+        Je peux vous aider de trois façons.
       </h2>
 
       {/* Les trois services, encadrés par un cadre arrondi */}
