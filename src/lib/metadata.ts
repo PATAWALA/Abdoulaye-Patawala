@@ -8,7 +8,7 @@ const siteConfig = {
   url: 'https://www.patawala.com',
   ogImage: 'https://www.patawala.com/images/og-default.png',
   locale: 'fr_FR',
-  twitterHandle: '@abdoulaye_dev',
+  twitterHandle: '@AbdoulayeP79682',
   author: 'Abdoulaye Patawala',
   keywords: [
     'architecte web',

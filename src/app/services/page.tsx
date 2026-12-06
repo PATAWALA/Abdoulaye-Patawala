@@ -4,7 +4,8 @@ import Closing from '@/components/home/Closing';
 import Reveal from '@/components/home/Reveal';
 import { JsonLd, generateBreadcrumbSchema } from '@/lib/structured-data';
 import { generatePageMetadata, siteConfig } from '@/lib/metadata';
-import { services } from '@/content/serviceList';
+import ToolLogo from '@/components/home/ToolLogo';
+import { allTools, services } from '@/content/serviceList';
 
 export const metadata: Metadata = generatePageMetadata(
   'Services — Abdoulaye Patawala',
@@ -55,22 +56,9 @@ export default function ServicesPage() {
                   <p className="mt-5 max-w-[44ch] text-ink-2">{s.summary}</p>
 
                   <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3" aria-label="Outils">
-                    {s.tools.map((t) => (
+                    {allTools(s).map((t) => (
                       <li key={t.name} className="flex items-center gap-2 text-sm text-ink-2">
-                        <span
-                          aria-hidden="true"
-                          className="inline-block size-5 bg-ink"
-                          style={{
-                            maskImage: `url(/logos/${t.logo}.svg)`,
-                            WebkitMaskImage: `url(/logos/${t.logo}.svg)`,
-                            maskRepeat: 'no-repeat',
-                            WebkitMaskRepeat: 'no-repeat',
-                            maskSize: 'contain',
-                            WebkitMaskSize: 'contain',
-                            maskPosition: 'center',
-                            WebkitMaskPosition: 'center',
-                          }}
-                        />
+                        <ToolLogo tool={t} size={20} />
                         {t.name}
                       </li>
                     ))}

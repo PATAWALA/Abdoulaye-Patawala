@@ -1,6 +1,7 @@
 import { Metadata } from 'next'
 import { generatePageMetadata, siteConfig } from '@/lib/metadata'
-import { JsonLd, generateBreadcrumbSchema } from '@/lib/structured-data'
+import { JsonLd, generateBreadcrumbSchema, generateProfessionalServiceSchema } from '@/lib/structured-data'
+import { services } from '@/content/serviceList'
 import Hero from '@/components/home/Hero'
 import Services from '@/components/home/Services'
 import Realisations from '@/components/home/Realisations'
@@ -24,6 +25,7 @@ export default function Home() {
   return (
     <>
       <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={generateProfessionalServiceSchema(services)} />
       <Hero />
       <Services />
       <Realisations />
