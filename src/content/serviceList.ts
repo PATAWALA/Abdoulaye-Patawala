@@ -71,8 +71,9 @@ export const services: ServiceItem[] = [
           { name: 'Tailwind CSS', logo: 'tailwindcss' },
         ],
       },
+      { label: 'Applications', tools: [{ name: 'PWA', logo: 'pwa' }] },
       { label: 'Données et hébergement', tools: [{ name: 'Supabase', logo: 'supabase' }, { name: 'Vercel', logo: 'vercel' }] },
-      { label: 'Contact client', tools: [{ name: 'WhatsApp', logo: 'whatsapp' }] },
+      { label: 'Référencement et contact', tools: [{ name: 'Google Search Console', logo: 'googlesearchconsole' }, { name: 'WhatsApp', logo: 'whatsapp' }] },
     ],
     delivers: [
       'Un design sur-mesure, adapté à votre image',
@@ -123,14 +124,14 @@ export const services: ServiceItem[] = [
         label: 'Modèles',
         tools: [
           { name: 'Claude', logo: 'claude' },
-          { name: 'OpenAI' },
+          { name: 'OpenAI', logo: 'openai' },
           { name: 'Gemini', logo: 'googlegemini' },
           { name: 'Mistral', logo: 'mistralai' },
         ],
       },
       {
         label: 'Agents et orchestration',
-        tools: [{ name: 'OpenClaw' }, { name: 'Hermes Agent' }, { name: 'n8n', logo: 'n8n' }],
+        tools: [{ name: 'OpenClaw', logo: 'openclaw' }, { name: 'Hermes Agent', logo: 'hermesagent' }, { name: 'n8n', logo: 'n8n' }],
       },
       { label: 'Canaux et données', tools: [{ name: 'WhatsApp', logo: 'whatsapp' }, { name: 'Supabase', logo: 'supabase' }] },
     ],
@@ -184,7 +185,10 @@ export const services: ServiceItem[] = [
         label: 'Automatisation',
         tools: [{ name: 'n8n', logo: 'n8n' }, { name: 'Make', logo: 'make' }, { name: 'Zapier', logo: 'zapier' }],
       },
-      { label: 'Données', tools: [{ name: 'Google Sheets', logo: 'googlesheets' }, { name: 'Supabase', logo: 'supabase' }] },
+      {
+        label: 'API et données',
+        tools: [{ name: 'API', logo: 'api' }, { name: 'Google Sheets', logo: 'googlesheets' }, { name: 'Supabase', logo: 'supabase' }],
+      },
       { label: 'Canaux', tools: [{ name: 'WhatsApp', logo: 'whatsapp' }] },
     ],
     delivers: [
