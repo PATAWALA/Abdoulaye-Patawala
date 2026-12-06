@@ -19,6 +19,7 @@ const whatsapp =
 const Navbar: React.FC = () => {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const pathname = usePathname();
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -32,6 +33,9 @@ const Navbar: React.FC = () => {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  // Menu refermé : la liste des services aussi
+  useEffect(() => { if (!open) setServicesOpen(false); }, [open]);
 
   // Ferme le menu au changement de page
   useEffect(() => setOpen(false), [pathname]);
@@ -142,12 +146,15 @@ const Navbar: React.FC = () => {
             type="button"
             aria-expanded={open}
             aria-controls="menu-mobile"
-            aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
             onClick={() => setOpen((v) => !v)}
-            className="flex h-11 w-11 flex-col items-center justify-center gap-[6px] rounded-ui border border-ink lg:hidden"
+            className="flex h-11 items-center gap-3 rounded-ui border border-ink bg-paper pl-4 pr-3.5 text-[0.95rem] font-semibold transition-colors active:bg-paper-2 lg:hidden"
           >
-            <span className={`h-[2px] w-5 bg-ink transition-transform duration-200 ${open ? 'translate-y-[4px] rotate-45' : ''}`} />
-            <span className={`h-[2px] w-5 bg-ink transition-transform duration-200 ${open ? '-translate-y-[4px] -rotate-45' : ''}`} />
+            <span>{open ? 'Fermer' : 'Menu'}</span>
+            <span aria-hidden="true" className="relative block h-3 w-5">
+              <span className={`absolute left-0 h-[2px] w-5 bg-ink transition-all duration-300 ${open ? 'top-[5px] rotate-45' : 'top-0'}`} />
+              <span className={`absolute left-0 top-[5px] h-[2px] w-5 bg-ink transition-opacity duration-200 ${open ? 'opacity-0' : 'opacity-100'}`} />
+              <span className={`absolute left-0 h-[2px] w-5 bg-ink transition-all duration-300 ${open ? 'top-[5px] -rotate-45' : 'top-[10px]'}`} />
+            </span>
           </button>
         </div>
       </nav>
@@ -158,48 +165,84 @@ const Navbar: React.FC = () => {
       <div
         ref={menuRef}
         id="menu-mobile"
-        className="fixed inset-x-0 bottom-0 top-16 z-40 flex flex-col overflow-y-auto bg-paper px-4 pb-8 pt-4 motion-safe:animate-fade-in lg:hidden"
+        className="fixed inset-x-0 bottom-0 top-16 z-40 flex flex-col overflow-y-auto bg-paper px-4 pb-8 pt-2 motion-safe:animate-fade-in lg:hidden"
       >
-        <ul className="border-t border-ink">
+        <ul>
           {navLinks.map((l, i) => (
-            <li key={l.href} className="border-b border-rule">
-              <Link
-                href={l.href}
-                onClick={() => setOpen(false)}
-                aria-current={isActive(l.match) ? 'page' : undefined}
-                className={`flex items-baseline gap-4 py-4 text-[1.75rem] font-semibold tracking-tight ${
-                  isActive(l.match) ? 'text-accent' : ''
-                }`}
-              >
-                <span className="label text-accent">0{i + 1}</span>
-                {l.label}
-              </Link>
+            <li
+              key={l.href}
+              style={{ animationDelay: `${60 + i * 60}ms` }}
+              className="border-b border-rule opacity-0 motion-safe:animate-slide-up motion-reduce:opacity-100"
+            >
+              <div className="flex items-center">
+                <Link
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  aria-current={isActive(l.match) ? 'page' : undefined}
+                  className={`flex flex-1 items-baseline gap-4 py-4 text-[1.75rem] font-semibold tracking-tight ${
+                    isActive(l.match) ? 'text-accent' : ''
+                  }`}
+                >
+                  <span className="label text-accent">0{i + 1}</span>
+                  {l.label}
+                </Link>
+                {l.children && (
+                  <button
+                    type="button"
+                    aria-expanded={servicesOpen}
+                    aria-controls="menu-services"
+                    aria-label={servicesOpen ? 'Masquer les services' : 'Afficher les services'}
+                    onClick={() => setServicesOpen((v) => !v)}
+                    className="flex h-11 w-11 items-center justify-center rounded-ui border border-ink text-xl leading-none"
+                  >
+                    <span aria-hidden="true">{servicesOpen ? '−' : '+'}</span>
+                  </button>
+                )}
+              </div>
               {l.children && (
-                <ul className="mb-4 ml-[3.1rem] border-l border-rule">
-                  {services.map((s) => (
-                    <li key={s.slug}>
-                      <Link
-                        href={`/services/${s.slug}`}
-                        onClick={() => setOpen(false)}
-                        className="block py-2.5 pl-4 text-ink-2 active:text-accent"
-                      >
-                        {s.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+                <div
+                  id="menu-services"
+                  className={`grid transition-[grid-template-rows] duration-300 ease-out ${
+                    servicesOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+                  }`}
+                >
+                  <ul className={`overflow-hidden ml-[3.1rem] border-l border-rule ${servicesOpen ? 'mb-4' : ''}`}>
+                    {services.map((s) => (
+                      <li key={s.slug}>
+                        <Link
+                          href={`/services/${s.slug}`}
+                          onClick={() => setOpen(false)}
+                          tabIndex={servicesOpen ? 0 : -1}
+                          className="block py-2.5 pl-4 text-ink-2 active:text-accent"
+                        >
+                          {s.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               )}
             </li>
           ))}
         </ul>
 
-        <div className="mt-auto pt-8">
+        <div
+          style={{ animationDelay: `${60 + navLinks.length * 60}ms` }}
+          className="mt-auto pt-8 opacity-0 motion-safe:animate-slide-up motion-reduce:opacity-100"
+        >
           <Link href="/contact" onClick={() => setOpen(false)} className="btn-primary w-full justify-center py-4 text-base">
             Parler de mon projet <span className="arrow" aria-hidden="true">→</span>
           </Link>
-          <div className="mt-5 flex items-center justify-between">
-            <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="link-u">WhatsApp</a>
-            <span className="label">Cotonou, Bénin</span>
+          <div className="mt-4 flex items-center justify-between gap-4">
+            <a
+              href={whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-ui border border-ink px-5 py-3 font-semibold active:bg-paper-2"
+            >
+              WhatsApp <span aria-hidden="true" className="text-accent">→</span>
+            </a>
+            <span className="label text-right">Cotonou,<br />Bénin</span>
           </div>
         </div>
       </div>
