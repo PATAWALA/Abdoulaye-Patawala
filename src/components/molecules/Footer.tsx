@@ -43,10 +43,9 @@ const Footer: React.FC = () => (
       {/* Identité + contact */}
       <div className="grid gap-12 border-b border-paper/20 pb-14 lg:grid-cols-[1.4fr_2fr] lg:gap-20">
         <div>
-          <div className="flex items-center gap-3">
-            <Logo size={40} />
-            <p className="text-2xl font-bold tracking-tight">Abdoulaye Patawala</p>
-          </div>
+          <Link href="/" aria-label="Abdoulaye Patawala — accueil" className="inline-block">
+            <Logo tone="paper" height={72} />
+          </Link>
           <p className="mt-5 max-w-[34ch] text-paper/75">
             Architecte web &amp; automatisation. Sites, agents IA et plateformes sur-mesure, avec un suivi de 3 mois inclus.
           </p>

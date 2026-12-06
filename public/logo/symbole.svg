@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="120" fill="#B93015"/>
+  <g transform="translate(256 230) scale(1.1) translate(-256 -256)">
+  <g fill="#fff" transform="translate(-44 0)">
+    <polygon points="290,130 334,130 194,382 150,382"/>
+    <rect x="290" y="130" width="44" height="252"/>
+    <path fill-rule="evenodd" d="M330 130H388A62 62 0 0 1 388 254H330ZM330 168V216H386A24 24 0 0 0 386 168Z"/>
+    <polygon points="232,296 296,296 296,332 218,332"/>
+  </g></g>
+  
+  <g fill="#fff">
+    <rect x="100" y="404" width="312" height="10"/>
+    <rect x="100" y="386" width="10" height="46"/>
+    <rect x="402" y="386" width="10" height="46"/>
+    <rect x="243" y="396" width="26" height="26" rx="5"/>
+  </g>
+</svg>

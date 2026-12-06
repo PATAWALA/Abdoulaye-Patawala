@@ -71,18 +71,18 @@ const Sidebar: React.FC = () => {
     <>
       {/* Desktop : colonne fixe */}
       <aside className="fixed inset-y-0 left-0 hidden w-60 flex-col border-r border-ink bg-paper px-5 py-6 lg:flex">
-        <Link href="/admin" className="mb-8 flex items-center gap-3 font-bold tracking-tight">
-          <Logo size={28} />
-          <span>Administration</span>
+        <Link href="/admin" aria-label="Administration" className="mb-8 block">
+          <Logo height={44} />
+          <span className="label mt-2 block">Administration</span>
         </Link>
         {nav}
       </aside>
 
       {/* Mobile : barre du haut + menu plein écran */}
       <header className="sticky top-0 z-40 flex h-14 items-center justify-between border-b border-ink bg-paper px-4 lg:hidden">
-        <Link href="/admin" className="flex items-center gap-3 font-bold tracking-tight">
-          <Logo size={26} />
-          <span>Administration</span>
+        <Link href="/admin" aria-label="Administration" className="flex items-center gap-3">
+          <Logo height={36} />
+          <span className="label">Admin</span>
         </Link>
         <button
           type="button"

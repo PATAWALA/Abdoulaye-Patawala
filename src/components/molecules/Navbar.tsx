@@ -90,9 +90,8 @@ const Navbar: React.FC = () => {
           scrolled ? 'lg:h-16' : 'lg:h-[76px]'
         }`}
       >
-        <Link href="/" className="flex items-center gap-3 text-lg font-bold tracking-tight md:text-xl" aria-label="Abdoulaye Patawala — accueil">
-          <Logo size={30} />
-          <span>Abdoulaye Patawala</span>
+        <Link href="/" className="flex items-center" aria-label="Abdoulaye Patawala — accueil">
+          <Logo height={46} className="h-[40px] w-auto md:h-[46px]" />
         </Link>
 
         {/* Desktop */}

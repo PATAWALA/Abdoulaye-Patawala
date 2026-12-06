@@ -34,9 +34,9 @@ export default function AdminLoginPage() {
   return (
     <div className="flex min-h-screen items-center bg-paper px-4">
       <div className="mx-auto w-full max-w-sm motion-safe:animate-slide-up">
-        <div className="mb-10 flex items-center gap-3">
-          <Logo size={32} />
-          <p className="text-xl font-bold tracking-tight">Administration</p>
+        <div className="mb-10">
+          <Logo height={64} />
+          <p className="label mt-3">Administration</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6 border-t border-ink pt-8">
