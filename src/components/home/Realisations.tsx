@@ -58,15 +58,13 @@ export default async function Realisations() {
               <article key={p.id} className={first ? 'sm:col-span-7' : 'sm:col-span-5'}>
                 <Link href={href} className="group block">
                   <div
-                    className={`relative overflow-hidden rounded-ui border border-rule bg-paper-2 ${
-                      first ? 'aspect-[4/3]' : 'aspect-[4/3] sm:aspect-[4/5]'
-                    }`}
+                    className="relative aspect-[4/3] overflow-hidden rounded-ui border border-rule bg-paper-2"
                   >
                     <Image
                       src={p.image_url}
                       alt={p.title}
                       fill
-                      sizes={first ? '(max-width: 639px) 100vw, 420px' : '(max-width: 639px) 100vw, 300px'}
+                      sizes={first ? '(max-width: 639px) 100vw, 60vw' : '(max-width: 639px) 100vw, 42vw'}
                       className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                     />
                   </div>
