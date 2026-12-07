@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Logo from '@/components/atoms/Logo';
+import SocialIcon from '@/components/atoms/SocialIcon';
 
 const services = [
   { href: '/services/sites', label: 'Sites & référencement' },
@@ -16,11 +17,11 @@ const pages = [
 ];
 
 const socials = [
-  { href: 'https://www.linkedin.com/in/abdoulaye-patawala-84b138381/', label: 'LinkedIn' },
-  { href: 'https://github.com/PATAWALA', label: 'GitHub' },
-  { href: 'https://x.com/AbdoulayeP79682', label: 'X' },
-  { href: 'https://www.instagram.com/patawalaabdoulaye1900/', label: 'Instagram' },
-  { href: 'https://web.facebook.com/Patawala', label: 'Facebook' },
+  { href: 'https://www.linkedin.com/in/abdoulaye-patawala-84b138381/', label: 'LinkedIn', icon: 'linkedin' },
+  { href: 'https://github.com/PATAWALA', label: 'GitHub', icon: 'github' },
+  { href: 'https://x.com/AbdoulayeP79682', label: 'X', icon: 'x' },
+  { href: 'https://www.instagram.com/patawalaabdoulaye1900/', label: 'Instagram', icon: 'instagram' },
+  { href: 'https://web.facebook.com/Patawala', label: 'Facebook', icon: 'facebook' },
 ];
 
 const whatsapp =
@@ -53,13 +54,13 @@ const Footer: React.FC = () => (
             href={whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-7 inline-flex items-center gap-2 rounded-ui border border-paper/40 px-5 py-3 font-semibold transition-colors hover:border-white hover:bg-white hover:text-ink"
+            className="btn-primary mt-7"
           >
-            Écrire sur WhatsApp <span aria-hidden="true">→</span>
+            Écrire sur WhatsApp <span className="arrow" aria-hidden="true">→</span>
           </a>
         </div>
 
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-[1fr_1fr_1.35fr]">
           <nav aria-label="Services">
             <p className={head}>Services</p>
             <ul>
@@ -78,10 +79,19 @@ const Footer: React.FC = () => (
           </nav>
           <div className="col-span-2 sm:col-span-1">
             <p className={head}>Réseaux</p>
-            <ul className="flex flex-wrap gap-x-6 md:block">
+            <ul className="flex flex-wrap gap-2">
               {socials.map((s) => (
                 <li key={s.href}>
-                  <a href={s.href} target="_blank" rel="noopener noreferrer" className={link}>{s.label}</a>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.label}
+                    title={s.label}
+                    className="flex size-10 items-center justify-center rounded-ui border border-paper/30 text-paper/80 transition-colors hover:border-white hover:bg-white hover:text-ink"
+                  >
+                    <SocialIcon name={s.icon} size={20} />
+                  </a>
                 </li>
               ))}
             </ul>
