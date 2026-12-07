@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import BackToTop from '@/components/atoms/BackToTop';
 import Logo from '@/components/atoms/Logo';
 import SocialIcon from '@/components/atoms/SocialIcon';
 
@@ -121,7 +122,7 @@ const Footer: React.FC = () => (
         </p>
         <div className="flex flex-wrap gap-x-6 gap-y-2 whitespace-nowrap">
           <Link href="/mentions-legales" className={link}>Mentions légales</Link>
-          <a href="#contenu" className={link}>Haut de page ↑</a>
+          <BackToTop className={link} />
         </div>
       </div>
     </div>
