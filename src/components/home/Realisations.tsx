@@ -52,14 +52,14 @@ export default async function Realisations() {
       {projects.length > 0 && (
         // Ordinateur (≥ 1024 px) : les projets s'empilent, le suivant recouvre le précédent (CSS seul, sticky).
         // Tablette et mobile : disposition inchangée.
-        <div className="grid gap-14 sm:grid-cols-12 sm:items-end sm:gap-x-6 md:gap-x-8 lg:flex lg:flex-col lg:gap-6 lg:pb-[18vh]">
+        <div className="grid gap-14 sm:grid-cols-12 sm:items-end sm:gap-x-6 md:gap-x-8 max-sm:gap-6 max-sm:pb-[14vh] lg:flex lg:flex-col lg:gap-6 lg:pb-[18vh]">
           {projects.map((p, i) => {
             const href = p.slug ? `/portfolio/${p.slug}` : '/portfolio';
             const first = i === 0;
             return (
               <article
                 key={p.id}
-                className={`${first ? 'sm:col-span-7' : 'sm:col-span-5'} lg:sticky lg:top-24 lg:h-[max(30rem,calc(100svh-10.5rem))] lg:w-full lg:rounded-t-ui lg:border-t lg:border-rule lg:bg-paper lg:pt-8 lg:motion-reduce:static lg:motion-reduce:h-auto`}
+                className={`${first ? 'sm:col-span-7' : 'sm:col-span-5'} max-sm:top-20 max-sm:rounded-t-ui max-sm:border-t max-sm:border-rule max-sm:bg-paper max-sm:pt-6 max-sm:[@media(min-height:640px)]:sticky motion-reduce:!static lg:sticky lg:top-24 lg:h-[max(30rem,calc(100svh-10.5rem))] lg:w-full lg:rounded-t-ui lg:border-t lg:border-rule lg:bg-paper lg:pt-8 lg:motion-reduce:static lg:motion-reduce:h-auto`}
               >
                 <Link href={href} className="group block lg:grid lg:h-full lg:grid-cols-12 lg:content-start lg:items-center lg:gap-10">
                   <div className="relative aspect-[4/3] overflow-hidden rounded-ui border border-rule bg-paper-2 lg:col-span-7">
