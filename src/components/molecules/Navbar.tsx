@@ -159,14 +159,18 @@ const Navbar: React.FC = () => {
         </div>
       </nav>
 
-      {/* Fondu : le contenu qui défile s'efface dans la couleur de la page, sans limite visible */}
-      <span
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-x-0 top-full h-9 transition-opacity duration-300 ${
-          scrolled ? 'opacity-100' : 'opacity-0'
-        }`}
-        style={{ background: 'linear-gradient(to bottom, var(--color-paper), transparent)' }}
-      />
+      {/* Fondu : le contenu qui défile s'efface dans la couleur de la page, sans limite visible.
+          Présent seulement une fois la page défilée, sans animation d'opacité (plus fiable à l'affichage). */}
+      {scrolled && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-full h-11"
+          style={{
+            background:
+              'linear-gradient(to bottom, rgb(243 239 231) 0%, rgb(243 239 231 / 0.92) 25%, rgb(243 239 231 / 0.6) 55%, rgb(243 239 231 / 0.2) 80%, rgb(243 239 231 / 0) 100%)',
+          }}
+        />
+      )}
     </header>
 
     {/* Mobile */}
