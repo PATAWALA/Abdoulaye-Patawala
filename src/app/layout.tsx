@@ -29,24 +29,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* VÉRIFICATION GOOGLE */}
         <meta name="google-site-verification" content="JsLn-cAbRgE_Dmw18OjOWigWtZU1X7cONrLGZrk2D64" />
         
-        {/* OPEN GRAPH */}
-        <meta property="og:type" content="website" />
-        <meta property="og:locale" content="fr_FR" />
-        <meta property="og:url" content={siteConfig.url} />
-        <meta property="og:site_name" content={siteConfig.name} />
-        <meta property="og:title" content={siteConfig.title} />
-        <meta property="og:description" content={siteConfig.description} />
-        <meta property="og:image" content={`${siteConfig.url}/images/og-default.png`} />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        
-        {/* TWITTER CARD */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={siteConfig.title} />
-        <meta name="twitter:description" content={siteConfig.description} />
-        <meta name="twitter:image" content={`${siteConfig.url}/images/og-default.png`} />
-        <meta name="twitter:creator" content="@abdoulaye_dev" />
-        
         {/* JSON-LD */}
         <JsonLd data={generateWebSiteSchema()} />
         <JsonLd data={generatePersonSchema()} />

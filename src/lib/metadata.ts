@@ -111,21 +111,27 @@ export function generatePageMetadata(
 ): Metadata {
   const url = `${siteConfig.url}${path}`;
 
+  const ogImage = image || siteConfig.ogImage;
+
   return generateBaseMetadata({
-    title,
+    // Les titres de page contiennent déjà le nom : on évite « … — Nom — Nom »
+    title: { absolute: title },
     description,
     openGraph: {
+      type: 'website',
+      locale: siteConfig.locale,
+      siteName: siteConfig.name,
       title,
       description,
       url,
-      images: image
-        ? [{ url: image, width: 1200, height: 630, alt: title }]
-        : undefined,
+      images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
     },
     twitter: {
+      card: 'summary_large_image',
       title,
       description,
-      images: image ? [image] : undefined,
+      images: [ogImage],
+      creator: siteConfig.twitterHandle,
     },
     alternates: {
       canonical: url,
