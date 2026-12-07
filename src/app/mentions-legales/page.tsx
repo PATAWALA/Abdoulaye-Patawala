@@ -83,7 +83,7 @@ export default function MentionsLegalesPage() {
       <section className="pb-20 md:pb-28">
         {sections.map((s, i) => (
           <div key={s.title} className="border-t border-rule py-8 md:py-10">
-            <div className="mx-auto grid max-w-[1200px] gap-4 px-4 md:grid-cols-[1fr_2fr] md:gap-10 md:px-8">
+            <div className="mx-auto grid max-w-[1200px] gap-4 px-4 sm:grid-cols-[1fr_2fr] md:gap-10 md:px-8">
               <h2 className="label flex gap-5 self-start">
                 <span className="text-accent">0{i + 1}</span>
                 <span className="text-ink">{s.title}</span>

@@ -40,6 +40,7 @@ export const offres: Offre[] = [
       'Un site vitrine de 5 pages avec vos propres images',
       'Multilingue',
       'Un espace de gestion : vous modifiez vous-même vos contenus',
+      'Une étude de vos besoins : site, plateforme ou SaaS',
       '8 fonctionnalités, détaillées plus bas',
     ],
   },

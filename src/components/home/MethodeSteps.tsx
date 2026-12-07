@@ -38,7 +38,7 @@ export default function MethodeSteps({ steps }: { steps: Step[] }) {
   }, []);
 
   return (
-    <ol className="space-y-12 md:space-y-14">
+    <ol className="space-y-12 sm:space-y-14">
       {steps.map((s, i) => {
         const on = i <= reached;
         return (
@@ -48,7 +48,7 @@ export default function MethodeSteps({ steps }: { steps: Step[] }) {
               refs.current[i] = el;
             }}
             data-i={i}
-            className="grid gap-x-8 gap-y-3 md:grid-cols-[72px_minmax(0,1.15fr)_minmax(0,1fr)] md:items-baseline"
+            className="grid gap-x-8 gap-y-3 sm:grid-cols-[56px_minmax(0,1.15fr)_minmax(0,1fr)] sm:items-baseline md:grid-cols-[72px_minmax(0,1.15fr)_minmax(0,1fr)]"
             style={{
               opacity: on ? 1 : 0.2,
               transform: on ? 'none' : 'translateY(14px)',

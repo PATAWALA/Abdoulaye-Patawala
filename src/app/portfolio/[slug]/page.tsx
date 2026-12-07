@@ -126,7 +126,7 @@ export default async function CaseStudyPage({ params }: Props) {
           {sections.length > 0 ? (
             sections.map((s, i) => (
               <Reveal key={i}>
-              <section className="grid gap-4 border-t border-rule py-10 md:grid-cols-[1fr_2fr] md:gap-12 md:py-14">
+              <section className="grid gap-4 border-t border-rule py-10 sm:grid-cols-[1fr_2fr] sm:gap-10 md:gap-12 md:py-14">
                 <h2 className="label flex gap-5 self-start">
                   <span className="text-accent">0{i + 1}</span>
                   <span className="text-ink">{s.title || 'Présentation'}</span>

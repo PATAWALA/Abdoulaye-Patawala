@@ -4,7 +4,7 @@ const siteConfig = {
   name: 'Abdoulaye Patawala',
   title: 'Abdoulaye Patawala | Architecte Web & Automatisation — Bénin',
   description:
-    'Architecte web & automatisation basé au Bénin, à distance. Je conçois des sites sur-mesure, des plateformes sécurisées et des systèmes automatisés pour les entreprises, cabinets et institutions.',
+    'Architecte web & automatisation basé au Bénin. Je conçois des sites internet, des plateformes, des agents IA et des automatisations sur-mesure, avec paiement en ligne, sécurité et un suivi de 3 mois inclus.',
   url: 'https://www.patawala.com',
   ogImage: 'https://www.patawala.com/images/og-default.png',
   locale: 'fr_FR',

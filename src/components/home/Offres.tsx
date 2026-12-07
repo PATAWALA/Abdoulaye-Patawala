@@ -38,14 +38,14 @@ export default function Offres() {
         Trois façons de commencer votre projet.
       </h2>
 
-      <div className="grid border-t border-ink md:grid-cols-3">
+      <div className="grid border-t border-ink sm:grid-cols-3">
         {offers.map((o) => (
           <div
             key={o.name}
-            className="flex flex-col border-b border-rule py-8 md:border-b-0 md:border-r md:px-8 md:first:pl-0 md:last:border-r-0 md:last:pr-0"
+            className="flex flex-col border-b border-rule py-8 sm:border-b-0 sm:border-r sm:px-5 sm:first:pl-0 sm:last:border-r-0 sm:last:pr-0 lg:px-8"
           >
-            <p className="label">{o.name}</p>
-            <h3 className="mt-4 text-4xl font-semibold tracking-tight md:text-5xl">{o.price}</h3>
+            <p className="label text-accent">{o.name}</p>
+            <h3 className="mt-4 text-4xl font-semibold tracking-tight lg:text-5xl">{o.price}</h3>
             <p className="mt-2 text-ink-2">{o.note}</p>
             <p className="mt-6 font-semibold">{o.forWho}</p>
             <ul className="mt-4">
@@ -59,7 +59,7 @@ export default function Offres() {
               rel="noopener noreferrer"
               className="link-u mt-6 inline-block self-start"
             >
-              En parler sur WhatsApp →
+              <span className="sm:hidden lg:inline">En parler sur </span>WhatsApp →
             </a>
           </div>
         ))}

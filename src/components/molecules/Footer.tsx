@@ -59,7 +59,7 @@ const Footer: React.FC = () => (
           </a>
         </div>
 
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
           <nav aria-label="Services">
             <p className={head}>Services</p>
             <ul>
@@ -76,7 +76,7 @@ const Footer: React.FC = () => (
               ))}
             </ul>
           </nav>
-          <div className="col-span-2 md:col-span-1">
+          <div className="col-span-2 sm:col-span-1">
             <p className={head}>Réseaux</p>
             <ul className="flex flex-wrap gap-x-6 md:block">
               {socials.map((s) => (
@@ -90,13 +90,13 @@ const Footer: React.FC = () => (
       </div>
 
       {/* Cartouche : les faits essentiels, comme le bloc-titre d'un plan */}
-      <dl className="grid grid-cols-2 border-b border-paper/20 md:grid-cols-4">
+      <dl className="grid grid-cols-2 border-b border-paper/20 sm:grid-cols-4">
         {facts.map((f, i) => (
           <div
             key={f.k}
-            className={`border-paper/20 py-6 pr-4 ${i % 2 === 0 ? 'border-r' : ''} ${i < 2 ? 'border-b md:border-b-0' : ''} ${
-              i > 0 ? 'md:border-r md:pl-6' : ''
-            } ${i === 3 ? 'md:border-r-0' : ''} ${i % 2 === 1 ? 'pl-4 md:pl-6' : ''}`}
+            className={`border-paper/20 py-6 pr-4 ${i % 2 === 0 ? 'border-r' : ''} ${i < 2 ? 'border-b sm:border-b-0' : ''} ${
+              i > 0 ? 'sm:border-r sm:pl-6' : ''
+            } ${i === 3 ? 'sm:border-r-0' : ''} ${i % 2 === 1 ? 'pl-4 sm:pl-6' : ''}`}
           >
             <dt className={head.replace('mb-3 ', 'mb-1 ')}>{f.k}</dt>
             <dd className="text-paper">{f.v}</dd>
@@ -105,11 +105,11 @@ const Footer: React.FC = () => (
       </dl>
 
       {/* Mentions */}
-      <div className="flex flex-col gap-1 py-6 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-6">
         <p className="font-mono text-[0.78rem] uppercase tracking-[0.14em] text-paper/55">
           © {new Date().getFullYear()} Abdoulaye Patawala · Bénin · à distance
         </p>
-        <div className="flex gap-6">
+        <div className="flex flex-wrap gap-x-6 gap-y-2 whitespace-nowrap">
           <Link href="/mentions-legales" className={link}>Mentions légales</Link>
           <a href="#contenu" className={link}>Haut de page ↑</a>
         </div>

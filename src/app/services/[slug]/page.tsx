@@ -7,6 +7,7 @@ import ToolLogo from '@/components/home/ToolLogo'
 import { JsonLd, generateBreadcrumbSchema, generateFaqSchema, generateServiceSchema } from '@/lib/structured-data'
 import { generatePageMetadata, siteConfig } from '@/lib/metadata'
 import { getService, services } from '@/content/serviceList'
+import { highlight } from '@/lib/highlight'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const sectionClass = 'border-t border-rule py-16 md:py-24'
-const gridClass = 'mx-auto grid max-w-[1200px] gap-10 px-4 md:grid-cols-[1fr_2fr] md:px-8'
+const gridClass = 'mx-auto grid max-w-[1200px] gap-10 px-4 sm:grid-cols-[1fr_2fr] md:px-8'
 
 /** Liste sans filets : un petit repère brique devant chaque ligne. */
 function MarkList({ items, large = false }: { items: string[]; large?: boolean }) {
@@ -82,7 +83,7 @@ export default async function ServicePage({ params }: Props) {
           <div className={gridClass}>
             <h2 className="label self-start"><span className="mr-5 text-accent">{num()}</span>Le principe</h2>
             <div>
-              <p className="max-w-[56ch] text-lg md:text-xl">{s.intro}</p>
+              <p className="max-w-[56ch] text-lg md:text-xl">{highlight(s.intro)}</p>
               <p className="label mb-4 mt-12">Pour qui</p>
               <MarkList items={s.forWho} />
             </div>
@@ -109,7 +110,7 @@ export default async function ServicePage({ params }: Props) {
       <section className={sectionClass}>
         <Reveal>
           <div className={gridClass}>
-            <h2 className="label self-start"><span className="mr-5 text-accent">{num()}</span>Mes outils</h2>
+            <h2 className="label self-start"><span className="mr-5 text-accent">{num()}</span>Quelques-uns de mes outils</h2>
             <div>
               <div className="space-y-9 rounded-ui border border-ink p-6 md:p-8">
                 {s.toolGroups.map((g) => (
@@ -148,22 +149,19 @@ export default async function ServicePage({ params }: Props) {
         </section>
       )}
 
-      {/* Questions fréquentes */}
+      {/* Questions fréquentes : deux colonnes alignées, comme la Méthode */}
       <section className={sectionClass}>
         <Reveal>
-          <div className={gridClass}>
-            <h2 className="label self-start"><span className="mr-5 text-accent">{num()}</span>Questions fréquentes</h2>
-            <div className="space-y-3">
+          <div className="mx-auto max-w-[1200px] px-4 md:px-8">
+            <h2 className="label"><span className="mr-5 text-accent">{num()}</span>Questions fréquentes</h2>
+            <dl className="mt-10 space-y-10 sm:space-y-12">
               {s.faq.map((f) => (
-                <details key={f.q} className="group rounded-ui border border-ink bg-paper open:bg-paper-2">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-semibold [&::-webkit-details-marker]:hidden">
-                    {f.q}
-                    <span aria-hidden="true" className="text-xl text-accent transition-transform group-open:rotate-45">+</span>
-                  </summary>
-                  <p className="max-w-[60ch] px-5 pb-5 text-ink-2">{f.a}</p>
-                </details>
+                <div key={f.q} className="grid gap-x-10 gap-y-2 sm:grid-cols-[1fr_1.3fr]">
+                  <dt className="text-xl font-semibold tracking-tight md:text-2xl">{f.q}</dt>
+                  <dd className="max-w-[56ch] text-lg text-ink-2">{highlight(f.a)}</dd>
+                </div>
               ))}
-            </div>
+            </dl>
           </div>
         </Reveal>
       </section>

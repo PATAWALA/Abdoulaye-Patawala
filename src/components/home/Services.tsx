@@ -17,11 +17,11 @@ export default function Services() {
           <li key={s.slug} className="border-b border-rule last:border-b-0">
             <Link
               href={`/services/${s.slug}`}
-              className="group relative grid gap-x-8 gap-y-3 px-5 py-8 transition-colors active:bg-paper-2 md:grid-cols-[64px_1fr_1.2fr_32px] md:items-baseline md:px-8 md:hover:bg-paper-2"
+              className="group relative grid gap-x-8 gap-y-3 px-5 py-8 sm:px-6 transition-colors active:bg-paper-2 sm:grid-cols-[40px_1fr_1.2fr_32px] sm:items-baseline sm:px-8 sm:hover:bg-paper-2"
             >
               <span className="label text-accent">0{i + 1}</span>
-              <span className="pr-10 md:pr-0">
-                <span className="block text-2xl font-semibold tracking-tight transition-colors group-hover:text-accent md:text-3xl">
+              <span className="pr-10 sm:pr-0">
+                <span className="block text-2xl font-semibold tracking-tight transition-colors group-hover:text-accent sm:text-3xl">
                   {s.name}
                 </span>
                 <span className="label mt-2 block">{s.tags}</span>
@@ -36,7 +36,7 @@ export default function Services() {
               </span>
               <span
                 aria-hidden="true"
-                className="absolute right-5 top-8 text-2xl text-accent transition-transform group-hover:translate-x-1 md:static md:text-xl md:text-ink md:group-hover:text-accent"
+                className="absolute right-5 top-8 text-2xl text-accent transition-transform group-hover:translate-x-1 sm:static sm:text-xl sm:text-ink sm:group-hover:text-accent"
               >
                 →
               </span>

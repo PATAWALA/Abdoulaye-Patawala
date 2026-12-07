@@ -50,23 +50,23 @@ export default async function Realisations() {
       </h2>
 
       {projects.length > 0 && (
-        <div className="grid gap-16 md:grid-cols-12 md:items-end md:gap-x-8">
+        <div className="grid gap-14 sm:grid-cols-12 sm:items-end sm:gap-x-6 md:gap-x-8">
           {projects.map((p, i) => {
             const href = p.slug ? `/portfolio/${p.slug}` : '/portfolio';
             const first = i === 0;
             return (
-              <article key={p.id} className={first ? 'md:col-span-7' : 'md:col-span-5'}>
+              <article key={p.id} className={first ? 'sm:col-span-7' : 'sm:col-span-5'}>
                 <Link href={href} className="group block">
                   <div
                     className={`relative overflow-hidden rounded-ui border border-rule bg-paper-2 ${
-                      first ? 'aspect-[4/3]' : 'aspect-[4/3] md:aspect-[4/5]'
+                      first ? 'aspect-[4/3]' : 'aspect-[4/3] sm:aspect-[4/5]'
                     }`}
                   >
                     <Image
                       src={p.image_url}
                       alt={p.title}
                       fill
-                      sizes={first ? '(max-width: 768px) 100vw, 700px' : '(max-width: 768px) 100vw, 480px'}
+                      sizes={first ? '(max-width: 639px) 100vw, 420px' : '(max-width: 639px) 100vw, 300px'}
                       className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                     />
                   </div>

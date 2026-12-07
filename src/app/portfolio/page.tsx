@@ -65,21 +65,21 @@ export default async function PortfolioPage() {
             <article className="border-t border-rule py-14 md:py-20">
               <Link
                 href={href}
-                className="group mx-auto grid max-w-[1200px] gap-8 px-4 md:px-8 lg:grid-cols-12 lg:items-center lg:gap-12"
+                className="group mx-auto grid max-w-[1200px] gap-8 px-4 md:grid-cols-12 md:items-center md:gap-10 md:px-8 lg:gap-12"
               >
-                <div className={`lg:col-span-7 ${i % 2 === 1 ? 'lg:order-2' : ''}`}>
+                <div className={`md:col-span-7 ${i % 2 === 1 ? 'md:order-2' : ''}`}>
                   <div className="relative aspect-[4/3] overflow-hidden rounded-ui border border-rule bg-paper-2">
                     <Image
                       src={p.image_url}
                       alt={p.title}
                       fill
-                      sizes="(max-width: 1024px) 100vw, 700px"
+                      sizes="(max-width: 767px) 100vw, 700px"
                       className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                     />
                   </div>
                 </div>
 
-                <div className={`lg:col-span-5 ${i % 2 === 1 ? 'lg:order-1' : ''}`}>
+                <div className={`md:col-span-5 ${i % 2 === 1 ? 'md:order-1' : ''}`}>
                   <p className="label flex gap-4">
                     <span className="text-accent">0{i + 1}</span>
                     <span>{p.category}</span>

@@ -13,7 +13,7 @@ export const revalidate = 3600
 
 export const metadata: Metadata = generatePageMetadata(
   'Abdoulaye Patawala — Architecte Web & Automatisation au Bénin',
-  'Architecte web basé au Bénin, à distance. Conception de sites sur-mesure, plateformes sécurisées et systèmes automatisés (n8n, IA) pour entreprises, cabinets et institutions au Bénin et en Afrique de l\'Ouest.',
+  'Architecte web basé au Bénin. Je conçois des sites internet, des plateformes, des agents IA et des automatisations sur-mesure, avec paiement en ligne, sécurité et un suivi de 3 mois inclus. Au Bénin, en Afrique et à distance.',
   '/'
 );
 

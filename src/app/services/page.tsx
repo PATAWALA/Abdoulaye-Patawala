@@ -9,14 +9,14 @@ import { allTools, services } from '@/content/serviceList';
 
 export const metadata: Metadata = generatePageMetadata(
   'Services — Abdoulaye Patawala',
-  'Sites et référencement, agents IA, automatisation : je peux vous aider de trois façons. Basé au Bénin, je travaille à distance partout.',
+  'Sites et plateformes, agents IA, automatisation : tout ce qu’il faut pour accueillir vos clients venus de TikTok, Google et Meta. Basé au Bénin, à distance partout.',
   '/services'
 );
 
 const needs: Record<string, string> = {
-  sites: 'Être trouvé sur Google et dans les IA.',
+  sites: 'Un site internet qui vend et qui est bien référencé.',
   'agents-ia': 'Répondre à vos clients sans y passer vos journées.',
-  automatisation: 'Arrêter les tâches répétitives.',
+  automatisation: 'Automatiser vos tâches répétitives.',
 };
 
 export default function ServicesPage() {
@@ -43,7 +43,7 @@ export default function ServicesPage() {
         {services.map((s, i) => (
           <Reveal key={s.slug}>
             <article className="border-t border-ink py-12 md:py-16">
-              <div className="mx-auto grid max-w-[1200px] gap-8 px-4 md:grid-cols-[1fr_2fr] md:px-8">
+              <div className="mx-auto grid max-w-[1200px] gap-8 px-4 sm:grid-cols-[1fr_2fr] md:px-8">
                 <p className="label flex gap-5 self-start">
                   <span className="text-accent">0{i + 1}</span>
                   <span>{s.name}</span>

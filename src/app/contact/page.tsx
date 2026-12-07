@@ -15,7 +15,7 @@ export default function ContactPage() {
   return (
     <section className="mx-auto max-w-[1200px] px-4 pb-24 pt-16 motion-safe:animate-slide-up md:px-8 md:pt-24">
       <p className="label mb-8 flex gap-5"><span className="text-accent">00</span><span>Contact</span></p>
-      <div className="grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+      <div className="grid gap-14 md:grid-cols-[1fr_1.1fr] md:gap-12 lg:gap-20">
         <div>
           <h1 className="max-w-[12ch] text-[clamp(2.5rem,6vw,4.5rem)] font-semibold leading-[1] tracking-[-0.04em]">
             Parlons de votre projet.

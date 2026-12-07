@@ -46,20 +46,20 @@ const suivi: Faq = {
 export const services: ServiceItem[] = [
   {
     slug: 'sites',
-    name: 'Sites & référencement',
-    tags: 'Next.js · SEO · GEO',
-    summary: 'Des sites rapides, bien placés sur Google et dans les réponses des IA.',
+    name: 'Site internet',
+    tags: 'Sur-mesure · Paiements · Google',
+    summary: 'Votre site internet, bien référencé sur Google, qui accueille vos clients et vend.',
     metaTitle: 'Création de site internet au Bénin — Abdoulaye Patawala',
     metaDescription:
-      'Sites sur-mesure, rapides et bien référencés sur Google et dans les moteurs IA, pour entreprises, cabinets et indépendants. Basé au Bénin, à distance partout.',
-    h1: 'Un site rapide, bien placé sur Google et dans les IA.',
-    lead: 'Pour les entreprises, cabinets et indépendants, au Bénin et à distance.',
+      'Sites et plateformes sur-mesure qui accueillent vos clients venus de TikTok, Google et Meta : paiement en ligne, sécurité, suivi et référencement. Basé au Bénin, à distance partout.',
+    h1: 'Site internet, référencement et ventes.',
+    lead: 'Pour les entreprises, cabinets et créateurs de contenu, au Bénin et à distance.',
     intro:
-      'Votre site est votre premier commercial : il doit se charger vite, se lire facilement sur téléphone et donner envie de vous contacter. Je le conçois sur-mesure, avec le référencement (SEO) pensé dès le départ, y compris pour les réponses des moteurs IA (GEO).',
+      'Vos clients arrivent de TikTok, de Google, d’Instagram ou de Facebook : il leur faut un endroit clair où réserver, acheter, s’inscrire ou vous écrire. En tant qu’architecte, je m’adapte à votre situation et je conçois ce qui convient, de l’arrivée du visiteur jusqu’au paiement et au suivi.',
     forWho: [
-      'Entreprises qui veulent être trouvées sur Google',
-      'Cabinets et professions libérales',
-      'Indépendants qui lancent leur activité',
+      'Créateurs et marques qui s’adressent à une communauté',
+      'Entreprises et cabinets qui reçoivent des clients en ligne',
+      'Indépendants qui veulent un endroit à eux pour vendre ou accueillir',
     ],
     toolGroups: [
       {
@@ -76,12 +76,22 @@ export const services: ServiceItem[] = [
       { label: 'Référencement et contact', tools: [{ name: 'Google Search Console', logo: 'googlesearchconsole' }, { name: 'WhatsApp', logo: 'whatsapp' }] },
     ],
     delivers: [
-      'Un design sur-mesure, adapté à votre image',
-      'Rapide, lisible et agréable sur téléphone',
-      'Référencement Google (SEO) et moteurs IA (GEO)',
-      'Formulaire, WhatsApp et espace pour modifier vos contenus',
+      'Un site sur-mesure, pensé pour votre situation',
+      'Paiement en ligne, avec les moyens adaptés à vos clients',
+      'Pensé pour le téléphone, où arrivent vos visiteurs',
+      'Sécurisé : paiements, données et accès',
+      'Visible sur Google et dans les moteurs IA (SEO et GEO)',
+      'WhatsApp connecté et espace pour modifier vos contenus',
     ],
     faq: [
+      {
+        q: 'Mes clients viennent de TikTok ou d’Instagram : est-ce adapté ?',
+        a: 'Oui. Le site est pensé pour recevoir les visiteurs qui arrivent de vos publications, de vos publicités ou de Google, et les amener à agir.',
+      },
+      {
+        q: 'Pouvez-vous gérer les paiements ?',
+        a: 'Oui. J’ai déjà intégré plusieurs moyens de paiement en ligne sur mes projets, et je choisis ceux qui conviennent à vos clients.',
+      },
       suivi,
       {
         q: 'Combien coûte un site ?',
@@ -101,17 +111,17 @@ export const services: ServiceItem[] = [
     slug: 'agents-ia',
     name: 'Agents IA',
     tags: 'Agents autonomes · WhatsApp · n8n',
-    summary: 'Des assistants autonomes qui répondent, qualifient et relancent.',
+    summary: 'Des assistants qui répondent à vos clients, d’où qu’ils viennent.',
     metaTitle: 'Agent IA pour entreprise — Abdoulaye Patawala',
     metaDescription:
-      'Conception d’agents IA autonomes pour répondre à vos clients, qualifier les demandes, prendre des rendez-vous et relancer, sur votre site ou WhatsApp.',
-    h1: 'Un assistant qui répond à vos clients, même quand vous êtes occupé.',
+      'Conception d’agents IA autonomes qui répondent à vos clients venus de TikTok, Meta ou WhatsApp, qualifient les demandes, prennent des rendez-vous et relancent.',
+    h1: 'Agents IA qui répondent à vos clients.',
     lead: 'Conçu après avoir étudié votre activité, et toujours sous votre contrôle.',
     intro:
-      'Un agent IA est un assistant autonome : il comprend les demandes, répond, trie et relance, puis vous transmet l’essentiel. Je le conçois après avoir étudié votre activité, avec des règles claires que nous définissons ensemble.',
+      'Les messages arrivent de TikTok, d’Instagram, de Facebook ou de WhatsApp, à toute heure. Un agent IA répond, trie, propose un rendez-vous et relance, puis vous transmet l’essentiel. Je le conçois après avoir étudié votre activité, avec des règles claires que nous définissons ensemble.',
     forWho: [
-      'Entreprises qui reçoivent beaucoup de messages répétitifs',
-      'Équipes qui répondent aux clients sur WhatsApp',
+      'Créateurs et entreprises qui reçoivent beaucoup de messages',
+      'Équipes qui répondent aux clients sur WhatsApp et les réseaux',
       'Activités qui veulent relancer sans y passer leurs journées',
     ],
     toolGroups: [
@@ -133,7 +143,7 @@ export const services: ServiceItem[] = [
     toolsNote:
       'Les modèles et les agents évoluent vite. Je choisis ceux qui conviennent le mieux à votre besoin et à votre budget : cette liste change, mon approche non.',
     delivers: [
-      'Répond aux questions fréquentes, sur votre site ou WhatsApp',
+      'Répond aux messages de vos réseaux, de votre site et de WhatsApp',
       'Qualifie les demandes et propose des rendez-vous',
       'Relance les clients en attente',
       'Vous transmet un résumé clair : vous gardez la main',
@@ -162,14 +172,14 @@ export const services: ServiceItem[] = [
     slug: 'automatisation',
     name: 'Automatisation',
     tags: 'n8n · API · Tableaux de bord',
-    summary: 'Vos tâches répétitives connectées entre elles, sans intervention.',
+    summary: 'Contacts, commandes et demandes de vos publicités, enregistrés et suivis sans intervention.',
     metaTitle: 'Automatisation des processus (n8n, API) — Abdoulaye Patawala',
     metaDescription:
-      'Automatisation de vos tâches répétitives : connexion de vos outils, centralisation des contacts, tri automatique et tableaux de bord sur-mesure.',
-    h1: 'Vos tâches répétitives, enchaînées sans vous.',
+      'Automatisation de vos tâches répétitives : demandes de TikTok, Meta et Google centralisées, tri automatique, connexion de vos outils et tableaux de bord sur-mesure.',
+    h1: 'Automatisation de vos tâches et de votre suivi client.',
     lead: 'Vos outils connectés entre eux, et une vue claire de votre activité.',
     intro:
-      'Automatiser, c’est faire s’enchaîner vos outils sans intervention : une demande reçue sur WhatsApp ou par formulaire est enregistrée, triée et suivie automatiquement. Vous gagnez du temps, et vous voyez tout dans un tableau de bord clair.',
+      'Automatiser, c’est faire s’enchaîner vos outils sans intervention : une demande reçue depuis une publicité, un message ou un formulaire est enregistrée, triée et suivie automatiquement. Vous gagnez du temps, et vous voyez tout dans un tableau de bord clair.',
     forWho: [
       'Équipes qui recopient les mêmes informations d’un outil à l’autre',
       'Entreprises dont les demandes arrivent par plusieurs canaux',
@@ -187,8 +197,8 @@ export const services: ServiceItem[] = [
       { label: 'Canaux', tools: [{ name: 'WhatsApp', logo: 'whatsapp' }] },
     ],
     delivers: [
+      'Demandes de TikTok, Meta et Google centralisées au même endroit',
       'Vos outils reliés : formulaires, WhatsApp, tableurs, CRM',
-      'Contacts et demandes centralisés au même endroit',
       'Tri et qualification automatiques',
       'Tableaux de bord pour suivre votre activité',
     ],

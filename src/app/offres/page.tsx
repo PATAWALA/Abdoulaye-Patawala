@@ -3,6 +3,7 @@ import { generatePageMetadata, siteConfig } from '@/lib/metadata';
 import { JsonLd, generateBreadcrumbSchema } from '@/lib/structured-data';
 import Closing from '@/components/home/Closing';
 import Reveal from '@/components/home/Reveal';
+import { highlight } from '@/lib/highlight';
 import { offres, signatureFeatures, suivi } from '@/content/offres';
 
 export const metadata: Metadata = generatePageMetadata(
@@ -110,7 +111,7 @@ export default function OffresPage() {
               <td />
               {offres.map((o) => (
                 <th key={o.id} scope="col" className="border-l border-rule px-6 pb-8 pt-8 font-normal">
-                  <span className="label block">{o.name}</span>
+                  <span className="label block text-accent">{o.name}</span>
                   <span className="mt-3 block text-5xl font-semibold tracking-tight">{o.price}</span>
                   <span className="mt-2 block text-ink-2">{o.priceNote}</span>
                   <a href={o.href} target="_blank" rel="noopener noreferrer" className="btn-primary mt-6">
@@ -135,38 +136,40 @@ export default function OffresPage() {
       </section>
 
       {/* Mobile : une fiche par offre */}
-      <section aria-label="Les offres" className="lg:hidden">
+      <section aria-label="Les offres" className="mx-auto max-w-[1200px] sm:grid sm:grid-cols-3 sm:px-8 lg:hidden">
         {offres.map((o, i) => (
-          <Reveal key={o.id}>
-          <article className="border-t border-ink px-4 py-10 md:px-8">
+          <div key={o.id} className={i > 0 ? 'sm:border-l sm:border-rule' : ''}>
+          <Reveal>
+          <article className="border-t border-ink px-4 py-10 sm:px-5">
             <div className="mx-auto max-w-[1200px]">
-              <p className="label flex gap-4"><span className="text-accent">0{i + 1}</span><span>{o.name}</span></p>
+              <p className="label flex gap-4"><span className="text-accent">0{i + 1}</span><span className="text-accent">{o.name}</span></p>
               <p className="mt-4 text-5xl font-semibold tracking-tight">{o.price}</p>
               <p className="mt-2 text-ink-2">{o.priceNote}</p>
 
               <dl className="mt-8">
                 {rows.map((r) => (
-                  <div key={r.label} className="border-t border-rule py-4">
+                  <div key={r.label} className="py-3">
                     <dt className="label mb-2">{r.label}</dt>
                     <dd>{r.get(i)}</dd>
                   </div>
                 ))}
               </dl>
 
-              <a href={o.href} target="_blank" rel="noopener noreferrer" className="btn-primary mt-4 w-full justify-center py-4">
+              <a href={o.href} target="_blank" rel="noopener noreferrer" className="btn-primary mt-4 w-full justify-center py-4 sm:px-3 sm:text-sm">
                 {o.cta} <span className="arrow" aria-hidden="true">→</span>
               </a>
             </div>
           </article>
           </Reveal>
+          </div>
         ))}
       </section>
 
       {/* Détail du Pack Signature */}
       <section className="mt-16 border-t border-rule py-16 md:mt-24 md:py-24">
         <Reveal>
-        <div className="mx-auto grid max-w-[1200px] gap-10 px-4 md:px-8 lg:grid-cols-[1fr_2fr]">
-          <p className="label self-start"><span className="mr-5 text-accent">01</span>Pack Signature en détail</p>
+        <div className="mx-auto grid max-w-[1200px] gap-10 px-4 md:px-8 md:grid-cols-[1fr_2fr]">
+          <p className="label self-start"><span className="mr-5 text-accent">01</span>{highlight('Pack Signature en détail')}</p>
           <ol className="grid border-t border-ink sm:grid-cols-2 sm:gap-x-10">
             {signatureFeatures.map((f, i) => (
               <li key={f} className="flex gap-4 py-2.5">
@@ -182,11 +185,11 @@ export default function OffresPage() {
       {/* Le suivi */}
       <section className="border-t border-rule py-16 md:py-24">
         <Reveal>
-        <div className="mx-auto grid max-w-[1200px] gap-10 px-4 md:px-8 lg:grid-cols-[1fr_2fr]">
+        <div className="mx-auto grid max-w-[1200px] gap-10 px-4 md:px-8 md:grid-cols-[1fr_2fr]">
           <p className="label self-start"><span className="mr-5 text-accent">02</span>Le suivi de 3 mois</p>
           <dl className="border-t border-ink">
             {suivi.map((s) => (
-              <div key={s.k} className="grid gap-1 border-b border-rule py-5 md:grid-cols-[180px_1fr] md:gap-6">
+              <div key={s.k} className="grid gap-1 border-b border-rule py-5 sm:grid-cols-[160px_1fr] sm:gap-6">
                 <dt className="label">{s.k}</dt>
                 <dd className="text-lg">{s.v}</dd>
               </div>

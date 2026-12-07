@@ -80,11 +80,7 @@ const Navbar: React.FC = () => {
 
   return (
     <>
-    <header
-      className={`sticky top-0 z-50 bg-paper transition-shadow duration-300 ${
-        scrolled ? 'shadow-[0_14px_22px_-20px_rgb(20_17_15/0.45)]' : ''
-      }`}
-    >
+    <header className="sticky top-0 z-50 bg-paper">
       <a
         href="#contenu"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
@@ -162,6 +158,15 @@ const Navbar: React.FC = () => {
           </button>
         </div>
       </nav>
+
+      {/* Fondu : le contenu qui défile s'efface dans la couleur de la page, sans limite visible */}
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-x-0 top-full h-9 transition-opacity duration-300 ${
+          scrolled ? 'opacity-100' : 'opacity-0'
+        }`}
+        style={{ background: 'linear-gradient(to bottom, var(--color-paper), transparent)' }}
+      />
     </header>
 
     {/* Mobile */}
