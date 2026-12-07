@@ -19,16 +19,35 @@ export async function POST(request: Request) {
 
   const name = String(body.name ?? '').trim().slice(0, 120);
   const email = String(body.email ?? '').trim().slice(0, 160);
-  const message = String(body.message ?? '').trim().slice(0, 4000);
-  if (!name || !email || !message) {
+  const rawMessage = String(body.message ?? '').trim().slice(0, 4000);
+  if (!name || !email || !rawMessage) {
     return NextResponse.json({ ok: false }, { status: 400 });
   }
+
+  // Type de demande : projet (par défaut), formation ou avis.
+  const kind = body.kind === 'formation' || body.kind === 'avis' ? body.kind : 'projet';
+  const messageType = kind === 'formation' ? 'Formation' : kind === 'avis' ? 'Avis' : 'Projet';
+  const clean = (v: unknown, max = 120) => String(v ?? '').trim().slice(0, max);
+  const ratingNum = Number(body.rating);
+  const rating = kind === 'avis' && Number.isInteger(ratingNum) && ratingNum >= 1 && ratingNum <= 5 ? ratingNum : null;
+
+  // Les détails propres à chaque type sont rangés en tête du message, avec leur intitulé.
+  const details: string[] = [];
+  if (kind === 'formation') {
+    details.push(`Sujet : ${clean(body.topic)}`, `Niveau : ${clean(body.level)}`, `Pour : ${clean(body.group)}`);
+  }
+  if (kind === 'avis') {
+    const project = clean(body.project);
+    if (project) details.push(`Entreprise / projet : ${project}`);
+    if (rating) details.push(`Note : ${rating}/5`);
+  }
+  const message = details.length ? details.join('\n') + '\n\n' + rawMessage : rawMessage;
 
   // 1) On enregistre toujours le message d'abord : il ne se perd jamais.
   const supabase = createPublicClient();
   const { error } = await supabase
     .from('contacts')
-    .insert([{ name, email, message, message_type: 'Projet', rating: null }]);
+    .insert([{ name, email, message, message_type: messageType, rating }]);
   if (error) {
     console.error('[contact] supabase', error.message);
     return NextResponse.json({ ok: false }, { status: 500 });
@@ -47,13 +66,13 @@ export async function POST(request: Request) {
         body: JSON.stringify({
           from,
           to: [to],
-          subject: `Nouveau projet — ${name}`,
+          subject: `${kind === 'formation' ? 'Demande de formation' : kind === 'avis' ? 'Nouvel avis' : 'Nouveau projet'} — ${name}`,
           ...(isEmail ? { reply_to: email } : {}),
           html: `
             <div style="font-family:Arial,sans-serif;line-height:1.6;color:#14110F">
               <p><strong>Nom :</strong> ${escapeHtml(name)}</p>
               <p><strong>${isEmail ? 'E-mail' : 'WhatsApp / contact'} :</strong> ${escapeHtml(email)}</p>
-              <p><strong>Projet :</strong></p>
+              <p><strong>${messageType === 'Projet' ? 'Projet' : messageType === 'Formation' ? 'Demande de formation' : 'Avis'} :</strong></p>
               <p style="white-space:pre-wrap;border-left:3px solid #B93015;padding-left:12px">${escapeHtml(message)}</p>
             </div>`,
         }),

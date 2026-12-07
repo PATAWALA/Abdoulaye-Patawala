@@ -10,6 +10,7 @@ interface Contact {
   email: string;
   message: string;
   message_type: string | null;
+  rating: number | null;
   status: string;
   created_at: string;
 }
@@ -101,6 +102,7 @@ export default function AdminContactsPage() {
                   {c.status === 'pending' && <Badge tone="accent">Nouveau</Badge>}
                   {c.status === 'archived' && <Badge>Archivé</Badge>}
                   {c.message_type && c.message_type !== 'Projet' && <Badge>{c.message_type}</Badge>}
+                  {c.rating ? <Badge>{c.rating}/5</Badge> : null}
                   <span className="label sm:ml-auto">
                     {new Date(c.created_at).toLocaleDateString('fr-FR', {
                       day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit',

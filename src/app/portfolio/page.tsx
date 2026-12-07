@@ -62,7 +62,16 @@ export default async function PortfolioPage() {
           const href = p.slug ? `/portfolio/${p.slug}` : '/portfolio';
           return (
             <Reveal key={p.id}>
-            <article className="border-t border-rule py-14 md:py-20">
+            <article className="border-t border-rule pb-14 pt-6 md:pb-20 md:pt-8">
+              {/* Repère qui reste sous la barre pendant qu'on lit le projet (CSS seul) */}
+              <div className="mx-auto mb-8 max-w-[1200px] px-4 md:px-8">
+                <p className="label sticky top-[76px] z-10 flex gap-4 bg-paper py-2 motion-reduce:static">
+                  <span className="text-accent">
+                    {String(i + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
+                  </span>
+                  <span className="truncate">{p.category}</span>
+                </p>
+              </div>
               <Link
                 href={href}
                 className="group mx-auto grid max-w-[1200px] gap-8 px-4 md:grid-cols-12 md:items-center md:gap-10 md:px-8 lg:gap-12"
@@ -80,11 +89,7 @@ export default async function PortfolioPage() {
                 </div>
 
                 <div className={`md:col-span-5 ${i % 2 === 1 ? 'md:order-1' : ''}`}>
-                  <p className="label flex gap-4">
-                    <span className="text-accent">0{i + 1}</span>
-                    <span>{p.category}</span>
-                  </p>
-                  <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-tight transition-colors group-hover:text-accent md:text-4xl">
+                  <h2 className={`text-3xl font-semibold leading-tight tracking-tight transition-colors group-hover:text-accent ${i === 0 ? 'md:text-5xl' : 'md:text-4xl'}`}>
                     {p.title}
                   </h2>
                   {p.description && (

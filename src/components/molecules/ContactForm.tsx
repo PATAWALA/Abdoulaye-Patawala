@@ -4,12 +4,38 @@ import React, { useEffect, useRef, useState } from 'react';
 const field =
   'w-full rounded-ui border border-ink bg-paper px-4 py-3.5 text-ink placeholder:text-ink-2/60 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent';
 
+type Kind = 'projet' | 'formation' | 'avis';
+
+const kinds: { value: Kind; label: string }[] = [
+  { value: 'projet', label: 'Parler d’un projet' },
+  { value: 'formation', label: 'Me former' },
+  { value: 'avis', label: 'Donner mon avis' },
+];
+
+const topics = ['Créer un site', 'Automatiser mes tâches', 'Utiliser des agents IA', 'Autre'];
+const levels = ['Débutant', 'Déjà à l’aise'];
+const groups = ['Seul(e)', 'En équipe'];
+
+const messageCopy: Record<Kind, { label: string; hint?: string }> = {
+  projet: { label: 'Votre projet en quelques mots' },
+  formation: { label: 'Ce que vous aimeriez apprendre' },
+  avis: {
+    label: 'Votre retour',
+    hint: 'Vous avez déjà travaillé avec moi ? Racontez-moi comment ça s’est passé : ce qui vous a plu, ce que je peux améliorer. Votre retour reste privé : il n’est jamais publié sur le site.',
+  },
+};
+
+const empty = {
+  kind: 'projet' as Kind, name: '', email: '', message: '', website: '',
+  topic: topics[0], level: levels[0], group: groups[0], project: '', rating: 0,
+};
+
 const ContactForm: React.FC = () => {
   const doneRef = useRef<HTMLDivElement>(null);
-  const [data, setData] = useState({ name: '', email: '', message: '', website: '' });
+  const [data, setData] = useState(empty);
   const [status, setStatus] = useState<'idle' | 'loading' | 'error' | 'sent'>('idle');
 
-  const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+  const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setData((d) => ({ ...d, [e.target.name]: e.target.value }));
 
   const onSubmit = async (e: React.FormEvent) => {
@@ -45,7 +71,7 @@ const ContactForm: React.FC = () => {
         <p className="mt-4 max-w-[40ch] text-ink-2">Je vous réponds personnellement sous 24 h.</p>
         <button
           type="button"
-          onClick={() => { setData({ name: '', email: '', message: '', website: '' }); setStatus('idle'); }}
+          onClick={() => { setData(empty); setStatus('idle'); }}
           className="link-u mt-8"
         >
           Envoyer un autre message
@@ -62,6 +88,30 @@ const ContactForm: React.FC = () => {
         <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" value={data.website} onChange={onChange} />
       </div>
 
+      <fieldset>
+        <legend className="label mb-3">Je veux</legend>
+        <div className="grid gap-2 sm:grid-cols-3">
+          {kinds.map((k) => (
+            <label
+              key={k.value}
+              className={`flex cursor-pointer items-center justify-center rounded-ui border px-3 py-3 text-center text-sm font-semibold transition-colors ${
+                data.kind === k.value ? 'border-accent bg-accent text-white' : 'border-ink hover:border-accent'
+              } has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent has-[:focus-visible]:ring-offset-2`}
+            >
+              <input
+                type="radio"
+                name="kind"
+                value={k.value}
+                checked={data.kind === k.value}
+                onChange={() => setData((d) => ({ ...d, kind: k.value }))}
+                className="sr-only"
+              />
+              {k.label}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
       <div>
         <label htmlFor="name" className="label mb-2 block">Votre nom</label>
         <input id="name" name="name" type="text" required autoComplete="name" value={data.name} onChange={onChange} className={field} />
@@ -72,8 +122,67 @@ const ContactForm: React.FC = () => {
         <input id="email" name="email" type="text" required autoComplete="email" value={data.email} onChange={onChange} className={field} />
       </div>
 
+      {data.kind === 'formation' && (
+        <div className="grid gap-6 sm:grid-cols-3">
+          <div>
+            <label htmlFor="topic" className="label mb-2 block">Sujet</label>
+            <select id="topic" name="topic" value={data.topic} onChange={onChange} className={field}>
+              {topics.map((t) => <option key={t}>{t}</option>)}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="level" className="label mb-2 block">Niveau</label>
+            <select id="level" name="level" value={data.level} onChange={onChange} className={field}>
+              {levels.map((t) => <option key={t}>{t}</option>)}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="group" className="label mb-2 block">Pour</label>
+            <select id="group" name="group" value={data.group} onChange={onChange} className={field}>
+              {groups.map((t) => <option key={t}>{t}</option>)}
+            </select>
+          </div>
+        </div>
+      )}
+
+      {data.kind === 'avis' && (
+        <>
+          <div>
+            <label htmlFor="project" className="label mb-2 block">Votre entreprise ou le projet concerné</label>
+            <input id="project" name="project" type="text" value={data.project} onChange={onChange} className={field} />
+          </div>
+          <fieldset>
+            <legend className="label mb-2">Votre note (facultatif)</legend>
+            <div className="flex flex-wrap gap-2">
+              {[1, 2, 3, 4, 5].map((n) => (
+                <label
+                  key={n}
+                  className={`flex size-12 cursor-pointer items-center justify-center rounded-ui border font-semibold transition-colors ${
+                    data.rating === n ? 'border-accent bg-accent text-white' : 'border-ink hover:border-accent'
+                  } has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent has-[:focus-visible]:ring-offset-2`}
+                >
+                  <input
+                    type="radio"
+                    name="rating"
+                    value={n}
+                    checked={data.rating === n}
+                    onChange={() => setData((d) => ({ ...d, rating: n }))}
+                    className="sr-only"
+                  />
+                  {n}
+                </label>
+              ))}
+              <span className="self-center text-sm text-ink-2">sur 5</span>
+            </div>
+          </fieldset>
+        </>
+      )}
+
       <div>
-        <label htmlFor="message" className="label mb-2 block">Votre projet en quelques mots</label>
+        <label htmlFor="message" className="label mb-2 block">{messageCopy[data.kind].label}</label>
+        {messageCopy[data.kind].hint && (
+          <p className="mb-3 max-w-[56ch] text-sm text-ink-2">{messageCopy[data.kind].hint}</p>
+        )}
         <textarea id="message" name="message" rows={5} required value={data.message} onChange={onChange} className={`${field} resize-none`} />
       </div>
 
