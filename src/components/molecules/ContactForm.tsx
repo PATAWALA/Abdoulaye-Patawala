@@ -9,7 +9,7 @@ type Kind = 'projet' | 'formation' | 'avis';
 const kinds: { value: Kind; label: string }[] = [
   { value: 'projet', label: 'Parler d’un projet' },
   { value: 'formation', label: 'Me former' },
-  { value: 'avis', label: 'Donner mon avis' },
+  { value: 'avis', label: 'Laisser un avis' },
 ];
 
 const topics = ['Créer un site', 'Automatiser mes tâches', 'Utiliser des agents IA', 'Autre'];
@@ -21,7 +21,7 @@ const messageCopy: Record<Kind, { label: string; hint?: string }> = {
   formation: { label: 'Ce que vous aimeriez apprendre' },
   avis: {
     label: 'Votre retour',
-    hint: 'Vous avez déjà travaillé avec moi ? Racontez-moi comment ça s’est passé : ce qui vous a plu, ce que je peux améliorer. Votre retour reste privé : il n’est jamais publié sur le site.',
+    hint: 'Vous avez déjà travaillé avec moi ? Racontez-moi comment ça s’est passé : ce qui vous a plu, ce que je peux améliorer. Vous pouvez aussi me donner une note. Votre retour reste privé : il n’est jamais publié sur le site.',
   },
 };
 
