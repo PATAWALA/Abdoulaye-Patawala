@@ -50,35 +50,40 @@ export default async function Realisations() {
       </h2>
 
       {projects.length > 0 && (
-        <div className="grid gap-14 sm:grid-cols-12 sm:items-end sm:gap-x-6 md:gap-x-8">
+        // Ordinateur (≥ 1024 px) : les projets s'empilent, le suivant recouvre le précédent (CSS seul, sticky).
+        // Tablette et mobile : disposition inchangée.
+        <div className="grid gap-14 sm:grid-cols-12 sm:items-end sm:gap-x-6 md:gap-x-8 lg:flex lg:flex-col lg:gap-6 lg:pb-[18vh]">
           {projects.map((p, i) => {
             const href = p.slug ? `/portfolio/${p.slug}` : '/portfolio';
             const first = i === 0;
             return (
-              <article key={p.id} className={first ? 'sm:col-span-7' : 'sm:col-span-5'}>
-                <Link href={href} className="group block">
-                  <div
-                    className="relative aspect-[4/3] overflow-hidden rounded-ui border border-rule bg-paper-2"
-                  >
+              <article
+                key={p.id}
+                className={`${first ? 'sm:col-span-7' : 'sm:col-span-5'} lg:sticky lg:top-24 lg:h-[max(30rem,calc(100svh-10.5rem))] lg:w-full lg:rounded-t-ui lg:border-t lg:border-rule lg:bg-paper lg:pt-8 lg:motion-reduce:static lg:motion-reduce:h-auto`}
+              >
+                <Link href={href} className="group block lg:grid lg:h-full lg:grid-cols-12 lg:content-start lg:items-center lg:gap-10">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-ui border border-rule bg-paper-2 lg:col-span-7">
                     <Image
                       src={p.image_url}
                       alt={p.title}
                       fill
-                      sizes={first ? '(max-width: 639px) 100vw, 60vw' : '(max-width: 639px) 100vw, 42vw'}
+                      sizes={first ? '(max-width: 639px) 100vw, (max-width: 1023px) 60vw, 700px' : '(max-width: 639px) 100vw, (max-width: 1023px) 42vw, 700px'}
                       className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                     />
                   </div>
-                  <p className="label mt-5">Projet 0{i + 1} · {p.category}</p>
-                  <h3 className="mt-2 text-2xl font-semibold leading-tight tracking-tight transition-colors group-hover:text-accent md:text-3xl">
-                    {p.title}
-                  </h3>
-                  {p.result && (
-                    <p className="mt-3 line-clamp-2 max-w-[46ch] text-ink-2">{p.result}</p>
-                  )}
-                  <span className="mt-5 inline-flex items-center gap-2 font-semibold text-accent">
-                    Voir l’étude de cas
-                    <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
-                  </span>
+                  <div className="lg:col-span-5">
+                    <p className="label mt-5 lg:mt-0">Projet 0{i + 1} · {p.category}</p>
+                    <h3 className="mt-2 text-2xl font-semibold leading-tight tracking-tight transition-colors group-hover:text-accent md:text-3xl">
+                      {p.title}
+                    </h3>
+                    {p.result && (
+                      <p className="mt-3 line-clamp-2 max-w-[46ch] text-ink-2 lg:line-clamp-none">{p.result}</p>
+                    )}
+                    <span className="mt-5 inline-flex items-center gap-2 font-semibold text-accent">
+                      Voir l’étude de cas
+                      <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+                    </span>
+                  </div>
                 </Link>
               </article>
             );
