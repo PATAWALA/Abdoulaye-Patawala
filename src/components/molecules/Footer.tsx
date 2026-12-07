@@ -10,9 +10,9 @@ const services = [
 ];
 
 const pages = [
+  { href: '/', label: 'Accueil' },
   { href: '/portfolio', label: 'Réalisations' },
-  { href: '/offres', label: 'Offres' },
-  { href: '/#methode', label: 'Méthode' },
+  { href: '/offres', label: 'Tarifs' },
   { href: '/contact', label: 'Contact' },
 ];
 

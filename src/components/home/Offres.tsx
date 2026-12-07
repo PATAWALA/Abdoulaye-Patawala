@@ -33,7 +33,7 @@ const offers = [
 
 export default function Offres() {
   return (
-    <Sheet id="offres" num="03" label="Offres">
+    <Sheet id="offres" num="03" label="Tarifs">
       <h2 className="mb-14 max-w-[20ch] text-[clamp(2rem,5vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
         Trois façons de commencer votre projet.
       </h2>
@@ -67,7 +67,7 @@ export default function Offres() {
 
       <div className="mt-12 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="label">Suivi de 3 mois inclus avec chaque offre</p>
-        <Link href="/offres" className="link-u self-start sm:self-auto">Le détail des offres →</Link>
+        <Link href="/offres" className="link-u self-start sm:self-auto">Le détail des tarifs →</Link>
       </div>
     </Sheet>
   );

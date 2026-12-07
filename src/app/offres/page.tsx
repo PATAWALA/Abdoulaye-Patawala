@@ -7,14 +7,14 @@ import { highlight } from '@/lib/highlight';
 import { offres, signatureFeatures, suivi } from '@/content/offres';
 
 export const metadata: Metadata = generatePageMetadata(
-  'Offres — Abdoulaye Patawala',
+  'Tarifs — Abdoulaye Patawala',
   'Pack Démarrage offert (domaine 12 €/an), Pack Signature dès 230 € et Pack Architecte sur devis. Sites, agents IA et plateformes, avec un suivi de 3 mois inclus. Bénin, à distance.',
   '/offres'
 );
 
 const breadcrumbSchema = generateBreadcrumbSchema([
   { name: 'Accueil', url: siteConfig.url },
-  { name: 'Offres', url: `${siteConfig.url}/offres` },
+  { name: 'Tarifs', url: `${siteConfig.url}/offres` },
 ]);
 
 const provider = { '@type': 'Person', name: siteConfig.author, url: siteConfig.url };
@@ -85,7 +85,7 @@ export default function OffresPage() {
       <section className="mx-auto max-w-[1200px] px-4 pb-14 pt-14 motion-safe:animate-slide-up md:px-8 md:pb-20 md:pt-24">
         <p className="label mb-8 flex gap-5">
           <span className="text-accent">00</span>
-          <span>Offres</span>
+          <span>Tarifs</span>
         </p>
         <h1 className="max-w-[14ch] text-[clamp(2.6rem,6.5vw,5rem)] font-semibold leading-[1] tracking-[-0.04em]">
           Choisissez votre point de départ.

@@ -7,10 +7,10 @@ import Logo from '@/components/atoms/Logo';
 import { services } from '@/content/serviceList';
 
 const navLinks = [
+  { href: '/', label: 'Accueil', match: '/' },
   { href: '/services', label: 'Services', match: '/services', children: true },
   { href: '/portfolio', label: 'Réalisations', match: '/portfolio' },
-  { href: '/offres', label: 'Offres', match: '/offres' },
-  { href: '/#methode', label: 'Méthode', match: '' },
+  { href: '/offres', label: 'Tarifs', match: '/offres' },
 ];
 
 const whatsapp =
@@ -24,7 +24,8 @@ const Navbar: React.FC = () => {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
 
-  const isActive = (match: string) => match !== '' && pathname.startsWith(match);
+  const isActive = (match: string) =>
+    match === '/' ? pathname === '/' : match !== '' && pathname.startsWith(match);
 
   // Compacte l'en-tête dès qu'on défile
   useEffect(() => {
@@ -164,7 +165,7 @@ const Navbar: React.FC = () => {
       {scrolled && (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-full h-11"
+          className="pointer-events-none absolute inset-x-0 top-full h-[52px]"
           style={{
             background:
               'linear-gradient(to bottom, rgb(243 239 231) 0%, rgb(243 239 231 / 0.92) 25%, rgb(243 239 231 / 0.6) 55%, rgb(243 239 231 / 0.2) 80%, rgb(243 239 231 / 0) 100%)',

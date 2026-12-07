@@ -73,7 +73,7 @@ export default async function ServicePage({ params }: Props) {
           <Link href="/contact" className="btn-primary">
             Parler de mon projet <span className="arrow" aria-hidden="true">→</span>
           </Link>
-          <Link href="/offres" className="link-u">Voir les offres</Link>
+          <Link href="/offres" className="link-u">Voir les tarifs</Link>
         </div>
       </section>
 
