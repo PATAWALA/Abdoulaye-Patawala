@@ -5,7 +5,7 @@ import { JsonLd, generateBreadcrumbSchema } from '@/lib/structured-data';
 import PackGuide from '@/components/molecules/PackGuide';
 
 export const metadata: Metadata = generatePageMetadata(
-  'Dites-moi votre besoin, je vous recommande un pack — Abdoulaye Patawala',
+  'Répondez à 4 questions, je vous recommande le pack qui vous convient — Abdoulaye Patawala',
   'Répondez à 4 questions en une minute : je vous dis lequel des trois packs (Démarrage, Signature ou Architecte) correspond à votre projet.',
   '/commencer'
 );
@@ -31,11 +31,11 @@ export default function CommencerPage() {
                 <span className="text-accent">00</span>
                 <span>Le guide</span>
               </p>
-              <h1 className="max-w-[16ch] text-[clamp(2.1rem,4.2vw,3.4rem)] font-semibold leading-[1.02] tracking-[-0.035em]">
-                Dites-moi votre besoin, je vous recommande un pack.
+              <h1 className="max-w-[20ch] text-[clamp(2rem,3.6vw,3rem)] font-semibold leading-[1.02] tracking-[-0.035em]">
+                Répondez à 4 questions, je vous recommande le pack qui vous convient.
               </h1>
               <p className="mt-6 max-w-[34ch] text-lg text-ink-2">
-                Quatre questions simples, puis une recommandation personnalisée.
+                Pas besoin de savoir exactement ce qu’il vous faut : on part de votre situation.
               </p>
               <p className="label mt-6">Gratuit · 1 minute · Sans engagement</p>
             </>
