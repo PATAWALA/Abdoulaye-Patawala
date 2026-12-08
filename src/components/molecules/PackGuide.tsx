@@ -431,11 +431,6 @@ const PackGuide: React.FC<{ aside?: React.ReactNode }> = ({ aside }) => {
                 Écrire sur WhatsApp <span className="arrow" aria-hidden="true">→</span>
               </a>
             </div>
-            <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
-              <a href="/portfolio" className="link-u">Voir mes réalisations</a>
-              <a href="/offres" className="link-u">Voir les trois packs</a>
-              <button type="button" onClick={restart} className="link-u">Refaire le guide</button>
-            </div>
           </div>
         )}
       </div>

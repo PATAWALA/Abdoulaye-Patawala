@@ -8,9 +8,6 @@ export const metadata: Metadata = generatePageMetadata(
   '/contact'
 )
 
-const whatsapp =
-  'https://wa.me/22962278090?text=Bonjour%20Abdoulaye%2C%20je%20souhaite%20discuter%20de%20mon%20projet.'
-
 export default function ContactPage() {
   return (
     <section className="mx-auto max-w-[1200px] px-4 pb-24 pt-16 motion-safe:animate-slide-up md:px-8 md:pt-24">
@@ -22,10 +19,6 @@ export default function ContactPage() {
           </h1>
           <p className="mt-6 max-w-[40ch] text-lg text-ink-2">Je réponds personnellement sous 24 h.</p>
           <div className="mt-10 border-t border-ink">
-            <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between py-4 hover:text-accent">
-              <span className="font-semibold">Écrire sur WhatsApp</span>
-              <span aria-hidden="true" className="text-xl text-accent transition-transform group-hover:translate-x-1">→</span>
-            </a>
             <p className="py-4"><span className="label mr-4">Lieu</span>Bénin · à distance</p>
           </div>
         </div>

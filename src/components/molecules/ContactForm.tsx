@@ -69,6 +69,23 @@ const ContactForm: React.FC = () => {
         <p className="label mt-8 !text-success">Message envoyé</p>
         <h2 className="mt-3 text-3xl font-semibold leading-tight tracking-tight md:text-4xl">Merci, j’ai bien reçu votre message.</h2>
         <p className="mt-4 max-w-[40ch] text-ink-2">Je vous réponds personnellement sous 24 h.</p>
+        {data.kind !== 'avis' && (
+          <div className="mt-8 border-t border-success/30 pt-6">
+            <p className="font-semibold">Besoin d’une réponse plus rapide ?</p>
+            <a
+              href={`https://wa.me/22962278090?text=${encodeURIComponent(
+                data.kind === 'formation'
+                  ? 'Bonjour Abdoulaye, je viens de vous envoyer une demande de formation depuis votre site.'
+                  : 'Bonjour Abdoulaye, je viens de vous envoyer un message depuis votre site à propos de mon projet.'
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary mt-4"
+            >
+              Écrire sur WhatsApp <span className="arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        )}
         <button
           type="button"
           onClick={() => { setData(empty); setStatus('idle'); }}
