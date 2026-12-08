@@ -69,12 +69,7 @@ export default async function ServicePage({ params }: Props) {
           {s.h1}
         </h1>
         <p className="mb-10 mt-8 max-w-[44ch] text-lg text-ink-2 md:text-xl">{s.lead}</p>
-        <div className="flex flex-wrap items-center gap-x-8 gap-y-5">
-          <Link href="/contact" className="btn-primary">
-            Parler de mon projet <span className="arrow" aria-hidden="true">→</span>
-          </Link>
-          <Link href="/offres" className="link-u">Voir les tarifs</Link>
-        </div>
+        <Link href="/offres" className="link-u">Voir les tarifs →</Link>
       </section>
 
       {/* Le principe + pour qui */}

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Logo from '@/components/atoms/Logo';
 import { services } from '@/content/serviceList';
+import { GUIDE_STEPS, GUIDE_STORAGE_KEY } from '@/lib/guide';
 
 const navLinks = [
   { href: '/', label: 'Accueil', match: '/' },
@@ -20,9 +21,37 @@ const Navbar: React.FC = () => {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  // Le bouton unique de la barre s'adapte : « Reprendre mon guide » si le visiteur l'a commencé dans cet onglet
+  const [guideCount, setGuideCount] = useState(0);
   const pathname = usePathname();
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const read = () => {
+      try {
+        const raw = window.sessionStorage.getItem(GUIDE_STORAGE_KEY);
+        const saved = raw ? JSON.parse(raw) : [];
+        setGuideCount(Array.isArray(saved) ? Math.min(saved.length, GUIDE_STEPS) : 0);
+      } catch {
+        setGuideCount(0);
+      }
+    };
+    read();
+    window.addEventListener('guide-progress', read);
+    window.addEventListener('storage', read);
+    return () => {
+      window.removeEventListener('guide-progress', read);
+      window.removeEventListener('storage', read);
+    };
+  }, [pathname]);
+
+  const guideLabel =
+    guideCount >= GUIDE_STEPS
+      ? 'Voir ma recommandation'
+      : guideCount > 0
+        ? `Reprendre mon guide (${guideCount}/${GUIDE_STEPS})`
+        : 'Par où commencer ?';
 
   const isActive = (match: string) =>
     match === '/' ? pathname === '/' : match !== '' && pathname.startsWith(match);
@@ -138,8 +167,12 @@ const Navbar: React.FC = () => {
         </ul>
 
         <div className="flex items-center gap-3">
-          <Link href="/contact" className="btn-primary hidden sm:inline-flex">
-            Parler de mon projet <span className="arrow" aria-hidden="true">→</span>
+          <Link
+            href="/commencer"
+            aria-current={pathname.startsWith('/commencer') ? 'page' : undefined}
+            className="btn-primary hidden sm:inline-flex"
+          >
+            {guideLabel} <span className="arrow" aria-hidden="true">→</span>
           </Link>
 
           <button
@@ -244,8 +277,8 @@ const Navbar: React.FC = () => {
           style={{ animationDelay: `${60 + navLinks.length * 60}ms` }}
           className="mt-auto pt-8 opacity-0 motion-safe:animate-slide-up motion-reduce:opacity-100"
         >
-          <Link href="/contact" onClick={() => setOpen(false)} className="btn-primary w-full justify-center py-4 text-base">
-            Parler de mon projet <span className="arrow" aria-hidden="true">→</span>
+          <Link href="/commencer" onClick={() => setOpen(false)} className="btn-primary w-full justify-center py-4 text-base">
+            {guideLabel} <span className="arrow" aria-hidden="true">→</span>
           </Link>
           <div className="mt-4 flex items-center justify-between gap-4">
             <a

@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { generatePageMetadata, siteConfig } from '@/lib/metadata';
 import { JsonLd, generateBreadcrumbSchema } from '@/lib/structured-data';
-import Closing from '@/components/home/Closing';
 import Reveal from '@/components/home/Reveal';
+import Link from 'next/link';
 import { highlight } from '@/lib/highlight';
 import { offres, signatureFeatures, suivi } from '@/content/offres';
 
@@ -199,7 +199,20 @@ export default function OffresPage() {
         </Reveal>
       </section>
 
-      <Closing />
+      {/* Guide : renvoi vers la page dédiée */}
+      <section className="border-t border-rule py-16 md:py-20">
+        <div className="mx-auto flex max-w-[1200px] flex-col gap-6 px-4 md:flex-row md:items-center md:justify-between md:px-8">
+          <div>
+            <p className="label"><span className="mr-5 text-accent">03</span>Le guide</p>
+            <h2 className="mt-5 text-3xl font-semibold leading-tight tracking-tight md:text-4xl">Pas sûr de votre choix ?</h2>
+            <p className="mt-3 max-w-[40ch] text-ink-2">Répondez à 4 questions, je vous dis quel pack vous convient.</p>
+          </div>
+          <Link href="/commencer" className="btn-primary self-start md:self-auto">
+            Par où commencer ? <span className="arrow" aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </section>
+
     </>
   );
 }

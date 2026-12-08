@@ -19,14 +19,15 @@ export async function POST(request: Request) {
 
   const name = String(body.name ?? '').trim().slice(0, 120);
   const email = String(body.email ?? '').trim().slice(0, 160);
-  const rawMessage = String(body.message ?? '').trim().slice(0, 4000);
+  const isDiagnostic = body.kind === 'diagnostic';
+  const rawMessage = isDiagnostic ? 'Guide « Par où commencer ? »' : String(body.message ?? '').trim().slice(0, 4000);
   if (!name || !email || !rawMessage) {
     return NextResponse.json({ ok: false }, { status: 400 });
   }
 
   // Type de demande : projet (par défaut), formation ou avis.
-  const kind = body.kind === 'formation' || body.kind === 'avis' ? body.kind : 'projet';
-  const messageType = kind === 'formation' ? 'Formation' : kind === 'avis' ? 'Avis' : 'Projet';
+  const kind = body.kind === 'formation' || body.kind === 'avis' || body.kind === 'diagnostic' ? body.kind : 'projet';
+  const messageType = kind === 'formation' ? 'Formation' : kind === 'avis' ? 'Avis' : kind === 'diagnostic' ? 'Diagnostic' : 'Projet';
   const clean = (v: unknown, max = 120) => String(v ?? '').trim().slice(0, max);
   const ratingNum = Number(body.rating);
   const rating = kind === 'avis' && Number.isInteger(ratingNum) && ratingNum >= 1 && ratingNum <= 5 ? ratingNum : null;
@@ -35,6 +36,14 @@ export async function POST(request: Request) {
   const details: string[] = [];
   if (kind === 'formation') {
     details.push(`Sujet : ${clean(body.topic)}`, `Niveau : ${clean(body.level)}`, `Pour : ${clean(body.group)}`);
+  }
+  if (kind === 'diagnostic') {
+    details.push(`Pack conseillé : ${clean(body.pack)}`);
+    const list = Array.isArray(body.answers) ? body.answers.slice(0, 6) : [];
+    for (const item of list) {
+      const row = item as { q?: unknown; a?: unknown };
+      details.push(`${clean(row.q, 160)} → ${clean(row.a, 200)}`);
+    }
   }
   if (kind === 'avis') {
     const project = clean(body.project);
@@ -66,13 +75,13 @@ export async function POST(request: Request) {
         body: JSON.stringify({
           from,
           to: [to],
-          subject: `${kind === 'formation' ? 'Demande de formation' : kind === 'avis' ? 'Nouvel avis' : 'Nouveau projet'} — ${name}`,
+          subject: `${kind === 'formation' ? 'Demande de formation' : kind === 'avis' ? 'Nouvel avis' : kind === 'diagnostic' ? `Diagnostic : ${clean(body.pack)}` : 'Nouveau projet'} — ${name}`,
           ...(isEmail ? { reply_to: email } : {}),
           html: `
             <div style="font-family:Arial,sans-serif;line-height:1.6;color:#14110F">
               <p><strong>Nom :</strong> ${escapeHtml(name)}</p>
               <p><strong>${isEmail ? 'E-mail' : 'WhatsApp / contact'} :</strong> ${escapeHtml(email)}</p>
-              <p><strong>${messageType === 'Projet' ? 'Projet' : messageType === 'Formation' ? 'Demande de formation' : 'Avis'} :</strong></p>
+              <p><strong>${messageType === 'Projet' ? 'Projet' : messageType === 'Formation' ? 'Demande de formation' : messageType === 'Diagnostic' ? 'Guide des packs' : 'Avis'} :</strong></p>
               <p style="white-space:pre-wrap;border-left:3px solid #B93015;padding-left:12px">${escapeHtml(message)}</p>
             </div>`,
         }),
