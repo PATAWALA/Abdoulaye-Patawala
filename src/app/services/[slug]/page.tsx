@@ -68,8 +68,7 @@ export default async function ServicePage({ params }: Props) {
         <h1 className="max-w-[18ch] text-[clamp(2.4rem,6vw,4.75rem)] font-semibold leading-[1] tracking-[-0.04em]">
           {s.h1}
         </h1>
-        <p className="mb-10 mt-8 max-w-[44ch] text-lg text-ink-2 md:text-xl">{s.lead}</p>
-        <Link href="/offres" className="link-u">Voir les tarifs →</Link>
+        <p className="mt-8 max-w-[44ch] text-lg text-ink-2 md:text-xl">{s.lead}</p>
       </section>
 
       {/* Le principe + pour qui */}
