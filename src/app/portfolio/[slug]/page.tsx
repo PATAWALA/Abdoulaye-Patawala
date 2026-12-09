@@ -97,7 +97,7 @@ export default async function CaseStudyPage({ params }: Props) {
           </div>
 
           {/* Fiche : les faits essentiels, comme un cartouche */}
-          <dl className="mt-4 grid rounded-ui border border-ink px-5 sm:grid-cols-3 md:px-6">
+          <dl className="mt-0 grid rounded-b-ui border-b border-ink sm:grid-cols-3">
             <div className="border-rule py-5 sm:border-r sm:pr-6">
               <dt className="label mb-1">Type</dt>
               <dd className="font-semibold">{project.category}</dd>
