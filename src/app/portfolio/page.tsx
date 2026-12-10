@@ -65,7 +65,7 @@ export default async function PortfolioPage() {
             <article className="border-t border-rule pb-14 pt-6 md:pb-20 md:pt-8">
               {/* Repère qui reste sous la barre pendant qu'on lit le projet (CSS seul) */}
               <div className="mx-auto mb-8 max-w-[1200px] px-4 md:px-8">
-                <p className="label sticky top-[76px] z-10 flex gap-4 bg-paper py-2 motion-reduce:static">
+                <p className="label sticky top-[4.75rem] z-10 flex gap-4 bg-paper py-2 motion-reduce:static">
                   <span className="text-accent">
                     {String(i + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
                   </span>

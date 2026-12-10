@@ -19,6 +19,12 @@
   --animate-slide-up: slideUp 0.6s ease-out forwards;
 }
 
+/* Ordinateur : la taille de base suit la largeur de l'écran (14 px à 1024 px, 16 px à partir de 1440 px).
+   Tout ce qui est en rem (textes, espaces, boutons) suit, sans changer la mise en page. */
+@media (min-width: 1024px) {
+  html { font-size: clamp(14px, calc(14px + (100vw - 1024px) * 0.0048), 16px); }
+}
+
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }

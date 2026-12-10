@@ -1,16 +1,6 @@
 import React from 'react';
 import { getImageProps } from 'next/image';
 import Link from 'next/link';
-import ToolLogo from './ToolLogo';
-
-const heroTools = [
-  { name: 'Claude', logo: 'claude' },
-  { name: 'OpenAI', logo: 'openai' },
-  { name: 'Gemini', logo: 'googlegemini' },
-  { name: 'n8n', logo: 'n8n' },
-  { name: 'Supabase', logo: 'supabase' },
-  { name: 'Next.js', logo: 'nextdotjs' },
-];
 
 export default function Hero() {
   // Deux images selon l'écran : le doigt désigne le titre sur desktop,
@@ -83,19 +73,6 @@ export default function Hero() {
             <span>Bénin · à distance</span>
           </figcaption>
         </figure>
-      </div>
-
-      {/* Les outils que j'utilise : discret, sous le hero */}
-      <div className="mt-14 flex flex-wrap items-center gap-x-8 gap-y-4 md:mt-20">
-        <p className="label">Je travaille avec</p>
-        <ul className="flex flex-wrap items-center gap-x-7 gap-y-3">
-          {heroTools.map((t) => (
-            <li key={t.name} className="flex items-center gap-2.5">
-              <ToolLogo tool={t} size={20} colored />
-              <span className="sr-only">{t.name}</span>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );
