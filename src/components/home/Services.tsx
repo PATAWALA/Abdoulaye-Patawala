@@ -8,10 +8,10 @@ export default function Services() {
   return (
     <Sheet id="services" num="01" label="Services">
       <h2 className="mb-14 max-w-[20ch] text-[clamp(2rem,5vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
-        Je peux vous aider de trois façons.
+        Je peux vous aider de quatre façons.
       </h2>
 
-      {/* Les trois services, encadrés par un cadre arrondi */}
+      {/* Les services, encadrés par un cadre arrondi */}
       <ul className="overflow-hidden rounded-ui border border-ink">
         {services.map((s, i) => (
           <li key={s.slug} className="border-b border-rule last:border-b-0">

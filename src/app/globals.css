@@ -73,6 +73,11 @@ body {
     transition: background-size 0.3s;
   }
   .link-u:hover { background-size: 0 1px; color: var(--color-accent); }
+  /* Ordinateur avec souris : pas de soulignement au repos, il apparaît au survol */
+  @media (hover: hover) and (min-width: 1024px) {
+    .link-u { background-size: 0 1px; }
+    .link-u:hover, .link-u:focus-visible { background-size: 100% 1px; }
+  }
   .ink-focus:focus-visible, a:focus-visible, button:focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;

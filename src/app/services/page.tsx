@@ -35,7 +35,7 @@ export default function ServicesPage() {
           <span>Services</span>
         </p>
         <h1 className="max-w-[17ch] text-[clamp(2.6rem,6.5vw,5rem)] font-semibold leading-[1] tracking-[-0.04em]">
-          Je peux vous aider de trois façons.
+          Je peux vous aider de quatre façons.
         </h1>
       </section>
 

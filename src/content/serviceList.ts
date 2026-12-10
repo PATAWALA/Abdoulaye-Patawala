@@ -218,6 +218,61 @@ export const services: ServiceItem[] = [
       suivi,
     ],
   },
+  {
+    slug: 'formation',
+    name: 'Formation',
+    tags: 'Claude Code · Outils d’IA · Autonomie',
+    summary: 'Apprenez à utiliser les outils d’IA au quotidien, pour devenir autonome.',
+    metaTitle: 'Formation aux outils d’IA (Claude Code…) — Abdoulaye Patawala',
+    metaDescription:
+      'Accompagnement pour apprendre à utiliser Claude Code et les outils d’IA au quotidien, et devenir autonome. Pour entrepreneurs, indépendants, étudiants et équipes. À distance.',
+    h1: 'Apprenez à travailler avec les outils d’IA.',
+    lead: 'Claude Code et les autres outils, utilisés dans votre quotidien, sans dépendre de personne.',
+    intro:
+      'Vous voulez utiliser l’IA pour avancer plus vite, mais vous ne savez pas par où commencer. Je vous accompagne pour prendre en main les outils sur vos vrais besoins : savoir quoi demander, vérifier le résultat et en faire une habitude. L’objectif : que vous soyez autonome.',
+    forWho: [
+      'Entrepreneurs et indépendants qui veulent gagner du temps',
+      'Étudiants et débutants qui veulent se lancer dans la tech',
+      'Équipes qui veulent devenir autonomes avec l’IA',
+    ],
+    toolGroups: [
+      {
+        label: 'Outils d’IA',
+        tools: [
+          { name: 'Claude', logo: 'claude' },
+          { name: 'OpenAI', logo: 'openai' },
+          { name: 'Gemini', logo: 'googlegemini' },
+        ],
+      },
+      { label: 'Automatisation', tools: [{ name: 'n8n', logo: 'n8n' }] },
+    ],
+    toolsNote:
+      'Les outils changent vite. Je vous montre ceux qui servent vraiment, et surtout la façon de les utiliser : elle reste valable quand les outils évoluent.',
+    delivers: [
+      'Prise en main de Claude Code et des outils d’IA sur vos vrais besoins',
+      'Savoir formuler une demande et vérifier le résultat',
+      'Vos tâches répétitives automatisées, étape par étape',
+      'Une méthode pour rester autonome ensuite',
+    ],
+    faq: [
+      {
+        q: 'Faut-il savoir programmer ?',
+        a: 'Non. On part de votre niveau et de ce que vous voulez accomplir.',
+      },
+      {
+        q: 'Quels outils allons-nous utiliser ?',
+        a: 'Ceux qui répondent à votre besoin : Claude Code, Claude, ChatGPT, Gemini, n8n… Les outils évoluent vite, et je vous montre ceux qui comptent vraiment.',
+      },
+      {
+        q: 'Combien coûte l’accompagnement ?',
+        a: 'Je n’ai pas de formule fixe : décrivez-moi votre besoin et nous échangeons pour voir ce qui vous convient.',
+      },
+      {
+        q: 'Travaillez-vous à distance ?',
+        a: 'Oui. Je suis basé au Bénin et j’accompagne à distance.',
+      },
+    ],
+  },
 ];
 
 export const getService = (slug: string) => services.find((s) => s.slug === slug);
