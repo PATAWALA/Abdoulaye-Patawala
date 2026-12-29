@@ -1,31 +1,60 @@
 import { siteConfig } from './metadata'
 
+/* Identifiants stables : Google et les moteurs IA relient ainsi toutes les fiches à la même personne. */
+const PERSON_ID = `${siteConfig.url}/#person`
+const BUSINESS_ID = `${siteConfig.url}/#business`
+const WEBSITE_ID = `${siteConfig.url}/#website`
+
+const address = {
+  '@type': 'PostalAddress',
+  addressLocality: 'Cotonou',
+  addressRegion: 'Littoral',
+  addressCountry: 'BJ',
+}
+
+const areaServed = [
+  { '@type': 'City', name: 'Cotonou' },
+  { '@type': 'Country', name: 'Bénin' },
+  { '@type': 'Place', name: 'Afrique francophone' },
+]
+
+/** Référence courte vers la fiche complète (posée sur toutes les pages par le layout). */
+const person = () => ({ '@type': 'Person', '@id': PERSON_ID, name: siteConfig.author, url: siteConfig.url })
+
 export function generatePersonSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Person',
+    '@id': PERSON_ID,
     name: siteConfig.author,
+    alternateName: ['Patawala Abdoulaye', 'Patawala'],
     url: siteConfig.url,
-    jobTitle: 'Architecte Web & Automatisation',
-    description: 'Conception de plateformes sur-mesure et de systèmes automatisés pour entreprises, cabinets et institutions.',
-    knowsAbout: ['Next.js', 'TypeScript', 'React', 'n8n', 'Supabase', 'Automatisation IA', 'Web Development'],
-    worksFor: {
-      '@type': 'Organization',
-      name: 'Indépendant'
+    image: `${siteConfig.url}/images/hero-pointing.png`,
+    jobTitle: ['Développeur web', 'Architecte Web & Automatisation'],
+    description:
+      'Développeur web à Cotonou, au Bénin. Sites internet, plateformes, agents IA et automatisations sur-mesure, pour le Bénin et l’Afrique francophone.',
+    hasOccupation: {
+      '@type': 'Occupation',
+      name: 'Développeur web',
+      occupationLocation: { '@type': 'City', name: 'Cotonou' },
     },
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Cotonou',
-      addressRegion: 'Littoral',
-      addressCountry: 'BJ'
-    },
-    sameAs: [
-      'https://web.facebook.com/Patawala',
-      'https://www.instagram.com/patawalaabdoulaye1900/',
-      'https://x.com/AbdoulayeP79682',
-      'https://www.linkedin.com/in/abdoulaye-patawala-84b138381/',
-      'https://github.com/PATAWALA'
-    ]
+    knowsAbout: [
+      'Développement web',
+      'Création de sites internet',
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Supabase',
+      'n8n',
+      'Automatisation',
+      'Agents IA',
+      'Référencement (SEO et GEO)',
+    ],
+    knowsLanguage: 'fr',
+    telephone: siteConfig.phone,
+    address,
+    workLocation: { '@type': 'Place', name: 'Cotonou, Bénin', address },
+    sameAs: siteConfig.sameAs,
   }
 }
 
@@ -37,8 +66,8 @@ export function generateBreadcrumbSchema(items: { name: string; url: string }[])
       '@type': 'ListItem',
       position: index + 1,
       name: item.name,
-      item: item.url
-    }))
+      item: item.url,
+    })),
   }
 }
 
@@ -46,13 +75,13 @@ export function generateWebSiteSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': WEBSITE_ID,
     name: siteConfig.name,
     url: siteConfig.url,
     description: siteConfig.description,
-    author: {
-      '@type': 'Person',
-      name: siteConfig.author
-    }
+    inLanguage: 'fr',
+    author: person(),
+    publisher: person(),
   }
 }
 
@@ -71,22 +100,19 @@ export function generateProjectSchema(project: {
     image: project.image,
     url: project.url,
     dateCreated: project.dateCreated,
-    creator: {
-      '@type': 'Person',
-      name: siteConfig.author
-    }
+    creator: person(),
   }
 }
 
-export function JsonLd({ data }: { data: any }) {
+export function JsonLd({ data }: { data: object }) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      // « < » est échappé : un titre saisi dans l'admin ne peut pas fermer la balise
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }}
     />
   )
 }
-const provider = () => ({ '@type': 'Person', name: siteConfig.author, url: siteConfig.url })
 
 /** Une page de service : ce que c'est, qui le fournit, où. */
 export function generateServiceSchema(service: {
@@ -100,11 +126,8 @@ export function generateServiceSchema(service: {
     name: service.name,
     description: service.description,
     url: `${siteConfig.url}/services/${service.slug}`,
-    provider: provider(),
-    areaServed: [
-      { '@type': 'Country', name: 'Bénin' },
-      { '@type': 'Place', name: 'Afrique de l’Ouest' },
-    ],
+    provider: person(),
+    areaServed,
     availableChannel: { '@type': 'ServiceChannel', serviceUrl: `${siteConfig.url}/contact` },
   }
 }
@@ -122,26 +145,34 @@ export function generateFaqSchema(items: { q: string; a: string }[]) {
   }
 }
 
-/** Fiche d'activité pour la recherche locale (accueil). */
+/** Page « à propos de la personne » : celle qui répond à « développeur web à Cotonou ». */
+export function generateProfilePageSchema(path: string, name: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    name,
+    url: `${siteConfig.url}${path}`,
+    inLanguage: 'fr',
+    isPartOf: { '@id': WEBSITE_ID },
+    mainEntity: person(),
+  }
+}
+
+/** Fiche d'activité pour la recherche locale (accueil et page Cotonou). */
 export function generateProfessionalServiceSchema(services: { name: string; slug: string }[]) {
   return {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
-    name: `${siteConfig.author} — Architecte Web & Automatisation`,
+    '@id': BUSINESS_ID,
+    name: `${siteConfig.author} — Développeur web à Cotonou`,
+    description: siteConfig.description,
     url: siteConfig.url,
-    image: `${siteConfig.url}/images/og-default.png`,
-    telephone: '+22962278090',
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Cotonou',
-      addressRegion: 'Littoral',
-      addressCountry: 'BJ',
-    },
-    areaServed: [
-      { '@type': 'Country', name: 'Bénin' },
-      { '@type': 'Place', name: 'Afrique de l’Ouest' },
-    ],
-    founder: provider(),
+    image: siteConfig.ogImage,
+    telephone: siteConfig.phone,
+    address,
+    areaServed,
+    founder: person(),
+    sameAs: siteConfig.sameAs,
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Services',

@@ -8,6 +8,8 @@ const services = [
   { href: '/services/sites', label: 'Sites & référencement' },
   { href: '/services/agents-ia', label: 'Agents IA' },
   { href: '/services/automatisation', label: 'Automatisation' },
+  { href: '/services/formation', label: 'Formation' },
+  { href: '/developpeur-web-cotonou', label: 'Développeur web à Cotonou' },
 ];
 
 const pages = [
@@ -31,7 +33,7 @@ const whatsapp =
 
 const facts = [
   { k: 'Activité', v: 'Architecte web & automatisation' },
-  { k: 'Zone', v: 'Bénin · à distance' },
+  { k: 'Zone', v: 'Cotonou · à distance' },
   { k: 'Réponse', v: 'Sous 24 h' },
   { k: 'Suivi', v: '3 mois inclus' },
 ];
@@ -50,7 +52,7 @@ const Footer: React.FC = () => (
             <Logo tone="paper" height={72} />
           </Link>
           <p className="mt-5 max-w-[34ch] text-paper/75">
-            Architecte web &amp; automatisation. Sites, agents IA et plateformes sur-mesure, avec un suivi de 3 mois inclus.
+            Développeur web à Cotonou, architecte en automatisation. Sites, agents IA et plateformes sur-mesure, avec un suivi de 3 mois inclus.
           </p>
           <a
             href={whatsapp}
@@ -119,7 +121,7 @@ const Footer: React.FC = () => (
       {/* Mentions */}
       <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-6">
         <p className="font-mono text-[0.78rem] uppercase tracking-[0.14em] text-paper/55">
-          © {new Date().getFullYear()} Abdoulaye Patawala · Bénin · à distance
+          © {new Date().getFullYear()} Abdoulaye Patawala · Cotonou, Bénin
         </p>
         <div className="flex flex-wrap gap-x-6 gap-y-2 whitespace-nowrap">
           <Link href="/mentions-legales" className={link}>Mentions légales</Link>

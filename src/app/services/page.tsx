@@ -9,7 +9,7 @@ import { allTools, services } from '@/content/serviceList';
 
 export const metadata: Metadata = generatePageMetadata(
   'Services — Abdoulaye Patawala',
-  'Sites et plateformes, agents IA, automatisation : tout ce qu’il faut pour accueillir vos clients venus de TikTok, Google et Meta. Basé au Bénin, à distance partout.',
+  'Sites et plateformes, agents IA, automatisation : tout ce qu’il faut pour accueillir vos clients venus de TikTok, Google et Meta. Développeur à Cotonou, à distance partout.',
   '/services'
 );
 
@@ -17,6 +17,7 @@ const needs: Record<string, string> = {
   sites: 'Un site internet qui vend et qui est bien référencé.',
   'agents-ia': 'Répondre à vos clients sans y passer vos journées.',
   automatisation: 'Automatiser vos tâches répétitives.',
+  formation: 'Apprendre à travailler avec les outils d’IA.',
 };
 
 export default function ServicesPage() {

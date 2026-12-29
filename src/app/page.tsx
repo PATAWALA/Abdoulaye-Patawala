@@ -12,8 +12,8 @@ import Closing from '@/components/home/Closing'
 export const revalidate = 3600
 
 export const metadata: Metadata = generatePageMetadata(
-  'Abdoulaye Patawala — Architecte Web & Automatisation au Bénin',
-  'Architecte web basé au Bénin. Je conçois des sites internet, des plateformes, des agents IA et des automatisations sur-mesure, avec paiement en ligne, sécurité et un suivi de 3 mois inclus. Au Bénin, en Afrique et à distance.',
+  'Développeur web à Cotonou, Bénin — Abdoulaye Patawala',
+  'Abdoulaye Patawala, développeur web à Cotonou : sites internet, plateformes, agents IA et automatisations sur-mesure, au Bénin et en Afrique francophone. Suivi de 3 mois inclus.',
   '/'
 );
 

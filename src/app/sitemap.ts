@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next'
 import { createServerSupabase } from '@/lib/supabase/server'
 import { siteConfig } from '@/lib/metadata'
+import { services } from '@/content/serviceList'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const supabase = await createServerSupabase()
@@ -8,39 +9,38 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: siteConfig.url,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 1,
     },
     {
       url: `${siteConfig.url}/portfolio`,
-      lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
       url: `${siteConfig.url}/contact`,
-      lastModified: new Date(),
       changeFrequency: 'yearly',
       priority: 0.6,
     },
     {
       url: `${siteConfig.url}/commencer`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: `${siteConfig.url}/offres`,
-      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
+      url: `${siteConfig.url}/developpeur-web-cotonou`,
       changeFrequency: 'monthly',
       priority: 0.9,
     },
   ]
 
-  const servicePages: MetadataRoute.Sitemap = ['', '/sites', '/agents-ia', '/automatisation'].map((p) => ({
+  const servicePages: MetadataRoute.Sitemap = ['', ...services.map((s) => `/${s.slug}`)].map((p) => ({
     url: `${siteConfig.url}/services${p}`,
-    lastModified: new Date(),
     changeFrequency: 'monthly' as const,
     priority: 0.9,
   }))

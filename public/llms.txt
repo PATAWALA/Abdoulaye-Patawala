@@ -1,0 +1,25 @@
+# Abdoulaye Patawala — Développeur web à Cotonou, Bénin
+
+> Abdoulaye Patawala est un développeur web et architecte en automatisation basé à Cotonou, au Bénin, avec 4 ans d'expérience. Il conçoit des sites internet, des plateformes, des agents IA et des automatisations sur-mesure, au Bénin et à distance en Afrique francophone et ailleurs.
+
+- Métier : développeur web, architecte web et automatisation
+- Lieu : Cotonou, Bénin
+- Zone : Bénin, Afrique francophone, à distance
+- Langue : français
+- Technologies : Next.js, React, TypeScript, Supabase, n8n, agents IA
+- Suivi : 3 mois inclus sur chaque projet
+- Contact : https://www.patawala.com/contact — WhatsApp +229 01 62 27 80 90
+
+## Pages
+- [Développeur web à Cotonou](https://www.patawala.com/developpeur-web-cotonou) : présentation, services, projets, tarifs, questions fréquentes
+- [Création de site internet](https://www.patawala.com/services/sites)
+- [Agents IA](https://www.patawala.com/services/agents-ia)
+- [Automatisation](https://www.patawala.com/services/automatisation)
+- [Formation aux outils d'IA](https://www.patawala.com/services/formation)
+- [Réalisations](https://www.patawala.com/portfolio)
+- [Tarifs](https://www.patawala.com/offres)
+
+## Profils officiels
+- https://www.linkedin.com/in/abdoulaye-patawala-84b138381/
+- https://github.com/PATAWALA
+- https://x.com/AbdoulayeP79682

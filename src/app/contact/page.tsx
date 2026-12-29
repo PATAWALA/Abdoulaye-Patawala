@@ -3,8 +3,8 @@ import ContactForm from '@/components/molecules/ContactForm'
 import { generatePageMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = generatePageMetadata(
-  'Contact — Abdoulaye Patawala',
-  'Décrivez votre projet. Je réponds personnellement sous 24 h.',
+  'Contacter un développeur web à Cotonou — Abdoulaye Patawala',
+  'Décrivez votre projet à Abdoulaye Patawala, développeur web à Cotonou, au Bénin. Réponse personnelle sous 24 h.',
   '/contact'
 )
 
@@ -19,7 +19,7 @@ export default function ContactPage() {
           </h1>
           <p className="mt-6 max-w-[40ch] text-lg text-ink-2">Je réponds personnellement sous 24 h.</p>
           <div className="mt-10 border-t border-ink">
-            <p className="py-4"><span className="label mr-4">Lieu</span>Bénin · à distance</p>
+            <p className="py-4"><span className="label mr-4">Lieu</span>Cotonou, Bénin · à distance</p>
           </div>
         </div>
         <ContactForm />

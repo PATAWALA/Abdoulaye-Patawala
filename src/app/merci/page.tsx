@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Merci — Abdoulaye Patawala',
+  title: { absolute: 'Merci — Abdoulaye Patawala' },
   description: 'Votre message a bien été envoyé.',
   robots: 'noindex, nofollow',
 };

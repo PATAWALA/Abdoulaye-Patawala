@@ -49,11 +49,11 @@ export const services: ServiceItem[] = [
     name: 'Site internet',
     tags: 'Sur-mesure · Paiements · Google',
     summary: 'Votre site internet, bien référencé sur Google, qui accueille vos clients et vend.',
-    metaTitle: 'Création de site internet au Bénin — Abdoulaye Patawala',
+    metaTitle: 'Création de site internet à Cotonou, Bénin — Abdoulaye Patawala',
     metaDescription:
-      'Sites et plateformes sur-mesure qui accueillent vos clients venus de TikTok, Google et Meta : paiement en ligne, sécurité, suivi et référencement. Basé au Bénin, à distance partout.',
+      'Sites et plateformes sur-mesure qui accueillent vos clients venus de TikTok, Google et Meta : paiement en ligne, sécurité, suivi et référencement. Développeur à Cotonou, à distance partout.',
     h1: 'Site internet, référencement et ventes.',
-    lead: 'Pour les entreprises, cabinets et créateurs de contenu, au Bénin et à distance.',
+    lead: 'Pour les entreprises, cabinets et créateurs de contenu, à Cotonou, au Bénin et à distance.',
     intro:
       'Vos clients arrivent de TikTok, de Google, d’Instagram ou de Facebook : il leur faut un endroit clair où réserver, acheter, s’inscrire ou vous écrire. En tant qu’architecte, je m’adapte à votre situation et je conçois ce qui convient, de l’arrivée du visiteur jusqu’au paiement et au suivi.',
     forWho: [
@@ -103,7 +103,7 @@ export const services: ServiceItem[] = [
       },
       {
         q: 'Travaillez-vous à distance ?',
-        a: 'Oui. Je suis basé au Bénin et je travaille avec des clients partout, à distance.',
+        a: 'Oui. Je suis basé à Cotonou, au Bénin, et je travaille à distance avec des clients en Afrique francophone et ailleurs.',
       },
     ],
   },
@@ -223,9 +223,9 @@ export const services: ServiceItem[] = [
     name: 'Formation',
     tags: 'Claude Code · Outils d’IA · Autonomie',
     summary: 'Apprenez à utiliser les outils d’IA au quotidien, pour devenir autonome.',
-    metaTitle: 'Formation aux outils d’IA (Claude Code…) — Abdoulaye Patawala',
+    metaTitle: 'Formation IA et Claude Code — Cotonou, Bénin — Abdoulaye Patawala',
     metaDescription:
-      'Accompagnement pour apprendre à utiliser Claude Code et les outils d’IA au quotidien, et devenir autonome. Pour entrepreneurs, indépendants, étudiants et équipes. À distance.',
+      'Formation à Claude Code et aux outils d’IA avec un développeur web de Cotonou. Pour entrepreneurs, indépendants, étudiants et équipes, au Bénin et en Afrique francophone, à distance.',
     h1: 'Apprenez à travailler avec les outils d’IA.',
     lead: 'Claude Code et les autres outils, utilisés dans votre quotidien, sans dépendre de personne.',
     intro:
@@ -248,6 +248,11 @@ export const services: ServiceItem[] = [
     ],
     toolsNote:
       'Les outils changent vite. Je vous montre ceux qui servent vraiment, et surtout la façon de les utiliser : elle reste valable quand les outils évoluent.',
+    example: {
+      label: 'La méthode',
+      title: 'Sur vos vrais besoins.',
+      text: 'Pas d’exercices théoriques : on part d’une tâche que vous avez réellement à faire. Vous formulez la demande, vous vérifiez le résultat, puis vous en faites une habitude.',
+    },
     delivers: [
       'Prise en main de Claude Code et des outils d’IA sur vos vrais besoins',
       'Savoir formuler une demande et vérifier le résultat',
@@ -269,7 +274,11 @@ export const services: ServiceItem[] = [
       },
       {
         q: 'Travaillez-vous à distance ?',
-        a: 'Oui. Je suis basé au Bénin et j’accompagne à distance.',
+        a: 'Oui. Je suis basé à Cotonou, au Bénin, et j’accompagne à distance, au Bénin comme ailleurs en Afrique francophone.',
+      },
+      {
+        q: 'À qui s’adresse la formation ?',
+        a: 'Aux entrepreneurs, indépendants, étudiants, débutants et équipes qui veulent devenir autonomes avec les outils d’IA.',
       },
     ],
   },

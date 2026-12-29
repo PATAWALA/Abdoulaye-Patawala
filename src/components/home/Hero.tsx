@@ -15,17 +15,18 @@ export default function Hero() {
   } = getImageProps({ ...common, alt: '', src: '/images/hero-pointing.png' });
   const {
     props: { srcSet: mobileSet, ...img },
-  } = getImageProps({ ...common, alt: 'Abdoulaye Patawala, architecte web', src: '/images/hero-mobile.png' });
+  } = getImageProps({ ...common, alt: 'Abdoulaye Patawala, développeur web à Cotonou', src: '/images/hero-mobile.png' });
 
   return (
     <section className="mx-auto max-w-[1200px] px-4 pb-16 pt-10 md:px-8 md:pb-28 md:pt-8">
       <div className="grid items-end gap-12 sm:grid-cols-[1.2fr_1fr] sm:gap-8 lg:grid-cols-[7fr_5fr] lg:gap-16">
         <div className="motion-safe:animate-slide-up">
           <h1 className="max-w-[13ch] text-[clamp(2.6rem,6.2vw,5.4rem)] font-semibold leading-[0.99] tracking-[-0.04em]">
+            <span className="label mb-5 block text-accent">Développeur web à Cotonou, Bénin</span>
             Sites, agents IA et plateformes <span className="whitespace-nowrap">sur-mesure.</span>
           </h1>
           <p className="mb-10 mt-8 max-w-[40ch] text-lg text-ink-2 md:text-xl">
-            Un suivi de 3 mois est inclus sur chaque projet.
+            Pour le Bénin et l’Afrique francophone, avec un suivi de 3 mois inclus sur chaque projet.
           </p>
           <div className="flex flex-wrap items-center gap-x-8 gap-y-5">
             <Link href="/contact" className="btn-primary">
@@ -70,7 +71,7 @@ export default function Hero() {
           </div>
           <figcaption className="label mt-3 flex justify-between gap-4 sm:flex-col sm:gap-1 lg:flex-row lg:gap-4">
             <span>Abdoulaye Patawala</span>
-            <span>Bénin · à distance</span>
+            <Link href="/developpeur-web-cotonou" className="hover:text-accent">Cotonou, Bénin · à distance</Link>
           </figcaption>
         </figure>
       </div>

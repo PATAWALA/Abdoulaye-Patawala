@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Mentions légales — Abdoulaye Patawala',
+  title: { absolute: 'Mentions légales — Abdoulaye Patawala' },
   description: 'Mentions légales du site Abdoulaye Patawala.',
-  robots: 'noindex, nofollow',
+  robots: 'noindex, follow',
+  alternates: { canonical: '/mentions-legales' },
 };
 
 const sections = [
@@ -12,9 +13,9 @@ const sections = [
     body: (
       <>
         <p>Abdoulaye Patawala</p>
-        <p>Architecte Web &amp; Automatisation</p>
+        <p>Développeur web — Architecte Web &amp; Automatisation</p>
         <p>Cotonou, Bénin</p>
-        <p>Tél. / WhatsApp : +229 62 27 80 90</p>
+        <p>Tél. / WhatsApp : +229 01 62 27 80 90</p>
       </>
     ),
   },

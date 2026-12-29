@@ -2,15 +2,18 @@ import { Metadata } from 'next';
 
 const siteConfig = {
   name: 'Abdoulaye Patawala',
-  title: 'Abdoulaye Patawala | Architecte Web & Automatisation — Bénin',
+  title: 'Abdoulaye Patawala | Développeur web à Cotonou, Bénin',
   description:
-    'Architecte web & automatisation basé au Bénin. Je conçois des sites internet, des plateformes, des agents IA et des automatisations sur-mesure, avec paiement en ligne, sécurité et un suivi de 3 mois inclus.',
+    'Développeur web à Cotonou, au Bénin. Sites internet, plateformes, agents IA et automatisations sur-mesure, pour le Bénin et l’Afrique francophone. Suivi de 3 mois inclus.',
   url: 'https://www.patawala.com',
   ogImage: 'https://www.patawala.com/images/og-default.png',
   locale: 'fr_FR',
   twitterHandle: '@AbdoulayeP79682',
   author: 'Abdoulaye Patawala',
   keywords: [
+    'développeur web à Cotonou',
+    'développeur web Afrique francophone',
+    'création site internet Cotonou',
     'architecte web',
     'automatisation',
     'site web sur-mesure',
@@ -38,7 +41,15 @@ const siteConfig = {
     'Automatisation IA (n8n, agents IA, WhatsApp)',
     'Accompagnement technique & maintenance',
   ],
-  location: 'Bénin · à distance',
+  location: 'Cotonou, Bénin · à distance',
+  phone: '+2290162278090',
+  sameAs: [
+    'https://www.linkedin.com/in/abdoulaye-patawala-84b138381/',
+    'https://github.com/PATAWALA',
+    'https://x.com/AbdoulayeP79682',
+    'https://www.instagram.com/patawalaabdoulaye1900/',
+    'https://web.facebook.com/Patawala',
+  ],
   email: 'patawalaabdoulaye2003@gmail.com',
 };
 
@@ -91,12 +102,6 @@ export function generateBaseMetadata(overrides?: Partial<Metadata>): Metadata {
         'max-video-preview': -1,
         'max-image-preview': 'large',
         'max-snippet': -1,
-      },
-    },
-    alternates: {
-      canonical: siteConfig.url,
-      languages: {
-        'fr-FR': siteConfig.url,
       },
     },
     ...overrides,
