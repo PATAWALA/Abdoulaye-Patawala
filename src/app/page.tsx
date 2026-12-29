@@ -13,7 +13,7 @@ export const revalidate = 3600
 
 export const metadata: Metadata = generatePageMetadata(
   'Développeur web à Cotonou, Bénin — Abdoulaye Patawala',
-  'Abdoulaye Patawala, développeur web à Cotonou : sites internet, plateformes, agents IA et automatisations sur-mesure, au Bénin et en Afrique francophone. Suivi de 3 mois inclus.',
+  'Abdoulaye Patawala, développeur web à Cotonou : sites internet, plateformes, agents IA et automatisations sur-mesure, au Bénin, en Afrique francophone et à distance. Suivi de 3 mois inclus.',
   '/'
 );
 

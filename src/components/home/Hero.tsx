@@ -26,7 +26,7 @@ export default function Hero() {
             Sites, agents IA et plateformes <span className="whitespace-nowrap">sur-mesure.</span>
           </h1>
           <p className="mb-10 mt-8 max-w-[40ch] text-lg text-ink-2 md:text-xl">
-            Pour le Bénin et l’Afrique francophone, avec un suivi de 3 mois inclus sur chaque projet.
+            Au Bénin, en Afrique francophone et partout à distance, avec un suivi de 3 mois inclus sur chaque projet.
           </p>
           <div className="flex flex-wrap items-center gap-x-8 gap-y-5">
             <Link href="/contact" className="btn-primary">
