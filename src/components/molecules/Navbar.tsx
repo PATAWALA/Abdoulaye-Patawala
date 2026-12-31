@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Logo from '@/components/atoms/Logo';
 import { services } from '@/content/serviceList';
-import { GUIDE_STEPS, GUIDE_STORAGE_KEY } from '@/lib/guide';
 
 const navLinks = [
   { href: '/', label: 'Accueil', match: '/' },
@@ -21,37 +20,9 @@ const Navbar: React.FC = () => {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
-  // Le bouton unique de la barre s'adapte : « Reprendre mon guide » si le visiteur l'a commencé dans cet onglet
-  const [guideCount, setGuideCount] = useState(0);
   const pathname = usePathname();
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const read = () => {
-      try {
-        const raw = window.sessionStorage.getItem(GUIDE_STORAGE_KEY);
-        const saved = raw ? JSON.parse(raw) : [];
-        setGuideCount(Array.isArray(saved) ? Math.min(saved.length, GUIDE_STEPS) : 0);
-      } catch {
-        setGuideCount(0);
-      }
-    };
-    read();
-    window.addEventListener('guide-progress', read);
-    window.addEventListener('storage', read);
-    return () => {
-      window.removeEventListener('guide-progress', read);
-      window.removeEventListener('storage', read);
-    };
-  }, [pathname]);
-
-  const guideLabel =
-    guideCount >= GUIDE_STEPS
-      ? 'Voir ma recommandation'
-      : guideCount > 0
-        ? `Reprendre mon guide (${guideCount}/${GUIDE_STEPS})`
-        : 'Par où commencer ?';
 
   const isActive = (match: string) =>
     match === '/' ? pathname === '/' : match !== '' && pathname.startsWith(match);
@@ -120,12 +91,12 @@ const Navbar: React.FC = () => {
 
       <nav
         aria-label="Navigation principale"
-        className={`mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-6 px-4 transition-[height] duration-300 md:px-8 ${
+        className={`mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-2 px-4 transition-[height] sm:gap-6 duration-300 md:px-8 ${
           scrolled ? 'lg:h-16' : 'lg:h-[76px]'
         }`}
       >
         <Link href="/" className="flex items-center" aria-label="Abdoulaye Patawala — accueil">
-          <Logo height={46} className="h-[40px] w-auto md:h-[46px]" />
+          <Logo height={46} className="h-[32px] w-auto min-[380px]:h-[36px] sm:h-[40px] md:h-[46px]" />
         </Link>
 
         {/* Desktop */}
@@ -166,14 +137,13 @@ const Navbar: React.FC = () => {
           ))}
         </ul>
 
-        <div className="flex items-center gap-3">
-          <Link
-            href="/commencer"
-            aria-current={pathname.startsWith('/commencer') ? 'page' : undefined}
-            className="btn-primary hidden sm:inline-flex"
-          >
-            {guideLabel} <span className="arrow" aria-hidden="true">→</span>
+        <div className="flex items-center gap-2 sm:gap-3">
+          <Link href="/contact" className="hidden rounded-ui border border-ink px-5 py-[0.8rem] text-[0.95rem] font-semibold transition-colors hover:border-accent hover:text-accent md:inline-flex">
+            Me contacter
           </Link>
+          <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="btn-primary !px-3 !text-sm sm:!px-5 sm:!text-[0.95rem]">
+            WhatsApp <span className="arrow hidden sm:inline" aria-hidden="true">→</span>
+          </a>
 
           <button
             ref={toggleRef}
@@ -181,9 +151,9 @@ const Navbar: React.FC = () => {
             aria-expanded={open}
             aria-controls="menu-mobile"
             onClick={() => setOpen((v) => !v)}
-            className="flex h-11 items-center gap-3 rounded-ui border border-ink bg-paper pl-4 pr-3.5 text-[0.95rem] font-semibold transition-colors active:bg-paper-2 lg:hidden"
+            className="flex h-11 items-center gap-3 rounded-ui border border-ink bg-paper px-3 sm:pl-4 sm:pr-3.5 text-[0.95rem] font-semibold transition-colors active:bg-paper-2 lg:hidden"
           >
-            <span>{open ? 'Fermer' : 'Menu'}</span>
+            <span className="max-[400px]:sr-only">{open ? 'Fermer' : 'Menu'}</span>
             <span aria-hidden="true" className="relative block h-3 w-5">
               <span className={`absolute left-0 h-[2px] w-5 bg-ink transition-all duration-300 ${open ? 'top-[5px] rotate-45' : 'top-0'}`} />
               <span className={`absolute left-0 top-[5px] h-[2px] w-5 bg-ink transition-opacity duration-200 ${open ? 'opacity-0' : 'opacity-100'}`} />
@@ -277,8 +247,8 @@ const Navbar: React.FC = () => {
           style={{ animationDelay: `${60 + navLinks.length * 60}ms` }}
           className="mt-auto pt-8 opacity-0 motion-safe:animate-slide-up motion-reduce:opacity-100"
         >
-          <Link href="/commencer" onClick={() => setOpen(false)} className="btn-primary w-full justify-center py-4 text-base">
-            {guideLabel} <span className="arrow" aria-hidden="true">→</span>
+          <Link href="/contact" onClick={() => setOpen(false)} className="btn-primary w-full justify-center py-4 text-base">
+            Me contacter <span className="arrow" aria-hidden="true">→</span>
           </Link>
           <div className="mt-4 flex items-center justify-between gap-4">
             <a

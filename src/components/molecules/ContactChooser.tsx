@@ -80,8 +80,6 @@ export default function ContactChooser() {
       </ul>
       <p className="mt-4 text-sm text-ink-2">
         Démarrage : nom de domaine à 12 €/an. <Link href="/offres" className="link-u">Comparer les offres</Link>
-        {' · '}
-        <Link href="/commencer" className="link-u">M’aider à choisir</Link>
       </p>
     </>
   );

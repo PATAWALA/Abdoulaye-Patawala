@@ -16,7 +16,6 @@ const pages = [
   { href: '/', label: 'Accueil' },
   { href: '/portfolio', label: 'Réalisations' },
   { href: '/offres', label: 'Tarifs' },
-  { href: '/commencer', label: 'Par où commencer ?' },
   { href: '/contact', label: 'Contact' },
 ];
 

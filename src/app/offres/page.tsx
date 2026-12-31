@@ -207,8 +207,8 @@ export default function OffresPage() {
             <h2 className="mt-5 text-3xl font-semibold leading-tight tracking-tight md:text-4xl">Pas sûr de votre choix ?</h2>
             <p className="mt-3 max-w-[40ch] text-ink-2">Répondez à 4 questions, je vous dis quel pack vous convient.</p>
           </div>
-          <Link href="/commencer" className="btn-primary self-start md:self-auto">
-            Par où commencer ? <span className="arrow" aria-hidden="true">→</span>
+          <Link href="/contact" className="btn-primary self-start md:self-auto">
+            Me contacter <span className="arrow" aria-hidden="true">→</span>
           </Link>
         </div>
       </section>
