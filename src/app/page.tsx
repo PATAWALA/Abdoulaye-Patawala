@@ -1,6 +1,5 @@
 import { Metadata } from 'next'
 import { getImageProps } from 'next/image'
-import Link from 'next/link'
 import { generatePageMetadata, siteConfig } from '@/lib/metadata'
 import { JsonLd, generateBreadcrumbSchema, generateProfessionalServiceSchema } from '@/lib/structured-data'
 import { services } from '@/content/serviceList'
@@ -17,15 +16,6 @@ export const metadata: Metadata = generatePageMetadata(
 const breadcrumbSchema = generateBreadcrumbSchema([
   { name: 'Accueil', url: siteConfig.url }
 ])
-
-const links = [
-  { href: '/services', label: 'Services' },
-  { href: '/portfolio', label: 'Réalisations' },
-  { href: '/offres', label: 'Tarifs' },
-  { href: '/developpeur-web-cotonou', label: 'Développeur web à Cotonou' },
-  { href: '/contact', label: 'Formulaire et avis' },
-  { href: '/mentions-legales', label: 'Mentions légales' },
-]
 
 export default function Home() {
   // Deux images selon l'écran : sur ordinateur le doigt désigne les choix à gauche,
@@ -62,14 +52,6 @@ export default function Home() {
           <figcaption className="label mt-3">Abdoulaye Patawala · Réponse sous 24 h · Suivi 3 mois inclus</figcaption>
         </figure>
       </section>
-
-      <nav aria-label="Pages du site" className="mx-auto max-w-[1200px] border-t border-rule px-4 py-6 md:px-8">
-        <ul className="flex flex-wrap gap-x-7 gap-y-2 text-sm text-ink-2">
-          {links.map((l) => (
-            <li key={l.href}><Link href={l.href} className="inline-block py-1 hover:text-accent">{l.label}</Link></li>
-          ))}
-        </ul>
-      </nav>
     </>
   )
 }

@@ -27,7 +27,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
       if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
       const url = new URL(a.href, window.location.href);
       if (url.origin !== window.location.origin) return;
-      if (url.pathname !== window.location.pathname || url.hash) return;
+      if (url.pathname !== window.location.pathname || url.hash || url.search) return;
       e.preventDefault();
       e.stopPropagation();
       if (window.location.hash) router.push(url.pathname + url.search, { scroll: false });

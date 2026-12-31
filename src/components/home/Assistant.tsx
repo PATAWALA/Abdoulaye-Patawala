@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { offres } from '@/content/offres';
 import { services } from '@/content/serviceList';
 
 const wa = (text: string) => `https://wa.me/22962278090?text=${encodeURIComponent(text)}`;
@@ -34,10 +33,10 @@ export default function Assistant() {
   // Arrivée depuis une page service (/?service=agents-ia) : le choix est déjà fait.
   useEffect(() => {
     const slug = new URLSearchParams(window.location.search).get('service');
-    const found = services.find((s) => s.slug === slug);
-    if (!found) return;
+    const name = slug === 'projet' ? 'Mon projet' : services.find((s) => s.slug === slug)?.name;
+    if (!name) return;
     const t = setTimeout(() => {
-      set({ subject: found.name });
+      set({ subject: name });
       setStep(1);
     }, 0);
     return () => clearTimeout(t);
@@ -58,7 +57,6 @@ export default function Assistant() {
   return (
     <div className="min-w-0">
       <h1 className="text-[clamp(2.2rem,4vw,3.4rem)] font-semibold leading-[1.02] tracking-[-0.04em]">
-        <span className="label mb-4 block text-accent">Développeur web à Cotonou, Bénin</span>
         <span ref={title} tabIndex={-1} className="outline-none">{titles[step]}</span>
       </h1>
 
@@ -82,22 +80,12 @@ export default function Assistant() {
                     </span>
                     <span aria-hidden="true" className="text-2xl transition-transform group-hover:translate-x-1">→</span>
                   </button>
-                  <Link href={`/services/${s.slug}`} aria-label={`En savoir plus : ${s.name}`} className="label ml-3 flex items-center border-l border-rule pl-3 hover:text-accent max-[360px]:hidden sm:ml-4 sm:pl-4">
+                  <Link href={`/services/${s.slug}`} aria-label={`En savoir plus : ${s.name}`} className="label ml-3 flex items-center border-l border-rule pl-3 hover:text-accent sm:ml-4 sm:pl-4">
                     Détails
                   </Link>
                 </li>
               ))}
             </ul>
-
-            <p className="label mb-3 mt-6">Ou une offre</p>
-            <div className="flex flex-wrap gap-2">
-              {offres.map((o) => (
-                <button key={o.id} type="button" onClick={() => choose(`Pack ${o.name}`)} className="cursor-pointer rounded-ui border border-ink px-4 py-2.5 hover:border-accent hover:text-accent">
-                  <span className="font-semibold">{o.name}</span> · {o.price}
-                </button>
-              ))}
-              <Link href="/offres" className="link-u self-center">Comparer</Link>
-            </div>
           </>
         )}
 
