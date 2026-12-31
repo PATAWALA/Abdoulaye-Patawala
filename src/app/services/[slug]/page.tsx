@@ -92,7 +92,7 @@ export default async function ServicePage({ params }: Props) {
             <h2 className="label self-start"><span className="mr-5 text-accent">{num()}</span>Ce que je livre</h2>
             <div>
               <MarkList items={s.delivers} large />
-              <Link href="/contact" className="btn-primary mt-12">
+              <Link href={`/?service=${s.slug}`} className="btn-primary mt-12">
                 Décrire mon besoin <span className="arrow" aria-hidden="true">→</span>
               </Link>
             </div>

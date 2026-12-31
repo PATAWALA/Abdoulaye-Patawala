@@ -13,7 +13,7 @@ export default function Closing() {
         </h2>
         <p className="mt-6 max-w-[40ch] text-lg text-ink-2">Je réponds personnellement sous 24 h.</p>
         <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
-          <Link href="/contact" className="btn-primary">
+          <Link href="/" className="btn-primary">
             Parler de mon projet <span className="arrow" aria-hidden="true">→</span>
           </Link>
           <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="link-u">

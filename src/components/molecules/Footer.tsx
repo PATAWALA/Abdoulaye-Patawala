@@ -16,7 +16,7 @@ const pages = [
   { href: '/', label: 'Accueil' },
   { href: '/portfolio', label: 'Réalisations' },
   { href: '/offres', label: 'Tarifs' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/contact', label: 'Formulaire et avis' },
 ];
 
 const socials = [

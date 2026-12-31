@@ -17,7 +17,7 @@ export default function NotFound() {
         <Link href="/" className="btn-primary self-start">
           Retour à l’accueil <span className="arrow" aria-hidden="true">→</span>
         </Link>
-        <Link href="/contact" className="link-u self-start">Parler de mon projet</Link>
+        <Link href="/" className="link-u self-start">Parler de mon projet</Link>
       </div>
     </section>
   );

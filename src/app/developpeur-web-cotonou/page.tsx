@@ -92,7 +92,7 @@ export default async function DeveloppeurCotonouPage() {
           conçois des sites internet, des plateformes, des agents IA et des automatisations sur-mesure, pour des
           entreprises, des cabinets, des institutions et des indépendants, au Bénin et à distance en Afrique francophone.
         </p>
-        <Link href="/contact" className="btn-primary mt-10">
+        <Link href="/" className="btn-primary mt-10">
           Parler de mon projet <span className="arrow" aria-hidden="true">→</span>
         </Link>
       </section>

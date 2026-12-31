@@ -1,6 +1,6 @@
 'use client';
 
-import Navbar from '@/components/molecules/Navbar';
+import Header from '@/components/molecules/Header';
 import Footer from '@/components/molecules/Footer';
 import { useEffect, useLayoutEffect } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
@@ -39,9 +39,9 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
 
   return (
     <>
-      {!isAdmin && <Navbar />}
+      {!isAdmin && <Header />}
       <main id="contenu">{children}</main>
-      {!isAdmin && <Footer />}
+      {!isAdmin && pathname !== '/' && <Footer />}
     </>
   );
 }
